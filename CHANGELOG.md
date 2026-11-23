@@ -4,6 +4,9 @@
 
 Renamed to Memoteca. The repository moved to thomascasali/memoteca; GitHub redirects the old URLs.
 
+- `LICENSE`: third-party credits written as standard copyright lines, so GitHub recognises the license as MIT (it showed "Other"). The terms do not change.
+- README: the problem Memoteca solves now comes first, in one sentence.
+
 ## [0.4.1] - 2026-11-05
 
 Fix for a false clean in the secret scanner.

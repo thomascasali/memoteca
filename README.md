@@ -10,6 +10,8 @@
 
 **Knowledge that carries across projects**
 
+Claude Code forgets yesterday's session, and its built-in memory covers one project on one machine. Memoteca keeps what you learn and makes it available to every project you work on.
+
 Memoteca: a working method for Claude Code. Shared, curated knowledge across projects (sessions to wiki to stable KB, with a promotion exam), a lead that delegates to agents on three model tiers, and a reviewer gate before anything counts as done. Skills, patterns, restore test.
 
 - **Knowledge**: sessions → wiki → stable KB, with a promotion exam. See [the KB-driven system](#1-kb-driven-system-commands--llm-wiki-template--the-core).
