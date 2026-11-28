@@ -128,6 +128,14 @@ Non committare mai:
 
 Negli esempi usa segnaposto evidenti (`your_api_key_here`, `<TOKEN>`, `example.com`).
 
+### Frontmatter di agenti, comandi e skill
+
+Il frontmatter è YAML. Se una `description` contiene `: ` (due punti seguiti da spazio) va tra virgolette doppie, altrimenti Claude Code non carica l'agente oppure mostra la skill senza descrizione, e la skill non scatta più da sola. L'hook pre-commit lo controlla sui file in staging; per controllare tutto a mano:
+
+```bash
+bash scripts/lib/frontmatter-lint.sh
+```
+
 ### Scanner anti-segreti e hook pre-commit
 
 `scripts/lib/secret-scan.sh` cerca nei file i formati noti di chiavi (provider, chiavi PEM, JWT, URL con credenziali) e le assegnazioni del tipo `PASSWORD=...`. Non stampa mai il valore trovato, solo la posizione.

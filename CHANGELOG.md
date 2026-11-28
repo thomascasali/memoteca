@@ -7,6 +7,12 @@ Renamed to Memoteca. The repository moved to thomascasali/memoteca; GitHub redir
 - `LICENSE`: third-party credits written as standard copyright lines, so GitHub recognises the license as MIT (it showed "Other"). The terms do not change.
 - README: the problem Memoteca solves now comes first, in one sentence.
 
+### Fixed
+- `agents/database.md`, `agents/realtime-dev.md`, `skills/educational-presentation-skill/SKILL.md`: the `description` contained `: ` without quotes, which is not valid YAML. Claude Code skipped the two agents (11 of 13 loaded) and showed the skill without its description, so it would not trigger on its own. The values are now in double quotes. Reported by a student installing on Windows 11.
+
+### Added
+- `scripts/lib/frontmatter-lint.sh`: checks the frontmatter of agents, commands and skills (unquoted `: `, ` #`, tabs, missing closing `---`). Bash and awk only, no Python. `.githooks/pre-commit` runs it on staged files. Tests: `scripts/test/frontmatter-lint.test.sh`.
+
 ## [0.4.1] - 2026-11-05
 
 Fix for a false clean in the secret scanner.

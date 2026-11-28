@@ -295,7 +295,8 @@ memoteca/
     ├── restore.sh               # Repo → ~/.claude/ (no overwrite without --force)
     ├── restore-test.sh          # Restore test on an empty temporary HOME
     ├── lib/secret-scan.sh       # Secret scanner, also used by .githooks/pre-commit
-    └── test/                    # Scanner tests
+    ├── lib/frontmatter-lint.sh  # YAML frontmatter check for agents and skills (pre-commit)
+    └── test/                    # Scanner and lint tests
 ```
 
 ---

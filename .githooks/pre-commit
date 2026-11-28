@@ -1,6 +1,7 @@
 #!/bin/bash
 # .githooks/pre-commit — blocca il commit se scripts/lib/secret-scan.sh trova
-# un secret nei file in staging.
+# un secret nei file in staging, oppure se scripts/lib/frontmatter-lint.sh
+# trova un frontmatter YAML non valido in agenti, comandi o skill in staging.
 #
 # Attivazione (una volta per clone):
 #   git config core.hooksPath .githooks
@@ -23,6 +24,13 @@ if ! bash "$SCANNER" --repo "$REPO_ROOT" --staged; then
     echo "" >&2
     echo "[pre-commit] commit BLOCCATO: secret rilevati nei file in staging (formato sopra: file:riga:regola, mai il valore)." >&2
     echo "[pre-commit] se è un falso positivo confermato, aggiungilo a .secret-allowlist (path:regola:sha256(riga)) e riprova." >&2
+    exit 1
+fi
+
+LINT="$REPO_ROOT/scripts/lib/frontmatter-lint.sh"
+if [[ -f "$LINT" ]] && ! bash "$LINT" --repo "$REPO_ROOT" --staged; then
+    echo "" >&2
+    echo "[pre-commit] commit BLOCCATO: frontmatter YAML non valido (vedi sopra)." >&2
     exit 1
 fi
 
