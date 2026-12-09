@@ -1,7 +1,9 @@
 #!/bin/bash
 # ============================================
 # INSTALL: Memoteca → ~/.claude/
-# Installazione interattiva degli agenti, pattern, skill, comandi
+# Installazione interattiva degli agenti, pattern, skill, comandi.
+# Alternativa al plugin (/plugin marketplace add thomascasali/memoteca).
+# Su Windows va lanciato da Git Bash.
 # ============================================
 
 set -e
@@ -42,7 +44,7 @@ echo -e "${YELLOW}Questo installerà nel tuo Claude Code:${NC}"
 echo "  - 13 subagent (3 orchestratori + 10 specialisti), con frontmatter YAML (agents/)"
 echo "  - 16 pattern generalizzati + convenzioni personali IT (patterns/)"
 echo "  - Workflow comuni (workflows/)"
-echo "  - 6 skill custom (skills/)"
+echo "  - 7 skill (skills/), tra cui patterns, che dà il percorso di pattern e workflow"
 echo "  - 5 comandi /kb-* (commands/)"
 echo ""
 echo -e "${RED}Sovrascriverà i file con lo stesso nome esistenti in $CLAUDE_HOME${NC}"
@@ -64,12 +66,9 @@ fi
 echo -e "${YELLOW}[1/5] Installando agenti...${NC}"
 mkdir -p "$CLAUDE_HOME/agents"
 for agent_file in "$REPO_DIR/agents/"*.md; do
-    if [ "$(basename "$agent_file")" = "README-AGENTI.md" ]; then
-        continue
-    fi
     cp -f "$agent_file" "$CLAUDE_HOME/agents/"
 done
-cp -f "$REPO_DIR/agents/README-AGENTI.md" "$CLAUDE_HOME/"
+cp -f "$REPO_DIR/docs/README-AGENTI.md" "$CLAUDE_HOME/"
 echo "  ✓ 13 agenti installati in $CLAUDE_HOME/agents/"
 echo "  ✓ README-AGENTI.md installato in $CLAUDE_HOME/ (guida, non un agente)"
 echo "  ✓ Ogni agente ha frontmatter YAML (name/description/model): il lead li vede"

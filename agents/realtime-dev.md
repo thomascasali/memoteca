@@ -447,6 +447,7 @@ client.publish("orto/suolo/umidita", data, true); // retained
 ## CONTEXT FILES
 
 - `[PROGETTO]/CLAUDE.md` - Pattern specifici del progetto
+- skill `patterns`: dà il percorso di `patterns/patterns.md` e `field-notes-it.md`
 - `patterns/patterns.md` - Pattern #6 (Socket.io disconnect handling)
 - `patterns/field-notes-it.md` - Pattern #14 (MQTT topic convention)
 - `agents/backend-dev.md` - Per logica backend associata

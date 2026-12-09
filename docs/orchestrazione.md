@@ -69,6 +69,9 @@ sistema: obbliga una seconda lettura con un contesto pulito.
    è che delega SOLO il lead. Non progettare specialisti "dentro" altri agenti.
 4. **Non elencare gli agenti nei prompt o in CLAUDE.md** per "farli scoprire":
    la scoperta è automatica. In CLAUDE.md va solo la *politica di routing*.
+   Se installi Memoteca come plugin, nella politica di routing scrivi i nomi con
+   prefisso (`memoteca:quick-worker`, `memoteca:reviewer`); con `scripts/install.sh`
+   restano senza prefisso. In questo documento i nomi sono senza prefisso.
 5. **La formula del lead va in CLAUDE.md, non nei prompt.** Come standing policy
    viene caricata in ogni sessione; nel prompt restano solo task, vincoli e gate
    extra. Esempio di policy (adattala):

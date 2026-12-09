@@ -1,8 +1,16 @@
 # Changelog
 
-## [Unreleased]
+## [0.5.0] - 2026-12-09
 
-Renamed to Memoteca. The repository moved to thomascasali/memoteca; GitHub redirects the old URLs.
+Memoteca installs as a Claude Code plugin, and the project is renamed. The repository moved to thomascasali/memoteca; GitHub redirects the old URLs.
+
+### Plugin
+- `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`: the repo root is the plugin (`source: "./"`), so agents, skills and commands stay where they were. Install with `/plugin marketplace add thomascasali/memoteca` and `/plugin install memoteca@memoteca`. Works on Windows, macOS and Linux, no Git Bash needed.
+- Names carry the `memoteca:` prefix when installed as a plugin: agents `memoteca:reviewer`, commands `/memoteca:kb-ingest`, skills `memoteca:patterns`. With `scripts/install.sh` they stay unprefixed. `docs/orchestration.md`, `docs/orchestrazione.md` and `docs/README-AGENTI.md` say so.
+- New skill `skills/patterns`: gives agents the path to `patterns/` and `workflows/` with `${CLAUDE_SKILL_DIR}`, which works from the plugin and from `~/.claude/skills/`. `agents/backend-dev.md` and `agents/realtime-dev.md` point to it instead of `~/.claude/patterns/`.
+- `agents/README-AGENTI.md` moved to `docs/README-AGENTI.md`: a file in `agents/` is read as an agent. `scripts/install.sh`, `scripts/restore.sh` and `scripts/restore-test.sh` follow; `install.sh` still copies it to `~/.claude/README-AGENTI.md`.
+- README and `TESTING-GUIDE.md`: the plugin is the main installation (with update steps and what to remove if you used the script first); `scripts/install.sh` is the alternative and on Windows it runs from Git Bash. The wiki template needs a clone of the repo, with PowerShell steps for Windows.
+- To update an installed plugin: `/plugin marketplace update memoteca`, then Update now in `/plugin`, or `claude plugin update memoteca@memoteca`. The plugin has a fixed `version`, so a change reaches users only when the version is raised.
 
 - `LICENSE`: third-party credits written as standard copyright lines, so GitHub recognises the license as MIT (it showed "Other"). The terms do not change.
 - README: the problem Memoteca solves now comes first, in one sentence.

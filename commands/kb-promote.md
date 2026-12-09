@@ -1,3 +1,8 @@
+---
+description: "Promuovi un concetto dalla wiki alla KB stabile, dopo l'esame di promozione"
+argument-hint: "[concetto]"
+---
+
 # /kb-promote — Promuovi un concetto dalla Wiki alla KB stabile
 
 Promuovi il concetto specificato da `llm-wiki/wiki/concepts/` alla **KB stabile** (questo repo o un fork): $ARGUMENTS

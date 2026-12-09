@@ -23,7 +23,7 @@ Prima di iniziare, verifica di avere:
 
 - [ ] **Claude Code installato** ([download](https://claude.com/claude-code))
 - [ ] **Git** funzionante (`git --version` da terminale)
-- [ ] **Bash** disponibile (Linux/macOS nativo; Windows: Git Bash o WSL)
+- [ ] **Bash** disponibile, solo per `install.sh` (Linux/macOS nativo; Windows: Git Bash o WSL)
 - [ ] Un **progetto reale tuo** dove fare test (anche piccolo va bene)
 - [ ] Almeno 30 minuti senza interruzioni per il primo giro
 
@@ -31,26 +31,16 @@ Prima di iniziare, verifica di avere:
 
 ## 📦 Step 1 — Installazione (5 minuti)
 
-### Clona il repo
+### Installa il plugin (consigliato)
 
-```bash
-# Su Linux/macOS o Git Bash su Windows
-git clone https://github.com/thomascasali/memoteca.git
-cd memoteca
+Funziona su Windows, macOS e Linux, senza Git Bash. In Claude Code scrivi:
+
+```
+/plugin marketplace add thomascasali/memoteca
+/plugin install memoteca@memoteca
 ```
 
-### Esegui l'installer
-
-```bash
-./scripts/install.sh
-```
-
-Lo script ti chiederà conferma e copierà:
-- 13 agenti in `~/.claude/agents/`
-- Pattern in `~/.claude/patterns/`
-- Workflow in `~/.claude/workflows/`
-- 6 skill in `~/.claude/skills/`
-- 5 comandi `/kb-*` in `~/.claude/commands/`
+Il secondo comando apre un pannello: scegli "Install for you" e conferma.
 
 ### Riavvia Claude Code
 
@@ -58,15 +48,28 @@ Lo script ti chiederà conferma e copierà:
 
 ### Verifica installazione
 
-In una sessione nuova di Claude Code:
+In una sessione nuova di Claude Code scrivi `/agents`: devi vedere 13 agenti `memoteca:` (`memoteca:backend-dev`, `memoteca:reviewer`, ...). Scrivendo `/` devi vedere anche `/memoteca:kb-ingest`.
 
+Con il plugin i nomi hanno il prefisso `memoteca:`. Se Claude non li mostra, riavvia Claude Code e riprova.
+
+### Alternativa: lo script (solo con Git Bash, WSL, macOS o Linux)
+
+Se hai già installato Memoteca con lo script, togli prima i file copiati (elenco nel [README](README.md#already-installed-with-the-script)): con i due metodi insieme ogni agente compare due volte.
+
+```bash
+git clone https://github.com/thomascasali/memoteca.git
+cd memoteca
+./scripts/install.sh
 ```
-Mostrami il decision tree degli agenti
-```
 
-Se vedi una tabella con `backend-dev`, `frontend-dev`, ecc. → **installazione OK**.
+Lo script ti chiederà conferma e copierà:
+- 13 agenti in `~/.claude/agents/`
+- Pattern in `~/.claude/patterns/`
+- Workflow in `~/.claude/workflows/`
+- 7 skill in `~/.claude/skills/`
+- 5 comandi `/kb-*` in `~/.claude/commands/`
 
-Se Claude non sa cosa rispondere → riavvia Claude Code e riprova.
+Riavvia Claude Code, poi chiedi: `Mostrami il decision tree degli agenti`. Con lo script i nomi restano senza prefisso (`backend-dev`, `/kb-ingest`).
 
 ---
 
@@ -236,13 +239,13 @@ Per ognuna delle skill/agenti testati:
 
 ### "Le skill non si attivano"
 
-1. Verifica che `~/.claude/skills/<nome>/SKILL.md` esista e abbia il frontmatter
+1. Con il plugin: `claude plugin list` deve mostrare `memoteca` abilitato, e `/plugin` non deve avere errori nella scheda Errors. Con lo script: verifica che `~/.claude/skills/<nome>/SKILL.md` esista e abbia il frontmatter
 2. Riavvia Claude Code
 3. Apri una sessione nuova (non riusare una vecchia, il contesto influenza i trigger)
 
 ### "L'installazione fallisce su Windows"
 
-- Usa **Git Bash**, non CMD o PowerShell nativi
+- Meglio il plugin: non serve Git Bash. Se usi lo script, lancialo da **Git Bash**, non da CMD o PowerShell nativi
 - Verifica che `bash` sia nel PATH: `which bash`
 - In alternativa: copia manualmente le cartelle con Esplora File
 
@@ -257,11 +260,11 @@ Questo è il feedback più utile! Apri una Issue su GitHub con:
 
 - **Agente** = specialista di dominio (es. `backend-dev` per Laravel/Node)
 - **Skill** = metodologia o competenza riusabile (es. `debugging-sistematico`)
-- Agenti hai 10, skill ne hai 6 — gli agenti sono "chi", le skill sono "come"
+- Agenti hai 13, skill ne hai 7 — gli agenti sono "chi", le skill sono "come"
 
 ### "Il sistema KB-driven non lo capisco"
 
-È opzionale! Per ora ignoralo. Quando hai voglia, leggi [docs/workflow-kb-driven.md](docs/workflow-kb-driven.md) e prova `/kb-ingest nome-progetto`.
+È opzionale! Per ora ignoralo. Quando hai voglia, leggi [docs/workflow-kb-driven.md](docs/workflow-kb-driven.md) e prova `/memoteca:kb-ingest nome-progetto` (con lo script: `/kb-ingest nome-progetto`).
 
 ---
 

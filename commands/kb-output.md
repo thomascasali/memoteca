@@ -1,3 +1,8 @@
+---
+description: "Esporta una pagina della wiki come presentazione Marp, riassunto o report"
+argument-hint: "[pagina] [--slides|--summary|--report]"
+---
+
 # /kb-output — Esporta wiki page come presentazione Marp
 
 Esporta una pagina della LLM Wiki in formato slide deck Marp: $ARGUMENTS

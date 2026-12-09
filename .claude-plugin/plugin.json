@@ -1,0 +1,12 @@
+{
+  "name": "memoteca",
+  "version": "0.5.0",
+  "description": "Metodo di lavoro per Claude Code: 13 subagent su tre livelli di modello, pattern di produzione, skill di metodo e comandi /kb-* per la pipeline sessioni, wiki, KB.",
+  "author": {
+    "name": "Thomas Casali"
+  },
+  "homepage": "https://github.com/thomascasali/memoteca",
+  "repository": "https://github.com/thomascasali/memoteca",
+  "license": "MIT",
+  "keywords": ["knowledge-base", "subagents", "orchestration", "patterns", "wiki"]
+}

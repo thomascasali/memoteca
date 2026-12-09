@@ -1,3 +1,8 @@
+---
+description: "Ingest di una sessione di lavoro nella LLM Wiki"
+argument-hint: "[progetto o sessione]"
+---
+
 # /kb-ingest — Ingest sessione nella LLM Wiki
 
 Esegui un ingest nella LLM Wiki per il progetto o argomento specificato: $ARGUMENTS

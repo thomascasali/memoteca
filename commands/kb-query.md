@@ -1,3 +1,8 @@
+---
+description: "Interroga la LLM Wiki e rispondi citando le pagine"
+argument-hint: "[domanda]"
+---
+
 # /kb-query — Interroga la LLM Wiki
 
 Rispondi alla domanda usando la LLM Wiki come fonte primaria: $ARGUMENTS
@@ -16,7 +21,7 @@ Rispondi alla domanda usando la LLM Wiki come fonte primaria: $ARGUMENTS
 
 - **Prima la wiki** — non andare a leggere i progetti direttamente se la wiki ha già la risposta
 - **Cita le fonti** — ogni affermazione ha il link alla pagina wiki
-- **Segnala gap** — se manca info, di' quale `/kb-ingest` eseguire
+- **Segnala gap** — se manca info, di' quale `/kb-ingest` eseguire (se Memoteca è installato come plugin il comando è `/memoteca:kb-ingest`, lo stesso vale per gli altri comandi `kb-*`)
 - **Non inventare** — se non è nella wiki, dì "non so, esegui `/kb-ingest [progetto]`"
 
 ## Esempio

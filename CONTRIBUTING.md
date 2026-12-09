@@ -16,11 +16,11 @@ Esempi validi: `data-engineer` (Spark/Airflow/DBT), `ml-engineer` (PyTorch/Huggi
 
 Esempi NON validi: "agente per progetto X specifico" (quello va nel `CLAUDE.md` del tuo progetto, non qui).
 
-**Template**: vedi `agents/README-AGENTI.md` sezione "Estendere il sistema".
+**Template**: vedi `docs/README-AGENTI.md` sezione "Estendere il sistema".
 
 **Checklist PR**:
 - [ ] File `agents/<nome>.md` con sezioni: RUOLO, COMPETENZE, PATTERN, ANTIPATTERN, CHECKLIST PRE-COMMIT, CONTEXT FILES
-- [ ] Aggiunto al `agents/README-AGENTI.md` (tabella + decision tree)
+- [ ] Aggiunto al `docs/README-AGENTI.md` (tabella + decision tree)
 - [ ] Almeno 3 pattern e 2 antipattern con esempi di codice reali
 - [ ] Nessun riferimento a clienti/progetti specifici
 
@@ -106,7 +106,7 @@ Hai notato che una skill si attiva su task dove non dovrebbe (o viceversa)?
 1. **Fork** del repo
 2. **Branch** descrittivo: `feat/agent-data-engineer`, `fix/skill-debugging-trigger`, `pattern/cors-preflight`
 3. **Implementa** seguendo la checklist del tipo di contributo
-4. **Test locale**: installa la tua modifica con `./scripts/install.sh` e prova in Claude Code
+4. **Test locale**: carica la tua modifica con `claude --plugin-dir <cartella-del-repo>` (valida prima con `claude plugin validate <cartella-del-repo>`), oppure installala con `./scripts/install.sh`, e prova in Claude Code
 5. **Apri PR** descrivendo:
    - Cosa hai aggiunto/modificato
    - Perché (caso d'uso reale che ha portato al contributo)

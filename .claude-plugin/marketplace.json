@@ -1,0 +1,16 @@
+{
+  "name": "memoteca",
+  "owner": {
+    "name": "Thomas Casali"
+  },
+  "description": "Memoteca: la conoscenza che attraversa i progetti. Subagent, skill, pattern e comandi per Claude Code.",
+  "plugins": [
+    {
+      "name": "memoteca",
+      "source": "./",
+      "description": "13 subagent su tre livelli di modello, pattern di produzione, skill di metodo e comandi /kb-* per la pipeline sessioni, wiki, KB.",
+      "license": "MIT",
+      "homepage": "https://github.com/thomascasali/memoteca"
+    }
+  ]
+}

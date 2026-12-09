@@ -1,3 +1,7 @@
+---
+description: "Health-check della LLM Wiki"
+---
+
 # /kb-lint — Health-check della LLM Wiki
 
 Esegui un controllo qualità completo della LLM Wiki in `$LLM_WIKI_PATH`.

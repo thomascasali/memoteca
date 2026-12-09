@@ -113,13 +113,14 @@ worked example of a cross-project conventions file rather than as advice for you
 
 ### 4. Methodological skills (`skills/`)
 
-6 skills that Claude picks up from their description, when the description matches:
+7 skills that Claude picks up from their description, when the description matches:
 - `debugging-sistematico` — root cause before the fix
 - `verifica-prima-di-completare` — evidence before declaring "done"
 - `brainstorming-design` — design approval for non-trivial tasks
 - `deploy-production` — unified Docker+Traefik workflow
 - `flutter-production` — Flutter + Firebase / streaming / push
 - `educational-presentation` — teaching presentations, React CDN / Vite
+- `patterns` — gives agents the path to `patterns/` and `workflows/`, so they stay reachable from the plugin
 
 ---
 
@@ -127,33 +128,65 @@ worked example of a cross-project conventions file rather than as advice for you
 
 ### Installation
 
+Install it as a Claude Code plugin. It works on Windows, macOS and Linux, and it does not need Git Bash. It needs git installed (check with `git --version`). In Claude Code, type:
+
+```
+/plugin marketplace add thomascasali/memoteca
+/plugin install memoteca@memoteca
+```
+
+The second command opens a panel. Choose a scope ("Install for you" covers every project) and confirm. Then restart Claude Code.
+
+To check: type `/` and look for `/memoteca:kb-ingest`, or type `/agents` and look for the 13 `memoteca:` agents.
+
+With the plugin, names carry the `memoteca:` prefix: agents are `memoteca:reviewer`, `memoteca:quick-worker`, commands are `/memoteca:kb-ingest`, skills are `memoteca:patterns`. The lead picks agents from their description, so you rarely type the name. When you do (for example in your routing policy in `CLAUDE.md`), use the prefixed name.
+
+**To update**: run `/plugin marketplace update memoteca`, then open `/plugin`, go to the Installed tab, select memoteca and choose Update now. From a terminal: `claude plugin update memoteca@memoteca`. Restart Claude Code. Third-party marketplaces do not update on their own unless you turn auto-update on in the Marketplaces tab.
+
+#### Alternative: the install script
+
+The script copies agents, patterns, skills and commands into `~/.claude/` (or `C:\Users\<you>\.claude\` on Windows). On Windows, run it from Git Bash. Names stay without a prefix (`reviewer`, `/kb-ingest`).
+
 ```bash
 git clone https://github.com/thomascasali/memoteca.git
 cd memoteca
 ./scripts/install.sh
 ```
 
-The script copies agents, patterns, skills, and commands into `~/.claude/` (or `C:\Users\<you>\.claude\` on Windows).
+Restart Claude Code and ask: "Show me the agent decision tree".
 
-**Restart Claude Code** and try:
+#### Already installed with the script?
 
-```
-"Show me the agent decision tree"
-```
+Use one method, not both, or you get every agent, skill and command twice. Before installing the plugin, remove the files the script copied:
+
+- `~/.claude/agents/`: the 13 files `quick-worker`, `fast-worker`, `deep-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (each `.md`)
+- `~/.claude/skills/`: the folders `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`
+- `~/.claude/commands/`: `kb-ingest.md`, `kb-query.md`, `kb-promote.md`, `kb-lint.md`, `kb-output.md`
+- `~/.claude/README-AGENTI.md`, and the `patterns/` and `workflows/` folders if they hold only the Memoteca files (the plugin brings its own copies)
+
+`~/.claude` is `%USERPROFILE%\.claude` on Windows. Leave any file you wrote yourself.
 
 ### (Optional) LLM Wiki setup
 
-For the full KB-driven system:
+For the full KB-driven system you need the wiki template, which lives in the repo (the plugin does not copy it to your folders). Clone the repo, then copy the template and set the variable.
+
+macOS, Linux, Git Bash:
 
 ```bash
-cp -r llm-wiki-template ~/llm-wiki
+git clone https://github.com/thomascasali/memoteca.git
+cp -r memoteca/llm-wiki-template ~/llm-wiki
 export LLM_WIKI_PATH=~/llm-wiki
 ```
 
-Then in Claude Code:
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/thomascasali/memoteca.git
+Copy-Item -Recurse memoteca\llm-wiki-template $HOME\llm-wiki
+setx LLM_WIKI_PATH "$HOME\llm-wiki"
 ```
-/kb-ingest project-name
-```
+
+Then restart Claude Code and run `/memoteca:kb-ingest project-name` (plugin) or `/kb-ingest project-name` (script).
 
 ---
 
@@ -239,10 +272,10 @@ memoteca/
 ├── TESTING-GUIDE.md             # Guide for people who want to test the toolkit
 ├── CONTRIBUTING.md              # How to contribute
 ├── LICENSE                      # MIT
+├── .claude-plugin/              # plugin.json + marketplace.json (the plugin is the repo root)
 ├── .githooks/                   # pre-commit hook: secret scan on staged files
 ├── .gitattributes               # LF line endings for scripts, hook and scanner rules
 ├── agents/                      # 13 subagents with frontmatter
-│   ├── README-AGENTI.md         # Decision tree + orchestration
 │   ├── quick-worker.md          # Haiku: small, closed jobs (default)
 │   ├── fast-worker.md           # Sonnet: unknown causes, choices, wide changes
 │   ├── deep-reasoner.md         # Opus: design, plans, second opinion
@@ -261,7 +294,8 @@ memoteca/
 │   └── field-notes-it.md        # personal conventions, Italian (worked example)
 ├── workflows/                   # Operational workflows
 │   └── common-tasks.md
-├── skills/                      # 6 custom skills
+├── skills/                      # 7 skills
+│   ├── patterns/                # Path to patterns/ and workflows/ (plugin and install.sh)
 │   ├── debugging-sistematico/   # Root cause before the fix
 │   ├── verifica-prima-di-completare/  # Evidence before "done"
 │   ├── brainstorming-design/    # Design approval for non-trivial tasks
@@ -282,6 +316,7 @@ memoteca/
 │   ├── _template.md
 │   └── esempio-saas-fittizio.md
 ├── docs/                        # Deep dives
+│   ├── README-AGENTI.md         # Agent decision tree (install.sh copies it to ~/.claude/)
 │   ├── filosofia.md
 │   ├── orchestration.md / orchestrazione.md        # Lead+subagent system, three model tiers
 │   ├── single-source-of-truth.md / fonte-unica.md  # Where each kind of information lives
@@ -306,7 +341,7 @@ memoteca/
 If you want to **test the toolkit** on one of your real projects, read the [full tester guide](TESTING-GUIDE.md) (in Italian).
 
 Quick summary:
-1. Install with `./scripts/install.sh`
+1. Install the plugin (see [Installation](#installation)), or run `./scripts/install.sh`
 2. Open Claude Code in one of your active projects
 3. Try 3-5 real scenarios (bug fix, new feature, deploy)
 4. Note: do the right agents/skills activate? Do they add real value?
@@ -392,6 +427,25 @@ I documenti di approfondimento hanno una versione italiana nativa:
 
 ### Avvio rapido
 
+Installa Memoteca come plugin di Claude Code. Funziona su Windows, macOS e Linux e non richiede Git Bash. Serve git installato (verifica con `git --version`). In Claude Code scrivi:
+
+```
+/plugin marketplace add thomascasali/memoteca
+/plugin install memoteca@memoteca
+```
+
+Il secondo comando apre un pannello. Scegli l'ambito ("Install for you" vale per tutti i progetti) e conferma. Poi riavvia Claude Code.
+
+Per controllare: scrivi `/` e cerca `/memoteca:kb-ingest`, oppure scrivi `/agents` e cerca i 13 agenti `memoteca:`.
+
+Con il plugin i nomi hanno il prefisso `memoteca:`: gli agenti sono `memoteca:reviewer` e `memoteca:quick-worker`, i comandi `/memoteca:kb-ingest`, le skill `memoteca:patterns`. Il lead sceglie gli agenti dalla description, quindi di rado scrivi il nome. Quando lo scrivi (per esempio nella politica di routing del tuo `CLAUDE.md`), usa il nome con prefisso.
+
+**Per aggiornare**: scrivi `/plugin marketplace update memoteca`, poi apri `/plugin`, vai su Installed, scegli memoteca e Update now. Da terminale: `claude plugin update memoteca@memoteca`. Riavvia Claude Code. I marketplace di terzi non si aggiornano da soli, a meno che tu attivi l'auto-update nella scheda Marketplaces.
+
+#### In alternativa: lo script di installazione
+
+Lo script copia agenti, pattern, skill e comandi in `~/.claude/` (su Windows in `C:\Users\<tu>\.claude\`). Su Windows va lanciato da Git Bash. I nomi restano senza prefisso (`reviewer`, `/kb-ingest`).
+
 ```bash
 git clone https://github.com/thomascasali/memoteca.git
 cd memoteca
@@ -399,6 +453,17 @@ cd memoteca
 ```
 
 Poi riavvia Claude Code: agenti, pattern e skill sono da subito disponibili.
+
+#### Hai già installato con lo script?
+
+Usa un metodo solo, non entrambi, altrimenti ogni agente, skill e comando compare due volte. Prima di installare il plugin togli i file copiati dallo script:
+
+- `~/.claude/agents/`: i 13 file `quick-worker`, `fast-worker`, `deep-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (ognuno `.md`)
+- `~/.claude/skills/`: le cartelle `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`
+- `~/.claude/commands/`: `kb-ingest.md`, `kb-query.md`, `kb-promote.md`, `kb-lint.md`, `kb-output.md`
+- `~/.claude/README-AGENTI.md`, e le cartelle `patterns/` e `workflows/` se contengono solo i file di Memoteca (il plugin porta le sue copie)
+
+`~/.claude` su Windows è `%USERPROFILE%\.claude`. Lascia i file che hai scritto tu.
 
 **Perché l'italiano**: questo toolkit è costruito anche per i miei studenti,
 l'Italia ha poche risorse native su questi temi. La documentazione core nasce

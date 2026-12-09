@@ -70,6 +70,9 @@ system: it forces a second read with a clean context.
    "inside" other agents.
 4. **Don't list agents in prompts or in CLAUDE.md** to "make them discoverable"
    — discovery is automatic. CLAUDE.md should only hold the *routing policy*.
+   If you install Memoteca as a plugin, write the prefixed names in the routing
+   policy (`memoteca:quick-worker`, `memoteca:reviewer`); with `scripts/install.sh`
+   they stay unprefixed. This document uses the unprefixed names.
 5. **The lead's formula goes in CLAUDE.md, not in prompts.** As a standing
    policy it's loaded in every session; the prompt is left with only task,
    constraints, and extra gates. Example policy (adapt it):

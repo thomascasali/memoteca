@@ -5,8 +5,8 @@
 #
 # Ripristina nella cartella di Claude Code i file nel formato prodotto da
 # scripts/backup.sh:
-#   agents/*.md        -> <home>/agents/        (README-AGENTI.md -> <home>/,
-#                                                come fa install.sh)
+#   agents/*.md        -> <home>/agents/
+#   docs/README-AGENTI.md -> <home>/README-AGENTI.md (come fa install.sh)
 #   patterns/*.md      -> <home>/patterns/
 #   workflows/*.md     -> <home>/workflows/
 #   skills/<nome>/...  -> <home>/skills/<nome>/ (solo cartelle con SKILL.md)
@@ -157,8 +157,11 @@ if [[ $DRY_RUN -eq 0 ]]; then
 fi
 
 restore_flat "$REPO_DIR/agents"    '*.md'    "$CLAUDE_HOME/agents"    "agents/"
-[[ -f "$REPO_DIR/agents/README-AGENTI.md" ]] && \
+if [[ -f "$REPO_DIR/docs/README-AGENTI.md" ]]; then
+    restore_file "$REPO_DIR/docs/README-AGENTI.md" "$CLAUDE_HOME/README-AGENTI.md" "README-AGENTI.md"
+elif [[ -f "$REPO_DIR/agents/README-AGENTI.md" ]]; then   # repo con il vecchio layout
     restore_file "$REPO_DIR/agents/README-AGENTI.md" "$CLAUDE_HOME/README-AGENTI.md" "README-AGENTI.md"
+fi
 restore_flat "$REPO_DIR/patterns"  '*.md'    "$CLAUDE_HOME/patterns"  "patterns/"
 restore_flat "$REPO_DIR/workflows" '*.md'    "$CLAUDE_HOME/workflows" "workflows/"
 restore_flat "$REPO_DIR/commands"  'kb-*.md' "$CLAUDE_HOME/commands"  "commands/"

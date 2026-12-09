@@ -179,9 +179,9 @@ check "restore del repo vero: exit 0" 0 $?
 MISSING=0; TOTAL=0
 for f in "$REAL_REPO"/agents/*.md; do
     n="${f##*/}"; TOTAL=$((TOTAL+1))
-    if [[ "$n" == "README-AGENTI.md" ]]; then dest="$REAL_DST/$n"; else dest="$REAL_DST/agents/$n"; fi
-    cmp -s "$f" "$dest" || MISSING=$((MISSING+1))
+    cmp -s "$f" "$REAL_DST/agents/$n" || MISSING=$((MISSING+1))
 done
+TOTAL=$((TOTAL+1)); cmp -s "$REAL_REPO/docs/README-AGENTI.md" "$REAL_DST/README-AGENTI.md" || MISSING=$((MISSING+1))
 for f in "$REAL_REPO"/patterns/*.md; do TOTAL=$((TOTAL+1)); cmp -s "$f" "$REAL_DST/patterns/${f##*/}" || MISSING=$((MISSING+1)); done
 for f in "$REAL_REPO"/workflows/*.md; do TOTAL=$((TOTAL+1)); cmp -s "$f" "$REAL_DST/workflows/${f##*/}" || MISSING=$((MISSING+1)); done
 for f in "$REAL_REPO"/commands/kb-*.md; do TOTAL=$((TOTAL+1)); cmp -s "$f" "$REAL_DST/commands/${f##*/}" || MISSING=$((MISSING+1)); done

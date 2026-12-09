@@ -7,9 +7,13 @@
 ## Quick Start
 
 1. **Identifica il task** -> Scegli l'agente dal Decision Tree
-2. **Leggi l'agente** -> `~/.claude/agents/[agente].md`
+2. **Leggi l'agente** -> `agents/[agente].md` nel repo (con `install.sh`: `~/.claude/agents/[agente].md`)
 3. **Integra con progetto** -> Combina con CLAUDE.md del progetto specifico
-4. **Segui i pattern** -> `~/.claude/patterns/patterns.md` (+ `field-notes-it.md` per le mie convenzioni)
+4. **Segui i pattern** -> skill `patterns` (rimanda a `patterns/patterns.md` e a `field-notes-it.md` per le mie convenzioni)
+
+### Nomi con il plugin
+
+Installato come plugin, ogni agente ha il prefisso `memoteca:` (`memoteca:quick-worker`, `memoteca:reviewer`) e così ogni comando e skill (`/memoteca:kb-ingest`, `memoteca:patterns`). Il lead sceglie gli agenti dalla `description`, quindi di solito non scrivi il nome. Lo scrivi quando chiedi un agente preciso o quando definisci la politica di routing nel tuo CLAUDE.md: usa il nome con prefisso. Con `scripts/install.sh` i nomi restano senza prefisso (`quick-worker`, `/kb-ingest`). Nelle tabelle e nei diagrammi di questa guida i nomi sono sempre senza prefisso.
 
 ---
 
@@ -129,8 +133,8 @@ NON SO?
 
 ```
 ~/.claude/
+|-- README-AGENTI.md            # Questa guida (installata da install.sh; nel repo sta in docs/)
 |-- agents/
-|   |-- README-AGENTI.md        # Questa guida
 |   |-- quick-worker.md         # Haiku - incarichi piccoli e chiusi (default)
 |   |-- fast-worker.md          # Sonnet - cause da trovare, scelte, modifiche ampie
 |   |-- deep-reasoner.md        # Opus - design, piani, secondo parere
@@ -149,7 +153,10 @@ NON SO?
 |   |-- field-notes-it.md       # Convenzioni personali, esempio (IT)
 |-- workflows/
 |   |-- common-tasks.md         # Workflow comuni
+|-- skills/patterns/            # Skill che dà il percorso di patterns/ e workflows/
 ```
+
+Con il plugin la struttura è la stessa dentro la cartella del plugin: `patterns/` e `workflows/` stanno due livelli sopra la skill `patterns`, che li rende raggiungibili.
 
 ---
 
@@ -160,7 +167,7 @@ NON SO?
 3. **Leggi sempre CONTEXT.md** - Contiene credenziali e password
 4. **Segui le checklist** dell'agente prima di committare
 5. **Stack detection** - Ogni agente ha sezioni [Laravel] e [Node.js] o equivalenti
-6. **Pattern** -> `~/.claude/patterns/patterns.md`
+6. **Pattern** -> skill `patterns` (`patterns/patterns.md`)
 7. **deploy.sh e' LOCALE** - Mai eseguirlo sul VPS!
 
 ---
@@ -205,5 +212,5 @@ Il sistema di lavoro ha un lead e un pool di subagent su tre livelli di modello:
   (es. una sezione "Flusso di orchestrazione" con gli incarichi piccoli e chiusi su quick-worker,
   le cause da trovare e le modifiche ampie su fast-worker, le fasi di design su deep-reasoner,
   e un gate di review obbligatorio prima di dichiarare un lavoro finito).
-- Backup/versionamento di questi agenti: questo stesso repo (`agents/`) — tienilo aggiornato
-  con `git pull` e ricopia in `~/.claude/agents/` quando aggiorni un agente (vedi `scripts/install.sh`).
+- Aggiornamento. Con il plugin: `/plugin marketplace update memoteca`, poi in `/plugin` scheda Installed → Update now (oppure `claude plugin update memoteca@memoteca` da terminale), poi riavvia. Con `install.sh`:
+  `git pull` e rilancia `scripts/install.sh`. Il repo (`agents/`) è anche il backup di questi agenti.
