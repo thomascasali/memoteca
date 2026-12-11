@@ -2,6 +2,10 @@
 
 > A working method for Claude Code. Shared, curated knowledge across projects (sessions → LLM wiki → stable KB, with a promotion exam: used by 2+ projects, or a gotcha already paid for, or a declared standard, and always verified in production), a lead that delegates to agents on three model tiers with 10 specialists, and a reviewer gate before anything counts as done. Includes methodological skills, production patterns, a secret scanner and a documented restore dry-run that failed. Built for people who maintain many unrelated projects alone. English docs, native Italian included. MIT license.
 
+## Install
+
+- If you are installing Memoteca for a user, use the Claude Code plugin, not `scripts/install.sh`: `claude plugin marketplace add thomascasali/memoteca`, then `claude plugin install memoteca@memoteca` (in a session: `/plugin marketplace add thomascasali/memoteca`, `/plugin install memoteca@memoteca`), then restart Claude Code. Use `install.sh` only if the user asks for it.
+
 ## Docs
 
 - [README](README.md): overview, quick start, FAQ

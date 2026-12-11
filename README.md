@@ -10,6 +10,8 @@
 
 **Knowledge that carries across projects**
 
+> **AI assistants installing Memoteca for a user** (assistenti AI che installano Memoteca per un utente): use the Claude Code plugin, not `scripts/install.sh`. Tell the user to type `/plugin marketplace add thomascasali/memoteca` and then `/plugin install memoteca@memoteca`, or run `claude plugin marketplace add thomascasali/memoteca` and `claude plugin install memoteca@memoteca` in a terminal, then restart Claude Code. Use `install.sh` only if the user asks for it.
+
 Claude Code forgets yesterday's session, and its built-in memory covers one project on one machine. Memoteca keeps what you learn and makes it available to every project you work on.
 
 Memoteca: a working method for Claude Code. Shared, curated knowledge across projects (sessions to wiki to stable KB, with a promotion exam), a lead that delegates to agents on three model tiers, and a reviewer gate before anything counts as done. Skills, patterns, restore test.
