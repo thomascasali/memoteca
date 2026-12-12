@@ -18,12 +18,13 @@ Il vantaggio non è (solo) la parallelizzazione: è che il contesto del lead res
 pulito e strategico, mentre i dettagli sporchi (file letti, tentativi, output di
 test) restano nei contesti usa-e-getta dei subagent.
 
-## Il pool a tre livelli + specialisti
+## I livelli di modello + specialisti
 
 ```
                     ┌─ quick-worker (Haiku)    → incarichi piccoli e chiusi, provabili con un test
                     ├─ fast-worker  (Sonnet)   → cause sconosciute, scelte vere, modifiche ampie
   LEAD (orchestra) ─┼─ deep-reasoner (Opus)    → design, piani, secondo parere
+                    ├─ fable-reasoner (Fable)  → solo come rilancio di Opus o secondo sguardo
                     ├─ 8 specialisti (Sonnet)  → backend-dev, frontend-dev, mobile-dev,
                     │                            devops, database, integrations,
                     │                            realtime-dev, ci-cd
@@ -38,7 +39,10 @@ Il modello più economico che basta; si sale solo per un motivo che si sa dire.
 |---|---|---|---|
 | Haiku (default) | `quick-worker` | Il "come" è deciso e un test o un comando prova che è fatto: raccolta di stato locale, riassunti, log locali o già scaricati, domande delimitate, modifiche meccaniche, output in serie, piani già scritti, review di primo passaggio. | Serve trovare una causa sconosciuta, scegliere tra approcci o toccare molti file: rilancio su `fast-worker` con il lavoro di Haiku allegato. |
 | Sonnet | `fast-worker` e gli specialisti | Causa sconosciuta da trovare, scelta tra approcci che conta, modifiche ampie su più file e test. | Torna incompleto o fallisce: rilancio su `deep-reasoner` con il lavoro fatto. |
-| Opus | `deep-reasoner`, `reviewer`, `security` | Design, piani, conoscenza profonda di piattaforma, secondo parere prima di azioni difficili da annullare, gate finale. | Sopra non c'è nulla: decide il lead. |
+| Opus | `deep-reasoner`, `reviewer`, `security` | Design, piani, conoscenza profonda di piattaforma, secondo parere prima di azioni difficili da annullare, gate finale. | `deep-reasoner` torna incompleto o sbagliato: rilancio su `fable-reasoner` con il lavoro fatto. |
+| Fable | `fable-reasoner` | Solo su richiesta del lead, in due casi: rilancio quando Opus è tornato incompleto o sbagliato, oppure secondo parere indipendente prima di un'azione difficile da annullare, se il parere di Opus lascia dubbi o il rischio è alto. Per il secondo parere il lead non allega la conclusione di Opus finché Fable non ha scritto la sua. | Sopra non c'è nulla: decide il lead. |
+
+Mai come primo tentativo: non è per il lavoro che Opus non ha ancora provato.
 
 Limiti per Haiku: niente ssh né comandi su server di produzione (va a `devops`), niente
 file con segreti, mai il gate finale. Un dominio con pattern propri (backend, mobile,
@@ -82,6 +86,7 @@ sistema: obbliga una seconda lettura con un contesto pulito.
    - Incarichi piccoli, chiusi, provabili -> quick-worker (default)
    - Causa sconosciuta, scelta vera, modifiche ampie -> fast-worker
    - Design, piani, secondo parere -> deep-reasoner
+   - Opus è tornato incompleto o sbagliato -> fable-reasoner, con il lavoro di Opus allegato
    - Se un livello fallisce, rilancia quello sopra con il lavoro già fatto allegato.
    - Per il resto scegli lo specialista dalla description del pool.
    - Gate obbligatorio: prima di dichiarare finito, passa da `reviewer`.

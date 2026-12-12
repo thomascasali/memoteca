@@ -1,0 +1,143 @@
+{
+  "_comment": "ID modello incerti finche' non compaiono in models.list()/GET /v1/models: lo script prova i candidate_ids in ordine e usa il primo disponibile. --model sovrascrive tutto. Prezzi in USD, stime dalla documentazione pubblica al 2026-09-27 (vedi references/ per le fonti e cosa e' verificato vs assunto).",
+
+  "routing": {
+    "_comment": "use-case -> provider preferito con 'auto'. Se la chiave di quel provider manca, si scala al successivo con chiave presente, stampando un avviso.",
+    "logo":     ["recraft", "gemini", "openai"],
+    "icon":     ["recraft", "gemini", "openai"],
+    "hero":     ["openai", "gemini", "recraft"],
+    "slide":    ["openai", "gemini", "recraft"],
+    "social":   ["openai", "gemini", "recraft"],
+    "store-bg": ["openai", "gemini", "recraft"],
+    "generic":  ["openai", "gemini", "recraft"]
+  },
+
+  "gemini": {
+    "legacy_retiring": {
+      "id": "gemini-2.5-flash-image",
+      "retires_on": "2026-10-02",
+      "note": "Nano Banana (v1), in dismissione sull'API Gemini. Se lo script lo risolve come fallback, avvisa in italiano che sta per essere ritirato."
+    },
+    "tiers": {
+      "fast": {
+        "label": "Nano Banana 2 (Flash)",
+        "candidate_ids": ["gemini-3.1-flash-image", "gemini-3.1-flash-image-preview", "gemini-2.5-flash-image"],
+        "max_size": "4K",
+        "prices_usd": { "1K": 0.067, "2K": 0.10, "4K": 0.151 }
+      },
+      "pro": {
+        "label": "Nano Banana Pro",
+        "candidate_ids": ["gemini-3-pro-image", "gemini-3-pro-image-preview"],
+        "max_size": "4K",
+        "prices_usd": { "1K": 0.134, "2K": 0.134, "4K": 0.24 }
+      },
+      "lite": {
+        "label": "Nano Banana 2 Lite",
+        "candidate_ids": ["gemini-3.1-flash-lite-image"],
+        "max_size": "2K",
+        "prices_usd": { "1K": 0.034, "2K": 0.034, "4K": null }
+      }
+    },
+    "supported_aspect_ratios": ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "4:5", "5:4", "21:9"],
+    "api_native_aspect_ratios": ["1:1", "2:3", "3:2", "3:4", "4:3", "9:16", "16:9", "21:9"],
+    "max_ref_images": 14
+  },
+
+  "openai": {
+    "_verified": "Endpoint, campi e ID modello verificati su hex/claude-image-generation (scripts/openai.sh, references/api-details.md, letto 2026-09-27). Prezzo di gpt-image-2 non e' pubblicato a tariffa flat (solo token-based); si usa la tabella di gpt-image-1.5 come stima prudente. Collaudo reale 2026-09-28: tier 'pro', hero 16:9 size 1K (richiesta 1360x768, bucket prezzo '1536x1024') -> costo reale in dashboard $0.12 contro stima $0.20 (un solo campione). Stime 'pro' 1536x1024 e 1024x1536 portate entrambe a $0.15 (stessi pixel, prezzo a token: simmetriche; margine prudenziale sopra il campione); 1024x1024 e i moltiplicatori 2K/4K restano stime non verificate.",
+    "models_endpoint": "https://api.openai.com/v1/models",
+    "generations_endpoint": "https://api.openai.com/v1/images/generations",
+    "edits_endpoint": "https://api.openai.com/v1/images/edits",
+    "tiers": {
+      "fast": {
+        "label": "gpt-image-2 (quality: medium)",
+        "candidate_ids": ["gpt-image-2", "gpt-image-1.5", "gpt-image-1-mini"],
+        "quality": "medium",
+        "max_size": "2K",
+        "prices_usd_estimate": { "1024x1024": 0.034, "1024x1536": 0.050, "1536x1024": 0.050 }
+      },
+      "pro": {
+        "label": "gpt-image-2 (quality: high)",
+        "candidate_ids": ["gpt-image-2", "gpt-image-1.5"],
+        "quality": "high",
+        "max_size": "4K",
+        "prices_usd_estimate": { "1024x1024": 0.133, "1024x1536": 0.15, "1536x1024": 0.15 }
+      },
+      "lite": {
+        "label": "gpt-image-1-mini (quality: low)",
+        "candidate_ids": ["gpt-image-1-mini", "gpt-image-1"],
+        "quality": "low",
+        "max_size": "1K",
+        "prices_usd_estimate": { "1024x1024": 0.005, "1024x1536": 0.006, "1536x1024": 0.006 }
+      }
+    },
+    "size_cost_multiplier": {
+      "_comment": "gpt-image-2 e' token-based, non ha un listino flat per risoluzione: questo moltiplicatore sulla tabella 1K di gpt-image-1.5 e' una stima approssimativa, non un prezzo pubblicato.",
+      "1K": 1.0, "2K": 1.5, "4K": 2.5
+    },
+    "size_map": {
+      "_comment": "aspect -> WxH per size categoria 1K/2K/4K, SOLO per gpt-image-2 (size libera). Vincoli verificati su hex/claude-image-generation (references/api-details.md): entrambi i lati multipli di 16, lato massimo 3840, rapporto lato-lungo/lato-corto <= 3:1, area totale tra 655.360 e 8.294.400 px. Ogni valore qui sotto e' stato calcolato per rispettare questi vincoli (non e' una tabella pubblicata da OpenAI aspect-per-aspect) e verificato aritmeticamente. I modelli piu' vecchi (gpt-image-1.5/1-mini/1) NON accettano questi valori: vengono forzati a uno dei 3 formati fissi in 'legacy_fixed_sizes'.",
+      "1:1":  { "1K": "1024x1024", "2K": "2048x2048", "4K": "2880x2880" },
+      "16:9": { "1K": "1360x768",  "2K": "2736x1536", "4K": "3840x2160" },
+      "9:16": { "1K": "768x1360",  "2K": "1536x2736", "4K": "2160x3840" },
+      "4:3":  { "1K": "1184x896",  "2K": "2368x1776", "4K": "3312x2496" },
+      "3:4":  { "1K": "896x1184",  "2K": "1776x2368", "4K": "2496x3312" },
+      "3:2":  { "1K": "1248x832",  "2K": "2512x1680", "4K": "3520x2352" },
+      "2:3":  { "1K": "832x1248",  "2K": "1680x2512", "4K": "2352x3520" },
+      "4:5":  { "1K": "928x1152",  "2K": "1824x2288", "4K": "2576x3216" },
+      "5:4":  { "1K": "1152x928",  "2K": "2288x1824", "4K": "3216x2576" },
+      "21:9": { "1K": "1568x672",  "2K": "3136x1344", "4K": "3840x1648" }
+    },
+    "legacy_fixed_sizes": ["1024x1024", "1536x1024", "1024x1536"],
+    "max_ref_images": 16
+  },
+
+  "recraft": {
+    "_verified": "Base URL, path ed autenticazione confermati su piu' fonti pubbliche (recraft.ai/docs, api-evangelist/recraft-ai su GitHub) al 2026-09-27: shape 'OpenAI-compatible', Bearer token. Collaudo reale 2026-09-28: recraftv3 logo vettoriale (SVG), Bearer, risposta SVG reale (viewBox 2048), costo 80 API unit = $0.08, identico alla stima 'pro/fast.prices_usd_estimate.vector' -> confermata corretta, nessuna modifica necessaria.",
+    "base_url": "https://external.api.recraft.ai/v1",
+    "generations_endpoint": "https://external.api.recraft.ai/v1/images/generations",
+    "tiers": {
+      "lite": {
+        "label": "Recraft 20B (standard, economico)",
+        "model": "recraft20b",
+        "max_size": "1K",
+        "prices_usd_estimate": { "raster": 0.022, "vector": 0.044 }
+      },
+      "fast": {
+        "label": "Recraft V3 (standard)",
+        "model": "recraftv3",
+        "max_size": "2K",
+        "prices_usd_estimate": { "raster": 0.04, "vector": 0.08 }
+      },
+      "pro": {
+        "label": "Recraft V3 (qualita' massima, stesso modello ma e' il piu' caro del listino: usare solo su richiesta esplicita)",
+        "model": "recraftv3",
+        "max_size": "2K",
+        "prices_usd_estimate": { "raster": 0.04, "vector": 0.08 }
+      }
+    },
+    "default_tier": "fast",
+    "vector_styles": ["vector_illustration", "icon"],
+    "raster_styles": ["realistic_image", "digital_illustration"],
+    "note": "Il tier di default per logo/icon e' 'fast' (recraftv3 standard). 'pro' su Recraft non sblocca un modello diverso -- e' un alias esplicito richiesto dall'utente per lo stesso identico prezzo di 'fast'; tenuto separato solo per uniformita' col flag --tier degli altri provider."
+  },
+
+  "use_cases": {
+    "logo":      { "aspect": "1:1",  "size": "2K" },
+    "icon":      { "aspect": "1:1",  "size": "2K" },
+    "hero":      { "aspect": "16:9", "size": "2K" },
+    "slide":     { "aspect": "16:9", "size": "1K" },
+    "social":    { "aspect": "1:1",  "size": "1K" },
+    "store-bg":  { "aspect": "9:16", "size": "2K" },
+    "generic":   { "aspect": "1:1",  "size": "1K" }
+  },
+  "default_tier_by_use_case": {
+    "logo": "fast", "icon": "fast", "hero": "pro", "slide": "fast", "social": "fast", "store-bg": "pro", "generic": "fast"
+  },
+
+  "supported_aspect_ratios": ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "4:5", "5:4", "21:9"],
+  "cost_guardrail": {
+    "max_n_without_confirm": 4,
+    "max_total_usd_without_confirm": 1.00
+  }
+}

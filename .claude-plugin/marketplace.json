@@ -8,7 +8,7 @@
     {
       "name": "memoteca",
       "source": "./",
-      "description": "13 subagent su tre livelli di modello, pattern di produzione, skill di metodo e comandi /kb-* per la pipeline sessioni, wiki, KB.",
+      "description": "14 subagent su quattro livelli di modello, pattern di produzione, skill di metodo e comandi /kb-* per la pipeline sessioni, wiki, KB.",
       "license": "MIT",
       "homepage": "https://github.com/thomascasali/memoteca"
     }

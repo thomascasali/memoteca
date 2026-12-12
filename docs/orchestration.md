@@ -18,12 +18,13 @@ The benefit isn't (only) parallelization: it's that the lead's context stays
 clean and strategic, while the messy details (files read, attempts, test
 output) stay in the subagents' throwaway contexts.
 
-## The three-tier pool + specialists
+## The model tiers + specialists
 
 ```
                        ┌─ quick-worker (Haiku)    → small, closed jobs a test or command can prove
                        ├─ fast-worker  (Sonnet)   → unknown causes, real choices, wide changes
   LEAD (orchestrates) ─┼─ deep-reasoner (Opus)    → design, plans, second opinion
+                       ├─ fable-reasoner (Fable)  → only as a relaunch of Opus or a second look
                        ├─ 8 specialists (Sonnet)  → backend-dev, frontend-dev, mobile-dev,
                        │                            devops, database, integrations,
                        │                            realtime-dev, ci-cd
@@ -38,7 +39,10 @@ Use the cheapest model that is enough, and move up only for a reason you can sta
 |---|---|---|---|
 | Haiku (default) | `quick-worker` | The "how" is decided and a test or a command proves the job is done: collecting local state, summaries, local or already-downloaded logs, bounded questions, mechanical edits, serial output, plans already written, first-pass review. | The job needs an unknown cause found, a choice between approaches, or many files: relaunch on `fast-worker` with the Haiku work attached. |
 | Sonnet | `fast-worker` and the specialists | An unknown cause to find, a choice between approaches that matters, wide changes across files and tests. | It returns incomplete or fails: relaunch on `deep-reasoner` with the work done so far. |
-| Opus | `deep-reasoner`, `reviewer`, `security` | Design, plans, deep platform knowledge, a second opinion before a hard-to-undo action, the final gate. | Nothing above it: the lead decides. |
+| Opus | `deep-reasoner`, `reviewer`, `security` | Design, plans, deep platform knowledge, a second opinion before a hard-to-undo action, the final gate. | `deep-reasoner` returns incomplete or wrong: relaunch on `fable-reasoner` with the work done so far. |
+| Fable | `fable-reasoner` | Only when the lead asks, in two cases: a relaunch when Opus came back incomplete or wrong, or an independent second opinion before a hard-to-undo action when the Opus opinion leaves doubts or the risk is high. For a second opinion the lead does not attach the Opus conclusion until Fable has written its own. | Nothing above it: the lead decides. |
+
+Never start on Fable: it is not a first attempt, and not for work Opus has not tried yet.
 
 Limits for Haiku: no ssh or commands on production servers (that goes to `devops`),
 no files with secrets, and never the final gate. A domain with its own patterns
@@ -83,6 +87,7 @@ system: it forces a second read with a clean context.
    - Small, closed, testable jobs -> quick-worker (default)
    - Unknown cause, real choice, wide changes -> fast-worker
    - Design, plans, second opinion -> deep-reasoner
+   - Opus came back incomplete or wrong -> fable-reasoner, with the Opus work attached
    - Relaunch one tier up, with the previous work attached, when a tier fails.
    - For everything else, pick the specialist from the pool's description.
    - Mandatory gate: before declaring done, pass through `reviewer`.

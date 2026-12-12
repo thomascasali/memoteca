@@ -35,7 +35,8 @@ Parti dal più economico che basta e sali solo per un motivo che sai dire.
 |---|---|---|
 | Piccolo e chiuso, provabile con un test o un comando | quick-worker (Haiku) | rilancia su fast-worker con il suo lavoro allegato |
 | Da indagare, con scelte vere o su più file | fast-worker (Sonnet) o lo specialista | rilancia su deep-reasoner con il lavoro fatto |
-| Design, piano, gate finale | deep-reasoner, reviewer, security (Opus) | decide il lead |
+| Design, piano, gate finale | deep-reasoner, reviewer, security (Opus) | rilancia su fable-reasoner con il lavoro fatto (solo se Opus ha già provato) |
+| Opus incompleto o sbagliato; secondo parere indipendente su un'azione difficile da annullare | fable-reasoner (Fable), solo su richiesta del lead | decide il lead |
 
 Un dominio con pattern propri (backend, mobile, deploy) va allo specialista anche se l'incarico è piccolo.
 Dettagli in `docs/orchestrazione.md`.

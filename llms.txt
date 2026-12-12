@@ -1,6 +1,6 @@
 # Memoteca
 
-> A working method for Claude Code. Shared, curated knowledge across projects (sessions → LLM wiki → stable KB, with a promotion exam: used by 2+ projects, or a gotcha already paid for, or a declared standard, and always verified in production), a lead that delegates to agents on three model tiers with 10 specialists, and a reviewer gate before anything counts as done. Includes methodological skills, production patterns, a secret scanner and a documented restore dry-run that failed. Built for people who maintain many unrelated projects alone. English docs, native Italian included. MIT license.
+> A working method for Claude Code. Shared, curated knowledge across projects (sessions → LLM wiki → stable KB, with a promotion exam: used by 2+ projects, or a gotcha already paid for, or a declared standard, and always verified in production), a lead that delegates to agents on four model tiers (the fourth only as a relaunch or second opinion) with 10 specialists, and a reviewer gate before anything counts as done. Includes methodological skills, production patterns, a secret scanner and a documented restore dry-run that failed. Built for people who maintain many unrelated projects alone. English docs, native Italian included. MIT license.
 
 ## Install
 
@@ -10,12 +10,13 @@
 
 - [README](README.md): overview, quick start, FAQ
 - [KB-driven workflow](docs/kb-driven-workflow.md): the three-tier pipeline, the 5 commands, the promotion exam
-- [Orchestration](docs/orchestration.md): lead + subagents, three model tiers (Haiku, Sonnet, Opus), mandatory reviewer gate, the corrupted-frontmatter story
+- [Orchestration](docs/orchestration.md): lead + subagents, four model tiers (Haiku, Sonnet, Opus, Fable on request), mandatory reviewer gate, the corrupted-frontmatter story
 - [Knowledge disaster recovery](docs/knowledge-disaster-recovery.md): making a dev setup 100% restorable, the restore dry-run
 - [2026 comparison](docs/comparison-2026.md): vs Superpowers/GSD/gstack (complementary, not competing)
 - [Patterns](patterns/patterns.md): 16 generalized production patterns
 - [Single source of truth](docs/single-source-of-truth.md): which kind of information lives where, and what the other places may hold
 - [Incremental review log](docs/incremental-review-log.md): review only the diff since the last logged review
+- [Design skills](docs/design-skills.md): the UI, design system, branding, banner and slides skills we recommend, installed from their own project (not redistributed), and how they pair with `image-gen`
 
 ## Italiano
 
@@ -24,3 +25,4 @@
 - [Disaster recovery della conoscenza](docs/disaster-recovery-conoscenza.md)
 - [Fonte unica](docs/fonte-unica.md)
 - [Review log incrementale](docs/review-log-incrementale.md)
+- [Skill di design](docs/design-skills.md#italiano)

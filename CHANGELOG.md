@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.6.0] - 2026-12-12
+
+One agent and six skills from the author's private knowledge base, generalized for public use.
+
+### Added
+- `agents/fable-reasoner.md`: fourth model level, above Opus. Used only when the lead asks: a relaunch when `deep-reasoner` comes back incomplete or wrong, or an independent second opinion before a hard-to-undo action. Never a first attempt. `deep-reasoner` now points to it as its relaunch. `docs/orchestration.md`, `docs/orchestrazione.md`, `docs/README-AGENTI.md`, `workflows/common-tasks.md` and the README describe the new level. Agents go from 13 to 14.
+- `skills/valuta-strumento`: a fixed schema to judge an external repo, skill, plugin or service before adopting it (who, license, what it installs, duplicates, recommendation). The register of evaluations is a file of your choice in your wiki.
+- `skills/testi-umani`: removes the habits that make prose sound machine-written, with `check.py` (standard library only) that flags invisible characters, em dashes, chatbot vocabulary and formulaic constructions. The author's tone and approved sentences are left to your own `CLAUDE.md`. Rules 1-4 and 6-8 derive from [stop-slop](https://github.com/hardikpandya/stop-slop) by Hardik Pandya (MIT), credited in the skill, the README and `LICENSE`.
+- `skills/approvazione-telegram`: an unattended agent asks for an OK on Telegram before an irreversible action. How to create the bot, where to keep token and chat id, the request, buttons and timeout flow, security rules and their limit. `chiedi_ok.py` is a minimal example, standard library only.
+- `skills/claude-in-chrome`: with the extension on several browsers or profiles, pick the browser by `deviceId` and never by the "Browser N" name, keep your own table of browsers, what to do when the extension does not answer, when to prefer the built-in browser.
+- `skills/image-gen`: AI image generation (logos, icons, hero images, store backgrounds, slide illustrations) with the free flow first: a quote, a mockup, then a prompt to paste into a chat app. A paid API call (Gemini, OpenAI, Recraft) happens only on explicit request and after the user approves the quote. Keys live in environment variables or a personal `.env` outside the repo, never in the skill. Python scripts with tests: 87 pass without network when run with their dependencies (`uv run --no-project --with pytest --with google-genai --with httpx python -m pytest` from `skills/image-gen`).
+- `skills/allineamento-github-wiki-kb`: keeps the project repo, the wiki and the KB aligned. A map of where each piece of information goes, the cycle from work to handoff or ingest to a targeted commit, the checks before every push (unknown outgoing commits, files left out, never `git add -A` on a KB, lock), the single control session rule, and the review log update. It points to `docs/single-source-of-truth.md` and `docs/incremental-review-log.md` instead of repeating them.
+- `skills/allineamento-github-wiki-kb/scripts/kb-commit.sh`: commit and push only the paths you name, with a lock, an optional secret scan, `fetch` plus `merge --ff-only`, a refusal of cloud sessions on `main`, and a block when `origin/<branch>..HEAD` holds a commit with an unknown prefix. Never stash, never `reset --hard`. Test: `scripts/test/kb-commit.test.sh`, on temporary repositories (a bare remote and two clones).
+- `docs/design-skills.md`: for UI, design systems, branding, banners and slides we recommend [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT), installed from the original project and not redistributed, with the install commands from its README. Linked from the READMEs and `llms.txt`.
+- Skills go from 7 to 13. `scripts/install.sh`, `TESTING-GUIDE.md` and the READMEs say so.
+
+### Changed
+- `.claude-plugin/plugin.json` and `marketplace.json`: version 0.6.0, description with 14 subagents on four model levels.
+
 ## [0.5.0] - 2026-12-09
 
 Memoteca installs as a Claude Code plugin, and the project is renamed. The repository moved to thomascasali/memoteca; GitHub redirects the old URLs.

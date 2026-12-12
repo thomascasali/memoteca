@@ -86,9 +86,9 @@ brainstorming → writing-plans → executing-plans → test-driven-development
 Memoteca starts from the opposite premise: **not a framework, but a shared knowledge layer**.
 
 ```
-13 subagents (3 orchestrators + 10 specialists) (what to do per stack)
+14 subagents (4 orchestrators + 10 specialists) (what to do per stack)
 + 16 patterns (what to avoid, generalized from real experience)
-+ 6 methodological skills (how to reason, lightly)
++ methodological skills (how to reason, lightly)
 + KB-driven system (how to accumulate knowledge over time)
 ```
 
@@ -175,7 +175,7 @@ Memoteca doesn't include them.
 
 | Memoteca feature | Status in Superpowers |
 |---------------------|----------------------|
-| **13 subagents (3 orchestrators + 10 specialists) for specific stacks** | Not present — Superpowers is stack-agnostic |
+| **14 subagents (4 orchestrators + 10 specialists) for specific stacks** | Not present — Superpowers is stack-agnostic |
 | **16 patterns generalized from real production** | Not present |
 | **`deploy-production-skill`** (Docker+Traefik) | Not present |
 | **`flutter-production-skill`** (Firebase, streaming, push) | Not present |

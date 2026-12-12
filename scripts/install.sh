@@ -41,10 +41,10 @@ fi
 
 echo ""
 echo -e "${YELLOW}Questo installerà nel tuo Claude Code:${NC}"
-echo "  - 13 subagent (3 orchestratori + 10 specialisti), con frontmatter YAML (agents/)"
+echo "  - 14 subagent (4 orchestratori + 10 specialisti), con frontmatter YAML (agents/)"
 echo "  - 16 pattern generalizzati + convenzioni personali IT (patterns/)"
 echo "  - Workflow comuni (workflows/)"
-echo "  - 7 skill (skills/), tra cui patterns, che dà il percorso di pattern e workflow"
+echo "  - 13 skill (skills/), tra cui patterns, che dà il percorso di pattern e workflow"
 echo "  - 5 comandi /kb-* (commands/)"
 echo ""
 echo -e "${RED}Sovrascriverà i file con lo stesso nome esistenti in $CLAUDE_HOME${NC}"
@@ -69,7 +69,7 @@ for agent_file in "$REPO_DIR/agents/"*.md; do
     cp -f "$agent_file" "$CLAUDE_HOME/agents/"
 done
 cp -f "$REPO_DIR/docs/README-AGENTI.md" "$CLAUDE_HOME/"
-echo "  ✓ 13 agenti installati in $CLAUDE_HOME/agents/"
+echo "  ✓ 14 agenti installati in $CLAUDE_HOME/agents/"
 echo "  ✓ README-AGENTI.md installato in $CLAUDE_HOME/ (guida, non un agente)"
 echo "  ✓ Ogni agente ha frontmatter YAML (name/description/model): il lead li vede"
 echo "    e li sceglie automaticamente in base alla description, nessuna registrazione manuale"

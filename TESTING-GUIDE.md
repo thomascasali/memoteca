@@ -48,7 +48,7 @@ Il secondo comando apre un pannello: scegli "Install for you" e conferma.
 
 ### Verifica installazione
 
-In una sessione nuova di Claude Code scrivi `/agents`: devi vedere 13 agenti `memoteca:` (`memoteca:backend-dev`, `memoteca:reviewer`, ...). Scrivendo `/` devi vedere anche `/memoteca:kb-ingest`.
+In una sessione nuova di Claude Code scrivi `/agents`: devi vedere 14 agenti `memoteca:` (`memoteca:backend-dev`, `memoteca:reviewer`, ...). Scrivendo `/` devi vedere anche `/memoteca:kb-ingest`.
 
 Con il plugin i nomi hanno il prefisso `memoteca:`. Se Claude non li mostra, riavvia Claude Code e riprova.
 
@@ -63,10 +63,10 @@ cd memoteca
 ```
 
 Lo script ti chiederà conferma e copierà:
-- 13 agenti in `~/.claude/agents/`
+- 14 agenti in `~/.claude/agents/`
 - Pattern in `~/.claude/patterns/`
 - Workflow in `~/.claude/workflows/`
-- 7 skill in `~/.claude/skills/`
+- 13 skill in `~/.claude/skills/`
 - 5 comandi `/kb-*` in `~/.claude/commands/`
 
 Riavvia Claude Code, poi chiedi: `Mostrami il decision tree degli agenti`. Con lo script i nomi restano senza prefisso (`backend-dev`, `/kb-ingest`).
@@ -260,7 +260,7 @@ Questo è il feedback più utile! Apri una Issue su GitHub con:
 
 - **Agente** = specialista di dominio (es. `backend-dev` per Laravel/Node)
 - **Skill** = metodologia o competenza riusabile (es. `debugging-sistematico`)
-- Agenti hai 13, skill ne hai 7 — gli agenti sono "chi", le skill sono "come"
+- Agenti hai 14, skill ne hai 13 — gli agenti sono "chi", le skill sono "come"
 
 ### "Il sistema KB-driven non lo capisco"
 

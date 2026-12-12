@@ -14,10 +14,10 @@
 
 Claude Code forgets yesterday's session, and its built-in memory covers one project on one machine. Memoteca keeps what you learn and makes it available to every project you work on.
 
-Memoteca: a working method for Claude Code. Shared, curated knowledge across projects (sessions to wiki to stable KB, with a promotion exam), a lead that delegates to agents on three model tiers, and a reviewer gate before anything counts as done. Skills, patterns, restore test.
+Memoteca: a working method for Claude Code. Shared, curated knowledge across projects (sessions to wiki to stable KB, with a promotion exam), a lead that delegates to agents on four model tiers, and a reviewer gate before anything counts as done. Skills, patterns, restore test.
 
 - **Knowledge**: sessions → wiki → stable KB, with a promotion exam. See [the KB-driven system](#1-kb-driven-system-commands--llm-wiki-template--the-core).
-- **Orchestration**: one lead, three model tiers with escalation, 10 specialists. See [the subagents](#2-orchestrated-subagents-agents).
+- **Orchestration**: one lead, four model tiers with escalation, 10 specialists. See [the subagents](#2-orchestrated-subagents-agents).
 - **Quality**: reviewer gate, incremental review log, methodological skills, secret scanner, restore test. See [the skills](#4-methodological-skills-skills) and [the restore dry-run](docs/knowledge-disaster-recovery.md).
 
 _Formerly claude-kb-workflow._
@@ -57,7 +57,7 @@ When you work with Claude Code across multiple projects, you keep hitting the sa
 Memoteca answers with three parts that feed each other:
 
 - **Knowledge.** What a session teaches goes into a wiki, and only what passes the promotion exam reaches the stable KB that every project reads.
-- **Orchestration.** The main model acts as a lead and hands work to agents. There are three model tiers, you move up only for a reason you can state, and 10 specialists cover the usual stacks.
+- **Orchestration.** The main model acts as a lead and hands work to agents. There are four model tiers (the fourth only on request), you move up only for a reason you can state, and 10 specialists cover the usual stacks.
 - **Quality.** Nothing counts as done until the reviewer has seen it. The review log keeps each review to the diff since the last one, the skills enforce method, a scanner keeps secrets out of the KB, and the restore test shows whether the whole setup can be rebuilt.
 
 In the repo this is four pieces. The first
@@ -81,20 +81,22 @@ projects, it is a gotcha already paid for that would cost an hour or more to
 hit again, or you declare it a standard. In every case it must also be verified
 in production or on a real device. See [the full KB-driven workflow](docs/kb-driven-workflow.md),
 [where each kind of information lives](docs/single-source-of-truth.md),
-[the incremental review log](docs/incremental-review-log.md)
+[the incremental review log](docs/incremental-review-log.md),
+[design skills we recommend](docs/design-skills.md)
 and the [knowledge disaster recovery](docs/knowledge-disaster-recovery.md).
 Prefer slides? The same method as [an interactive presentation](https://thomascasali.github.io/presentazione-memoteca/?lang=en), in English and Italian.
 
 ### 2. Orchestrated subagents (`agents/`)
 
-13 subagents **with valid YAML frontmatter** (name/description/model): Claude
+14 subagents **with valid YAML frontmatter** (name/description/model): Claude
 registers them automatically and the main model (the **lead**) picks them
-on its own based on the description. Three model tiers, and you move up only
+on its own based on the description. Four model tiers, and you move up only
 for a reason you can state:
 
 - **Haiku, the default**: `quick-worker` for small, closed jobs that a test or a command can prove
 - **Sonnet**: `fast-worker` for an unknown cause, a choice between approaches, or wide changes; it is also the relaunch when Haiku comes back incomplete, with its work attached
 - **Opus**: `deep-reasoner` for design, plans and a second opinion; it is the relaunch when Sonnet fails
+- **Fable**: `fable-reasoner`, only when the lead asks: a relaunch when Opus comes back incomplete or wrong, or an independent second opinion before a hard-to-undo action. Never a first attempt
 - **10 multi-stack specialists**: `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd` (Sonnet) + `reviewer`, `security` (Opus)
 
 The full system is in [`docs/orchestration.md`](docs/orchestration.md): flat
@@ -115,7 +117,7 @@ worked example of a cross-project conventions file rather than as advice for you
 
 ### 4. Methodological skills (`skills/`)
 
-7 skills that Claude picks up from their description, when the description matches:
+13 skills that Claude picks up from their description, when the description matches:
 - `debugging-sistematico` — root cause before the fix
 - `verifica-prima-di-completare` — evidence before declaring "done"
 - `brainstorming-design` — design approval for non-trivial tasks
@@ -123,6 +125,14 @@ worked example of a cross-project conventions file rather than as advice for you
 - `flutter-production` — Flutter + Firebase / streaming / push
 - `educational-presentation` — teaching presentations, React CDN / Vite
 - `patterns` — gives agents the path to `patterns/` and `workflows/`, so they stay reachable from the plugin
+- `valuta-strumento` — a fixed schema to judge an external repo, plugin or service before adopting it, with a register of past evaluations
+- `testi-umani` — remove the habits that make prose sound machine-written, with a checker script (`check.py`)
+- `approvazione-telegram` — an unattended agent asks for an OK on Telegram before an irreversible action, with a minimal Python example
+- `claude-in-chrome` — with several Chrome browsers or profiles, pick the right one by `deviceId` and what to do when the extension does not answer
+- `image-gen` — AI image generation that starts free (quote, mockup, a prompt you paste into a chat app) and calls a paid API only after you approve the quote; API keys stay in environment variables
+- `allineamento-github-wiki-kb` — keeps project repo, wiki and KB aligned: where each piece of information goes, the checks before every push, one control session, and `kb-commit.sh`, which commits and pushes only the files you name
+
+For UI, design systems, branding, banners and slides we recommend skills from another project, installed from its own repository. See [design skills](docs/design-skills.md).
 
 ---
 
@@ -139,11 +149,13 @@ Install it as a Claude Code plugin. It works on Windows, macOS and Linux, and it
 
 The second command opens a panel. Choose a scope ("Install for you" covers every project) and confirm. Then restart Claude Code.
 
-To check: type `/` and look for `/memoteca:kb-ingest`, or type `/agents` and look for the 13 `memoteca:` agents.
+To check: type `/` and look for `/memoteca:kb-ingest`, or type `/agents` and look for the 14 `memoteca:` agents.
 
 With the plugin, names carry the `memoteca:` prefix: agents are `memoteca:reviewer`, `memoteca:quick-worker`, commands are `/memoteca:kb-ingest`, skills are `memoteca:patterns`. The lead picks agents from their description, so you rarely type the name. When you do (for example in your routing policy in `CLAUDE.md`), use the prefixed name.
 
 **To update**: run `/plugin marketplace update memoteca`, then open `/plugin`, go to the Installed tab, select memoteca and choose Update now. From a terminal: `claude plugin update memoteca@memoteca`. Restart Claude Code. Third-party marketplaces do not update on their own unless you turn auto-update on in the Marketplaces tab.
+
+If you see `/kb-ingest` without the `memoteca:` prefix, Memoteca was installed with the script (also when you asked Claude to install it from this repo): `/plugin` cannot update it. Switch to the plugin as described in "Already installed with the script?" below.
 
 #### Alternative: the install script
 
@@ -161,8 +173,8 @@ Restart Claude Code and ask: "Show me the agent decision tree".
 
 Use one method, not both, or you get every agent, skill and command twice. Before installing the plugin, remove the files the script copied:
 
-- `~/.claude/agents/`: the 13 files `quick-worker`, `fast-worker`, `deep-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (each `.md`)
-- `~/.claude/skills/`: the folders `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`
+- `~/.claude/agents/`: the 14 files `quick-worker`, `fast-worker`, `deep-reasoner`, `fable-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (each `.md`)
+- `~/.claude/skills/`: the folders `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`, `patterns`, `valuta-strumento`, `testi-umani`, `approvazione-telegram`, `claude-in-chrome`, `image-gen`, `allineamento-github-wiki-kb`
 - `~/.claude/commands/`: `kb-ingest.md`, `kb-query.md`, `kb-promote.md`, `kb-lint.md`, `kb-output.md`
 - `~/.claude/README-AGENTI.md`, and the `patterns/` and `workflows/` folders if they hold only the Memoteca files (the plugin brings its own copies)
 
@@ -277,10 +289,11 @@ memoteca/
 ├── .claude-plugin/              # plugin.json + marketplace.json (the plugin is the repo root)
 ├── .githooks/                   # pre-commit hook: secret scan on staged files
 ├── .gitattributes               # LF line endings for scripts, hook and scanner rules
-├── agents/                      # 13 subagents with frontmatter
+├── agents/                      # 14 subagents with frontmatter
 │   ├── quick-worker.md          # Haiku: small, closed jobs (default)
 │   ├── fast-worker.md           # Sonnet: unknown causes, choices, wide changes
 │   ├── deep-reasoner.md         # Opus: design, plans, second opinion
+│   ├── fable-reasoner.md        # Fable: relaunch of Opus, second opinion (on request)
 │   ├── backend-dev.md           # Laravel + Node.js
 │   ├── frontend-dev.md          # Vue + React
 │   ├── mobile-dev.md            # Flutter
@@ -296,14 +309,20 @@ memoteca/
 │   └── field-notes-it.md        # personal conventions, Italian (worked example)
 ├── workflows/                   # Operational workflows
 │   └── common-tasks.md
-├── skills/                      # 7 skills
+├── skills/                      # 13 skills
 │   ├── patterns/                # Path to patterns/ and workflows/ (plugin and install.sh)
 │   ├── debugging-sistematico/   # Root cause before the fix
 │   ├── verifica-prima-di-completare/  # Evidence before "done"
 │   ├── brainstorming-design/    # Design approval for non-trivial tasks
 │   ├── deploy-production-skill/ # Unified Docker+Traefik
 │   ├── flutter-production-skill/  # Flutter + Firebase + streaming
-│   └── educational-presentation-skill/  # CDN/Vite slides
+│   ├── educational-presentation-skill/  # CDN/Vite slides
+│   ├── valuta-strumento/        # Evaluate an external tool before adopting it
+│   ├── testi-umani/             # Strip AI tells from prose, with a checker script
+│   ├── approvazione-telegram/   # Ask for an OK on Telegram before an irreversible action
+│   ├── claude-in-chrome/        # Several Chrome browsers: pick by deviceId
+│   ├── image-gen/               # Image generation, free flow first, paid API on approval
+│   └── allineamento-github-wiki-kb/  # Repo, wiki and KB aligned, with kb-commit.sh
 ├── commands/                    # /kb-* slash commands
 │   ├── kb-ingest.md
 │   ├── kb-query.md
@@ -320,11 +339,12 @@ memoteca/
 ├── docs/                        # Deep dives
 │   ├── README-AGENTI.md         # Agent decision tree (install.sh copies it to ~/.claude/)
 │   ├── filosofia.md
-│   ├── orchestration.md / orchestrazione.md        # Lead+subagent system, three model tiers
+│   ├── orchestration.md / orchestrazione.md        # Lead+subagent system, four model tiers
 │   ├── single-source-of-truth.md / fonte-unica.md  # Where each kind of information lives
 │   ├── incremental-review-log.md / review-log-incrementale.md  # Review only what changed since the last review
 │   ├── knowledge-disaster-recovery.md / disaster-recovery-conoscenza.md  # 100%-restorable knowledge
 │   ├── kb-driven-workflow.md / workflow-kb-driven.md    # + retroactive census from transcripts
+│   ├── design-skills.md         # Recommended design skills (English and Italian in one page)
 │   └── comparison-2026.md / confronto-superpowers.md
 └── scripts/
     ├── install.sh               # Interactive installation
@@ -333,7 +353,7 @@ memoteca/
     ├── restore-test.sh          # Restore test on an empty temporary HOME
     ├── lib/secret-scan.sh       # Secret scanner, also used by .githooks/pre-commit
     ├── lib/frontmatter-lint.sh  # YAML frontmatter check for agents and skills (pre-commit)
-    └── test/                    # Scanner and lint tests
+    └── test/                    # Scanner, lint and kb-commit tests
 ```
 
 ---
@@ -377,7 +397,9 @@ MIT. See [LICENSE](LICENSE). Fork it, modify it, redistribute it. If it's useful
 
 ## Credits
 
+- **`testi-umani`**: rules 1-4 and 6-8 derive from [stop-slop](https://github.com/hardikpandya/stop-slop) by Hardik Pandya (MIT)
 - **Methodological skills** (`debugging-sistematico`, `verifica-prima-di-completare`, `brainstorming-design`) adapted from [obra/superpowers](https://github.com/obra/superpowers) (MIT) and [mattpocock/skills](https://github.com/mattpocock/skills) (MIT)
+- **Design skills** (`ui-ux-pro-max` and companions) are recommended, not included: install them from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT). See [design skills](docs/design-skills.md)
 - **Two-tier KB-driven pattern** inspired by Andrej Karpathy's discussions on managing LLM knowledge
 - **Agent architecture** evolved from real work on web, mobile and IoT projects
 
@@ -399,10 +421,10 @@ MIT. See [LICENSE](LICENSE). Fork it, modify it, redistribute it. If it's useful
 
 **Memoteca: la conoscenza che attraversa i progetti.** In precedenza claude-kb-workflow.
 
-Memoteca: un metodo di lavoro per Claude Code. Conoscenza condivisa e curata tra i progetti (dalle sessioni alla wiki alla KB stabile, con un esame di promozione), un lead che delega ad agenti su tre livelli di modello e un gate del reviewer prima che qualcosa conti come finito. Skill, pattern, test di ripristino.
+Memoteca: un metodo di lavoro per Claude Code. Conoscenza condivisa e curata tra i progetti (dalle sessioni alla wiki alla KB stabile, con un esame di promozione), un lead che delega ad agenti su quattro livelli di modello e un gate del reviewer prima che qualcosa conti come finito. Skill, pattern, test di ripristino.
 
 - **Conoscenza**: sessione → wiki → KB, con l'esame di promozione. Vedi [il workflow KB-driven](docs/workflow-kb-driven.md).
-- **Orchestrazione**: un lead, tre livelli di modello con escalation, 10 specialisti. Vedi [l'orchestrazione](docs/orchestrazione.md).
+- **Orchestrazione**: un lead, quattro livelli di modello con escalation, 10 specialisti. Vedi [l'orchestrazione](docs/orchestrazione.md).
 - **Qualità**: gate del reviewer, review log incrementale, skill di metodo, scanner anti-segreti, test di ripristino. Vedi [il review log](docs/review-log-incrementale.md) e [il disaster recovery](docs/disaster-recovery-conoscenza.md).
 
 > L'auto-memory nativa di Claude Code
@@ -425,6 +447,7 @@ I documenti di approfondimento hanno una versione italiana nativa:
 - [docs/confronto-superpowers.md](docs/confronto-superpowers.md) — confronto con Superpowers/GSD/gstack
 - [docs/fonte-unica.md](docs/fonte-unica.md) — dove vive ogni tipo di informazione
 - [docs/review-log-incrementale.md](docs/review-log-incrementale.md) — rivedere solo ciò che è cambiato dall'ultima review
+- [docs/design-skills.md](docs/design-skills.md#italiano) — le skill di design che consigliamo, da installare dal progetto originale
 - [Presentazione interattiva](https://thomascasali.github.io/presentazione-memoteca/) — lo stesso metodo raccontato per gli studenti (italiano e inglese)
 
 ### Avvio rapido
@@ -438,11 +461,13 @@ Installa Memoteca come plugin di Claude Code. Funziona su Windows, macOS e Linux
 
 Il secondo comando apre un pannello. Scegli l'ambito ("Install for you" vale per tutti i progetti) e conferma. Poi riavvia Claude Code.
 
-Per controllare: scrivi `/` e cerca `/memoteca:kb-ingest`, oppure scrivi `/agents` e cerca i 13 agenti `memoteca:`.
+Per controllare: scrivi `/` e cerca `/memoteca:kb-ingest`, oppure scrivi `/agents` e cerca i 14 agenti `memoteca:`.
 
 Con il plugin i nomi hanno il prefisso `memoteca:`: gli agenti sono `memoteca:reviewer` e `memoteca:quick-worker`, i comandi `/memoteca:kb-ingest`, le skill `memoteca:patterns`. Il lead sceglie gli agenti dalla description, quindi di rado scrivi il nome. Quando lo scrivi (per esempio nella politica di routing del tuo `CLAUDE.md`), usa il nome con prefisso.
 
 **Per aggiornare**: scrivi `/plugin marketplace update memoteca`, poi apri `/plugin`, vai su Installed, scegli memoteca e Update now. Da terminale: `claude plugin update memoteca@memoteca`. Riavvia Claude Code. I marketplace di terzi non si aggiornano da soli, a meno che tu attivi l'auto-update nella scheda Marketplaces.
+
+Se vedi `/kb-ingest` senza il prefisso `memoteca:`, Memoteca è stata installata con lo script (anche quando hai chiesto a Claude di installarla da questo repo): `/plugin` non la aggiorna. Passa al plugin come spiegato in "Hai già installato con lo script?" qui sotto.
 
 #### In alternativa: lo script di installazione
 
@@ -460,8 +485,8 @@ Poi riavvia Claude Code: agenti, pattern e skill sono da subito disponibili.
 
 Usa un metodo solo, non entrambi, altrimenti ogni agente, skill e comando compare due volte. Prima di installare il plugin togli i file copiati dallo script:
 
-- `~/.claude/agents/`: i 13 file `quick-worker`, `fast-worker`, `deep-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (ognuno `.md`)
-- `~/.claude/skills/`: le cartelle `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`
+- `~/.claude/agents/`: i 14 file `quick-worker`, `fast-worker`, `deep-reasoner`, `fable-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (ognuno `.md`)
+- `~/.claude/skills/`: le cartelle `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`, `patterns`, `valuta-strumento`, `testi-umani`, `approvazione-telegram`, `claude-in-chrome`, `image-gen`, `allineamento-github-wiki-kb`
 - `~/.claude/commands/`: `kb-ingest.md`, `kb-query.md`, `kb-promote.md`, `kb-lint.md`, `kb-output.md`
 - `~/.claude/README-AGENTI.md`, e le cartelle `patterns/` e `workflows/` se contengono solo i file di Memoteca (il plugin porta le sue copie)
 
