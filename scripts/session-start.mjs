@@ -30,7 +30,7 @@ const SKIP_DIRS = new Set([
 ]);
 const TITLE = '## Standard del progetto';
 
-main().catch(() => process.exit(0));
+main().catch(() => { process.exitCode = 0; });
 
 async function main() {
   try {
@@ -45,7 +45,9 @@ async function main() {
   } catch {
     // Un hook che esplode non deve mai impedire l'avvio della sessione.
   }
-  process.exit(0);
+  // Niente process.exit() dopo write: con stdout su pipe potrebbe troncare l'output.
+  // Lo stdin è già distrutto dal timeout di readHookInput, quindi il processo termina da solo.
+  process.exitCode = 0;
 }
 
 /** JSON di input dello hook da stdin. Oggetto vuoto se assente, scaduto o illeggibile. */
@@ -132,7 +134,7 @@ function scanWorkDir(workDir) {
 
 function globToRegExp(glob) {
   const parts = glob.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&'));
-  return new RegExp('^' + parts.join('[^/]*') + '$');
+  return new RegExp('^' + parts.join('[^/]*') + '$', 'i');
 }
 
 function readHead(file, maxBytes) {

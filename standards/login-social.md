@@ -2,7 +2,7 @@
 id: login-social
 titolo: Login con Google e Apple
 quando:
-  - contains:package.json:"(passport|google-auth-library|apple-signin|@react-oauth/google)"
+  - contains:package.json:"(passport-google|passport-apple|google-auth-library|apple-signin|@react-oauth/google)
   - contains:composer.json:"(laravel/socialite)"
   - contains:pubspec.yaml:(google_sign_in|sign_in_with_apple|firebase_auth)
 ---

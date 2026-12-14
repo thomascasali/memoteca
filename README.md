@@ -144,7 +144,7 @@ A `SessionStart` hook (plugin only) looks at the project folder when a session s
 
 ### Installation
 
-Install it as a Claude Code plugin. It works on Windows, macOS and Linux, and it does not need Git Bash. It needs git installed (check with `git --version`). In Claude Code, type:
+Install it as a Claude Code plugin. It works on Windows, macOS and Linux, and it does not need Git Bash. It needs git installed (check with `git --version`) and Node 18 or newer in the PATH (check with `node --version`). Node runs the session-start hook; without it the hook reports an error at startup, but the session starts normally and everything else works. In Claude Code, type:
 
 ```
 /plugin marketplace add thomascasali/memoteca
@@ -459,7 +459,7 @@ I documenti di approfondimento hanno una versione italiana nativa:
 
 ### Avvio rapido
 
-Installa Memoteca come plugin di Claude Code. Funziona su Windows, macOS e Linux e non richiede Git Bash. Serve git installato (verifica con `git --version`). In Claude Code scrivi:
+Installa Memoteca come plugin di Claude Code. Funziona su Windows, macOS e Linux e non richiede Git Bash. Serve git installato (verifica con `git --version`) e Node 18 o successivo nel PATH (verifica con `node --version`). Node esegue l'hook di avvio: senza, l'hook segnala un errore all'avvio ma la sessione parte normalmente. In Claude Code scrivi:
 
 ```
 /plugin marketplace add thomascasali/memoteca

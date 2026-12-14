@@ -87,7 +87,7 @@ function hook(projectDir, env = {}) {
 
 const ALL_MARKERS_PROJECT = {
   'docker-compose.yml': '', 'frontend/': null,
-  'package.json': '{"dependencies":{"passport":"1"}}',
+  'package.json': '{"dependencies":{"passport-google-oauth20":"2"}}',
 };
 
 test('compose -> container temporanei, niente login ne contrasto', () => {
@@ -101,6 +101,15 @@ test('compose -> container temporanei, niente login ne contrasto', () => {
 test('glob: docker-compose.prod.yml e Dockerfile attivano i container', () => {
   assert.match(hook(makeProject({ 'docker-compose.prod.yml': '' })).context, /Container e volumi/);
   assert.match(hook(makeProject({ Dockerfile: 'FROM node\n' })).context, /Container e volumi/);
+});
+
+test('nomi di file senza distinzione di maiuscole: dockerfile minuscolo attiva i container', () => {
+  assert.match(hook(makeProject({ dockerfile: 'FROM node\n' })).context, /Container e volumi/);
+  assert.match(hook(makeProject({ 'Docker-Compose.YML': '' })).context, /Container e volumi/);
+});
+
+test('index.html e dir:client da soli non attivano il contrasto UI', () => {
+  assert.equal(hook(makeProject({ 'index.html': '', 'client/': null })).raw, '');
 });
 
 test('nessun marcatore -> nessun output', () => {
@@ -117,7 +126,8 @@ test('package.json con react -> contrasto UI; senza framework nessuna scheda', (
 });
 
 test('dipendenza di login social -> scheda login, anche in pubspec.yaml', () => {
-  assert.match(hook(makeProject({ 'package.json': '{"dependencies":{"passport":"0.7"}}' })).context, /Login con Google e Apple/);
+  assert.match(hook(makeProject({ 'package.json': '{"dependencies":{"passport-google-oauth20":"2"}}' })).context, /Login con Google e Apple/);
+  assert.equal(hook(makeProject({ 'package.json': '{"dependencies":{"passport":"0.7"}}' })).raw, ''); // passport da solo non basta
   assert.match(hook(makeProject({ 'pubspec.yaml': 'dependencies:\n  google_sign_in: ^6\n' })).context, /Login con Google e Apple/);
 });
 

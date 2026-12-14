@@ -3,9 +3,7 @@ id: contrasto-ui
 titolo: Contrasto e accessibilità UI
 quando:
   - dir:frontend
-  - dir:client
   - dir:webapp
-  - file:index.html
   - file:pubspec.yaml
   - contains:package.json:"(vue|react|vite|svelte|next|nuxt|@angular/core)"
 ---

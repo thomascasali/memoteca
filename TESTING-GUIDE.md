@@ -23,6 +23,7 @@ Prima di iniziare, verifica di avere:
 
 - [ ] **Claude Code installato** ([download](https://claude.com/claude-code))
 - [ ] **Git** funzionante (`git --version` da terminale)
+- [ ] **Node 18 o successivo nel PATH** (`node --version`), solo per il plugin: serve all'hook di avvio. Se manca, l'hook segnala un errore all'avvio ma la sessione continua
 - [ ] **Bash** disponibile, solo per `install.sh` (Linux/macOS nativo; Windows: Git Bash o WSL)
 - [ ] Un **progetto reale tuo** dove fare test (anche piccolo va bene)
 - [ ] Almeno 30 minuti senza interruzioni per il primo giro
