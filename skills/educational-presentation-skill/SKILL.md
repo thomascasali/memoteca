@@ -416,6 +416,28 @@ gioco-ARGOMENTO/
 
 ---
 
+## Regola obbligatoria: le slide riempiono lo schermo (Standard, da dicembre 2026)
+
+Vale per ogni presentazione, dispensa e home di corso. Su uno schermo largo (1920, 2560 px, LIM)
+il contenuto deve crescere con la finestra, non restare una colonna stretta al centro con
+metà schermo vuoto. Errore tipico: `.slide { max-width: 72rem }` e font fissi in rem → su 2000 px
+metà schermo inutilizzato.
+
+- **Niente tetti fissi in rem/px** per il contenitore della slide o della pagina: larghezza in
+  proporzione alla finestra, es. `width: min(92vw, 160rem)` (il tetto alto serve solo per i
+  monitor ultra-larghi).
+- **Carattere di base che scala con la viewport**, con minimo e massimo:
+  `html { font-size: clamp(16px, 0.45vw + 10px, 26px); }` e tutto il resto in rem/em, così
+  testi, spazi, diagrammi e pulsanti crescono insieme.
+- **Righe di testo leggibili**: il limite di lunghezza riga si mette in `ch` sul solo blocco di
+  prosa (`max-width: 70ch`), mai sull'intera slide; su schermi larghi il resto dello spazio va
+  a diagrammi, tabelle, colonne affiancate.
+- **Slide a schermo intero**: altezza piena (`min-height: 100dvh`), contenuto centrato in verticale.
+  Se non ci sta in altezza: riduci con `clamp` o vai a capo, mai scroll orizzontale.
+- **Verifica obbligatoria prima di consegnare**: screenshot headless a 390, 1280, 1920 e 2560 px.
+  A 1920 e 2560 il contenuto deve occupare la larghezza utile (niente bande vuote oltre ~5% per lato);
+  a 390 niente overflow orizzontale.
+
 ## Responsive per LIM (Pattern VPN — Referenza)
 
 ```css
@@ -551,7 +573,7 @@ const calculatePoints = (level, hintsUsed) =>
 2. **Scegliere Build** (Vite+TS) per dispense con 40+ slide o componenti riusabili
 3. **Scegliere Node+Socket.io** per giochi in classe con più studenti
 4. **File singoli autonomi** (CDN) — ogni modulo.html si apre indipendentemente
-5. **Responsive con clamp()** — funziona su LIM 2400x1600 e smartphone
+5. **Responsive con clamp() e larghezza in vw** — il contenuto riempie LIM 2400x1600 e schermi 2560 px, e regge lo smartphone (vedi «Regola obbligatoria: le slide riempiono lo schermo»)
 6. **Dark theme sempre** — meno affaticamento visivo su proiettore
 7. **Colori standard per modulo** — palette fissa per riconoscimento rapido
 8. **Navigazione tastiera** — frecce, spazio, ESC (+ numeri 1-9 per salto diretto)

@@ -69,7 +69,9 @@ Lo script ti chiederà conferma e copierà:
 - 13 skill in `~/.claude/skills/`
 - 5 comandi `/kb-*` in `~/.claude/commands/`
 
-Riavvia Claude Code, poi chiedi: `Mostrami il decision tree degli agenti`. Con lo script i nomi restano senza prefisso (`backend-dev`, `/kb-ingest`).
+Riavvia Claude Code, poi chiedi: `Mostrami il decision tree degli agenti`. Con lo script i nomi restano senza prefisso (`backend-dev`, `/kb-ingest`). L'hook degli standard per contesto (vedi sotto) c'è solo con il plugin.
+
+**Standard all'avvio (solo plugin)**: apri una sessione nuova in una cartella con un `docker-compose.yml` o un `Dockerfile` e chiedi: `Quali standard del progetto hai ricevuto all'avvio?`. Atteso: la regola sui container temporanei (`--rm`, `down -v --remove-orphans`). In una cartella senza compose, frontend o login social non deve comparire niente.
 
 ---
 

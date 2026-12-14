@@ -16,6 +16,7 @@
 - [Patterns](patterns/patterns.md): 16 generalized production patterns
 - [Single source of truth](docs/single-source-of-truth.md): which kind of information lives where, and what the other places may hold
 - [Incremental review log](docs/incremental-review-log.md): review only the diff since the last logged review
+- [Standards at session start](standards/README.md): a SessionStart hook (plugin only) injects short standard cards by project context (compose file, frontend, social login); the rules live in each card's frontmatter, add your own with `MEMOTECA_STANDARDS_DIR`
 - [Design skills](docs/design-skills.md): the UI, design system, branding, banner and slides skills we recommend, installed from their own project (not redistributed), and how they pair with `image-gen`
 
 ## Italiano

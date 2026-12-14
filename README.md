@@ -134,6 +134,10 @@ worked example of a cross-project conventions file rather than as advice for you
 
 For UI, design systems, branding, banners and slides we recommend skills from another project, installed from its own repository. See [design skills](docs/design-skills.md).
 
+### 5. Standards at session start (`hooks/`, `standards/`)
+
+A `SessionStart` hook (plugin only) looks at the project folder when a session starts, up to two levels deep, and injects the short standards that apply: temporary containers when it finds a compose file or a Dockerfile, UI contrast when it finds a frontend, social login when it finds the matching dependencies. The rules that decide which standard applies are declared in the frontmatter of each card in [`standards/`](standards/README.md), not in the code. Add your own cards with `MEMOTECA_STANDARDS_DIR`. No network, no git, never blocks the session. Test: `node --test scripts/test/plugin/session-start.test.mjs`.
+
 ---
 
 ## Quick Start
@@ -288,6 +292,8 @@ memoteca/
 ├── LICENSE                      # MIT
 ├── .claude-plugin/              # plugin.json + marketplace.json (the plugin is the repo root)
 ├── .githooks/                   # pre-commit hook: secret scan on staged files
+├── hooks/                       # hooks.json: SessionStart hook (plugin only)
+├── standards/                   # Standard cards injected at session start by project context
 ├── .gitattributes               # LF line endings for scripts, hook and scanner rules
 ├── agents/                      # 14 subagents with frontmatter
 │   ├── quick-worker.md          # Haiku: small, closed jobs (default)
@@ -348,12 +354,13 @@ memoteca/
 │   └── comparison-2026.md / confronto-superpowers.md
 └── scripts/
     ├── install.sh               # Interactive installation
+    ├── session-start.mjs        # SessionStart hook: standards by project context
     ├── backup.sh                # Sync ~/.claude/ → repo (for forks)
     ├── restore.sh               # Repo → ~/.claude/ (no overwrite without --force)
     ├── restore-test.sh          # Restore test on an empty temporary HOME
     ├── lib/secret-scan.sh       # Secret scanner, also used by .githooks/pre-commit
     ├── lib/frontmatter-lint.sh  # YAML frontmatter check for agents and skills (pre-commit)
-    └── test/                    # Scanner, lint and kb-commit tests
+    └── test/                    # Scanner, lint, kb-commit and session-start tests
 ```
 
 ---
@@ -459,7 +466,7 @@ Installa Memoteca come plugin di Claude Code. Funziona su Windows, macOS e Linux
 /plugin install memoteca@memoteca
 ```
 
-Il secondo comando apre un pannello. Scegli l'ambito ("Install for you" vale per tutti i progetti) e conferma. Poi riavvia Claude Code.
+Il secondo comando apre un pannello. Scegli l'ambito ("Install for you" vale per tutti i progetti) e conferma. Poi riavvia Claude Code. Con il plugin, all'avvio di ogni sessione un hook riconosce il tipo di progetto (compose, frontend, login social) e inietta le schede di `standards/` pertinenti.
 
 Per controllare: scrivi `/` e cerca `/memoteca:kb-ingest`, oppure scrivi `/agents` e cerca i 14 agenti `memoteca:`.
 

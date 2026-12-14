@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.0] - 2026-12-14
+
+Standards that arrive by themselves when a session starts, and one rule for slides.
+
+### Added
+- `hooks/hooks.json` and `scripts/session-start.mjs`: a `SessionStart` hook (plugin only, not `install.sh`) that looks at the project folder (two levels deep, no network, no git) and injects, as `additionalContext` under "Standard del progetto", only the cards whose markers are present. It reads at most 40 folders, spends at most 150 ms scanning, caps the text at 8000 characters (cards that do not fit are named in one line), and on any error exits 0 without output: it never fails a session.
+- `standards/`: the rules that decide which standard applies live in the frontmatter of each card (`quando:` with `file:`, `dir:` and `contains:FILE:REGEX` markers), not in the code. Three example cards: temporary containers and volumes, UI contrast, login with Google and Apple. `standards/README.md` documents the format. Your own cards: a folder in the same format, pointed to by `MEMOTECA_STANDARDS_DIR`; a card with the same `id` replaces the bundled one.
+- `scripts/test/plugin/session-start.test.mjs`: 21 node tests (`node --test scripts/test/plugin/session-start.test.mjs`) on temporary projects, subprocess per scenario: markers, glob, depth 2, heavy folders skipped, `contains:` limited to 100 KB, custom cards, size cap, stdin missing or never closed, invalid cwd, speed.
+
+### Changed
+- `skills/educational-presentation-skill`: new mandatory rule "slides fill the screen". Container width in proportion to the window (`min(92vw, 160rem)`) and not a fixed rem/px cap, base font that scales (`clamp(16px, 0.45vw + 10px, 26px)`), reading width in `ch` only on prose blocks, full-height slides, and a check with screenshots at 390, 1280, 1920 and 2560 px before delivering. The "Responsive con clamp()" principle now says `clamp()` and `vw`.
+- `.gitattributes`: `*.mjs` with LF.
+- `.claude-plugin/plugin.json`: version 0.7.0 (`marketplace.json` carries no version). README (structure and a new section), `TESTING-GUIDE.md`, `scripts/install.sh` and `llms.txt` describe the hook. Agents stay 14, skills stay 13.
+
 ## [0.6.0] - 2026-12-12
 
 One agent and six skills from the author's private knowledge base, generalized for public use.

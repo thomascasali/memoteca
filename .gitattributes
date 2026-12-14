@@ -5,3 +5,5 @@
 .githooks/*       text eol=lf
 scripts/lib/*.txt text eol=lf
 .secret-allowlist*  text eol=lf
+*.mjs             text eol=lf
+standards/*.md    text eol=lf
