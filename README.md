@@ -153,6 +153,8 @@ Install it as a Claude Code plugin. It works on Windows, macOS and Linux, and it
 
 The second command opens a panel. Choose a scope ("Install for you" covers every project) and confirm. Then restart Claude Code.
 
+If you added the Memoteca marketplace in the past, Claude Code keeps its old copy and installs an old version: run `/plugin marketplace update memoteca` before the install command. To check the installed version, open `/plugin` and look at the Installed tab.
+
 To check: type `/` and look for `/memoteca:kb-ingest`, or type `/agents` and look for the 14 `memoteca:` agents.
 
 With the plugin, names carry the `memoteca:` prefix: agents are `memoteca:reviewer`, `memoteca:quick-worker`, commands are `/memoteca:kb-ingest`, skills are `memoteca:patterns`. The lead picks agents from their description, so you rarely type the name. When you do (for example in your routing policy in `CLAUDE.md`), use the prefixed name.
@@ -490,7 +492,11 @@ Installa Memoteca come plugin di Claude Code. Funziona su Windows, macOS e Linux
 /plugin install memoteca@memoteca
 ```
 
-Il secondo comando apre un pannello. Scegli l'ambito ("Install for you" vale per tutti i progetti) e conferma. Poi riavvia Claude Code. Con il plugin, all'avvio di ogni sessione un hook riconosce il tipo di progetto (compose, frontend, login social) e inietta le schede di `standards/` pertinenti.
+Il secondo comando apre un pannello. Scegli l'ambito ("Install for you" vale per tutti i progetti) e conferma. Poi riavvia Claude Code.
+
+Se in passato avevi già aggiunto il marketplace di Memoteca, Claude Code tiene la copia vecchia e installa una versione vecchia: prima del comando di installazione scrivi `/plugin marketplace update memoteca`. Per vedere la versione installata apri `/plugin`, scheda Installed.
+
+Con il plugin, all'avvio di ogni sessione un hook riconosce il tipo di progetto (compose, frontend, login social) e inietta le schede di `standards/` pertinenti.
 
 Per controllare: scrivi `/` e cerca `/memoteca:kb-ingest`, oppure scrivi `/agents` e cerca i 14 agenti `memoteca:`.
 
