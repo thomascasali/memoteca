@@ -181,7 +181,7 @@ Already ran `install.sh`? Remove what it copied, then install the plugin. From t
 bash scripts/install.sh --uninstall
 ```
 
-It lists what it will remove and what it leaves, and asks before removing (`--yes` skips the question). It removes only files identical to a Memoteca version (any release, line endings ignored); a file you edited is reported as "modificato da te, lo lascio" and stays, and so does any file of yours. It never touches `settings.json`, `CLAUDE.md`, memories, projects, or your wiki and KB. Then, in Claude Code:
+On Windows it can take 15 to 30 seconds. It lists what it will remove and what it leaves, and asks before removing (`--yes` skips the question). It removes only files identical to a Memoteca version (any release, line endings ignored); a file you edited is reported as "modificato da te, lo lascio" and stays, and so does any file of yours. It never touches `settings.json`, `CLAUDE.md`, memories, projects, or your wiki and KB. Then, in Claude Code:
 
 ```
 /plugin marketplace add thomascasali/memoteca
@@ -217,7 +217,7 @@ It proposes `~/llm-wiki` and `~/memoteca-kb` (on Windows `C:\Users\<you>\...`), 
 
 **By hand** (install-script users, or if you prefer):
 
-- The wiki: copy `llm-wiki-template/` from a clone of the repo, then `git init`, `git add -A` and a first commit in the copy. `/kb-ingest` and `/kb-promote` commit in it and cannot without a repository. A private remote is optional.
+- The wiki: copy `llm-wiki-template/` from a clone of the repo, then `git init`, `git add -A` and a first commit in the copy. On a PC where git was just installed, set your identity first (`git config user.name "Your Name"` and `git config user.email "you@example.com"`, inside the copy), or the commit fails with "Author identity unknown". `/kb-ingest` and `/kb-promote` commit in it and cannot without a repository. A private remote is optional.
 - The KB is a copy that belongs to you: a fork on GitHub, or a clone of `thomascasali/memoteca` given its own remote (`git remote set-url origin <your-repo-url>`) or none (`git remote remove origin`). Never use as `KB_PATH` a clone you pull Memoteca updates into: your commits would collide with upstream.
 - The variables. Windows: `setx LLM_WIKI_PATH "C:\Users\<you>\llm-wiki"` and `setx KB_PATH "C:\Users\<you>\memoteca-kb"`, then a new terminal and a restart of Claude Code. macOS and Linux: `export LLM_WIKI_PATH=~/llm-wiki` and `export KB_PATH=~/memoteca-kb` in your shell profile, then a new terminal and a restart.
 
@@ -520,7 +520,7 @@ Hai già lanciato `install.sh`? Togli ciò che ha copiato, poi installa il plugi
 bash scripts/install.sh --uninstall
 ```
 
-Elenca cosa rimuove e cosa lascia, e chiede conferma prima di rimuovere (`--yes` salta la domanda). Rimuove solo i file identici a una versione di Memoteca (qualunque release, ignorando i ritorni a capo); un file che hai modificato è segnalato come "modificato da te, lo lascio" e resta, come ogni file tuo. Non tocca mai `settings.json`, `CLAUDE.md`, memorie, progetti, né la tua wiki e la tua KB. Poi, in Claude Code:
+Su Windows può impiegare da 15 a 30 secondi. Elenca cosa rimuove e cosa lascia, e chiede conferma prima di rimuovere (`--yes` salta la domanda). Rimuove solo i file identici a una versione di Memoteca (qualunque release, ignorando i ritorni a capo); un file che hai modificato è segnalato come "modificato da te, lo lascio" e resta, come ogni file tuo. Non tocca mai `settings.json`, `CLAUDE.md`, memorie, progetti, né la tua wiki e la tua KB. Poi, in Claude Code:
 
 ```
 /plugin marketplace add thomascasali/memoteca
@@ -556,7 +556,7 @@ Propone `~/llm-wiki` e `~/memoteca-kb` (su Windows `C:\Users\<tu>\...`), crea la
 
 **A mano** (chi usa lo script, o preferisce così):
 
-- La wiki: copia `llm-wiki-template/` da un clone del repo, poi `git init`, `git add -A` e un primo commit nella copia. `/kb-ingest` e `/kb-promote` ci fanno commit e senza repository non possono. Un remote privato è facoltativo.
+- La wiki: copia `llm-wiki-template/` da un clone del repo, poi `git init`, `git add -A` e un primo commit nella copia. Su un PC con git appena installato imposta prima la tua identità (`git config user.name "Il Tuo Nome"` e `git config user.email "tu@example.com"`, dentro la copia), altrimenti il commit fallisce con "Author identity unknown". `/kb-ingest` e `/kb-promote` ci fanno commit e senza repository non possono. Un remote privato è facoltativo.
 - La KB è una copia che ti appartiene: un fork su GitHub, oppure un clone di `thomascasali/memoteca` con un remote tuo (`git remote set-url origin <url-del-tuo-repo>`) o nessuno (`git remote remove origin`). Non usare come `KB_PATH` un clone in cui fai pull degli aggiornamenti di Memoteca: i tuoi commit andrebbero in conflitto con l'originale.
 - Le variabili. Windows: `setx LLM_WIKI_PATH "C:\Users\<tu>\llm-wiki"` e `setx KB_PATH "C:\Users\<tu>\memoteca-kb"`, poi un nuovo terminale e riavvio di Claude Code. macOS e Linux: `export LLM_WIKI_PATH=~/llm-wiki` e `export KB_PATH=~/memoteca-kb` nel profilo della shell, poi un nuovo terminale e un riavvio.
 

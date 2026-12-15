@@ -35,7 +35,7 @@ Con l'argomento `codex` esegui anche il passo 8 senza chiederlo; senza argomento
    - `knowledge-base/` (un file `.gitkeep`: guide operative promosse)
    - `README.md` di una riga: `# KB stabile: pattern e guide promossi dalla wiki con /kb-promote.`
 
-6. **Git.** In ciascuna cartella appena creata: `git init`, `git add -A`, primo commit (`wiki: init` e `kb: init`). Un remote è facoltativo e privato: aggiungilo (`git remote add origin <url>`) solo se l'utente lo chiede e te lo dà; non fare push se non lo chiede. Se `git` manca, fermati e dillo.
+6. **Git.** In ciascuna cartella appena creata: `git init`, poi verifica l'identità con `git -C <cartella> config user.name` e `git -C <cartella> config user.email`. Su un PC con git appena installato sono vuoti e `git commit` fallisce con "Author identity unknown": in quel caso chiedi nome ed email all'utente e impostali SOLO in quella cartella (`git -C <cartella> config user.name "<nome>"` e `user.email`), mai con `--global` senza chiederlo. Poi `git add -A` e il primo commit (`wiki: init` e `kb: init`). Un remote è facoltativo e privato: aggiungilo (`git remote add origin <url>`) solo se l'utente lo chiede e te lo dà; non fare push se non lo chiede. Se `git` manca, fermati e dillo.
 
 7. **Variabili d'ambiente.** Imposta `LLM_WIKI_PATH` e `KB_PATH` nella chiave `env` di `~/.claude/settings.json` (su Windows `%USERPROFILE%\.claude\settings.json`):
    - leggi il file se esiste; se non è JSON valido, fermati e non scrivere;
