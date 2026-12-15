@@ -37,6 +37,8 @@ If something in this list works or breaks for you, please open an issue.
 
 Prerequisite: Node.js 18 or newer with npm.
 
+Shortest path: install Codex (step 1), then in Claude Code with the plugin run `/memoteca:kb-init codex`. It prepares your wiki and KB if you have not yet, appends our instructions to `~/.codex/AGENTS.md` (never replaces it) and copies the two skills into `~/.agents/skills/`, asking before each write. It uses the default `~/.codex`, and it does not touch `config.toml`. The numbered steps below are the manual way, for the script install or for a dedicated `CODEX_HOME`.
+
 1. Install Codex the normal way: `npm i -g @openai/codex`. Then log in with `codex login`: it opens the browser, use your ChatGPT account.
    Optional alternative, a separate install in its own folder: `npm i --prefix <TOOLS_DIR>/codex @openai/codex`, binary in `<TOOLS_DIR>/codex/node_modules/.bin/codex` (`codex.cmd` on Windows).
 2. Where things live. By default Codex uses `~/.codex` and skills go in `~/.agents/skills`. On Windows these are `C:\Users\<name>\.codex` and `C:\Users\<name>\.agents\skills`. If you installed normally, stay on `~/.codex` and skip `CODEX_HOME`: it is the recommended way.
@@ -49,9 +51,16 @@ Prerequisite: Node.js 18 or newer with npm.
    ```
 
    The login (`auth.json`) lives in that home too: never commit that folder.
-3. Copy `adapters/codex/AGENTS.md` to `$CODEX_HOME/AGENTS.md` (`~/.codex/AGENTS.md` by default) and replace `<KB_DIR>` and `<WIKI_DIR>` with your KB and wiki folders.
+3. Copy `adapters/codex/AGENTS.md` to `$CODEX_HOME/AGENTS.md` (`~/.codex/AGENTS.md` by default) and replace `<KB_DIR>` and `<WIKI_DIR>` with your KB and wiki folders. If you already have a global `AGENTS.md`, do not replace it: add the content of ours at the end.
 4. Copy the two skill folders to `~/.agents/skills/` (all projects) or to `<repo>/.agents/skills/` (one project, from the documentation, not tried). Replace the same two placeholders in `kb-query`.
-5. Windows only, if shell commands come back as "blocked by policy": copy `config.toml.example` to `$CODEX_HOME/config.toml` and uncomment the setting.
+5. Windows only, and only if needed. You recognise the problem when Codex runs a command (even a plain read inside the repository) and the answer is that it was "blocked by policy". Then copy `config.toml.example` to `$CODEX_HOME/config.toml` and uncomment the setting. If you already have a `config.toml`, add only the `[windows]` section to it and leave the rest as it is.
+6. First launch in a repository: Codex may ask whether to trust the folder. Skills you have just copied are seen from the next session (deduced, not found in the documentation): if Codex is already open, restart it.
+
+## Starting the skills
+
+- Implicitly: Codex picks a skill from its `description`. This is what happened in the trial.
+- Asking in words, for example "use the kb-handoff skill to record this lesson" or "use the kb-query skill: how do we do login with Google and Apple?". This form was verified on 15 December 2026.
+- With `$kb-handoff` and `$kb-query`: from the documentation, not tried.
 
 ## How lessons travel
 

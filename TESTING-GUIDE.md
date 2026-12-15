@@ -68,7 +68,7 @@ Lo script ti chiederà conferma e copierà:
 - Pattern in `~/.claude/patterns/`
 - Workflow in `~/.claude/workflows/`
 - 13 skill in `~/.claude/skills/`
-- 5 comandi `/kb-*` in `~/.claude/commands/`
+- 6 comandi `/kb-*` in `~/.claude/commands/`
 
 Riavvia Claude Code, poi chiedi: `Mostrami il decision tree degli agenti`. Con lo script i nomi restano senza prefisso (`backend-dev`, `/kb-ingest`). L'hook degli standard per contesto (vedi sotto) c'è solo con il plugin.
 

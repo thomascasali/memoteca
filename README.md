@@ -65,7 +65,7 @@ is the core; the other three are the gear that comes with it:
 
 ### 1. KB-driven system (`commands/` + `llm-wiki-template/`) — the core
 
-5 commands (`/kb-ingest`, `/kb-query`, `/kb-promote`, `/kb-lint`, `/kb-output`) that orchestrate a 3-tier pipeline:
+6 commands (`/kb-init`, `/kb-ingest`, `/kb-query`, `/kb-promote`, `/kb-lint`, `/kb-output`) that orchestrate a 3-tier pipeline:
 
 ```
 Real sessions (messy) → LLM Wiki (living synthesis) → Stable KB (authoritative truth)
@@ -179,32 +179,28 @@ Use one method, not both, or you get every agent, skill and command twice. Befor
 
 - `~/.claude/agents/`: the 14 files `quick-worker`, `fast-worker`, `deep-reasoner`, `fable-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (each `.md`)
 - `~/.claude/skills/`: the folders `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`, `patterns`, `valuta-strumento`, `testi-umani`, `approvazione-telegram`, `claude-in-chrome`, `image-gen`, `allineamento-github-wiki-kb`
-- `~/.claude/commands/`: `kb-ingest.md`, `kb-query.md`, `kb-promote.md`, `kb-lint.md`, `kb-output.md`
+- `~/.claude/commands/`: `kb-init.md`, `kb-ingest.md`, `kb-query.md`, `kb-promote.md`, `kb-lint.md`, `kb-output.md`
 - `~/.claude/README-AGENTI.md`, and the `patterns/` and `workflows/` folders if they hold only the Memoteca files (the plugin brings its own copies)
 
 `~/.claude` is `%USERPROFILE%\.claude` on Windows. Leave any file you wrote yourself.
 
-### (Optional) LLM Wiki setup
+### (Optional) Your wiki and your KB
 
-For the full KB-driven system you need the wiki template, which lives in the repo (the plugin does not copy it to your folders). Clone the repo, then copy the template and set the variable.
+The full KB-driven system uses two folders that you own and two environment variables that point to them: `LLM_WIKI_PATH` (your wiki, the working memory) and `KB_PATH` (your stable KB, where `/kb-promote` writes). Without them `/kb-ingest`, `/kb-query`, `/kb-promote` and `/kb-lint` do not know where to read and write.
 
-macOS, Linux, Git Bash:
+**With the plugin, one command does it all:**
 
-```bash
-git clone https://github.com/thomascasali/memoteca.git
-cp -r memoteca/llm-wiki-template ~/llm-wiki
-export LLM_WIKI_PATH=~/llm-wiki
+```
+/memoteca:kb-init
 ```
 
-Windows PowerShell:
+It proposes `~/llm-wiki` and `~/memoteca-kb` (on Windows `C:\Users\<you>\...`), creates the wiki from the template bundled in the plugin and an empty KB with the folders the commands use, runs `git init` and a first commit in both, and sets the two variables in the `env` key of `~/.claude/settings.json` after showing you the diff. It never overwrites a non-empty folder, and asks before every write outside the two new folders. Add `codex` (`/memoteca:kb-init codex`) to also prepare Codex CLI, see [docs/codex.md](docs/codex.md). Restart Claude Code afterwards to be sure the variables are seen. Then, at the end of a work session, run `/memoteca:kb-ingest project-name`.
 
-```powershell
-git clone https://github.com/thomascasali/memoteca.git
-Copy-Item -Recurse memoteca\llm-wiki-template $HOME\llm-wiki
-setx LLM_WIKI_PATH "$HOME\llm-wiki"
-```
+**By hand** (install-script users, or if you prefer):
 
-Then restart Claude Code and run `/memoteca:kb-ingest project-name` (plugin) or `/kb-ingest project-name` (script).
+- The wiki: copy `llm-wiki-template/` from a clone of the repo, then `git init`, `git add -A` and a first commit in the copy. `/kb-ingest` and `/kb-promote` commit in it and cannot without a repository. A private remote is optional.
+- The KB is a copy that belongs to you: a fork on GitHub, or a clone of `thomascasali/memoteca` given its own remote (`git remote set-url origin <your-repo-url>`) or none (`git remote remove origin`). Never use as `KB_PATH` a clone you pull Memoteca updates into: your commits would collide with upstream.
+- The variables. Windows: `setx LLM_WIKI_PATH "C:\Users\<you>\llm-wiki"` and `setx KB_PATH "C:\Users\<you>\memoteca-kb"`, then a new terminal and a restart of Claude Code. macOS and Linux: `export LLM_WIKI_PATH=~/llm-wiki` and `export KB_PATH=~/memoteca-kb` in your shell profile, then a new terminal and a restart.
 
 ---
 
@@ -336,6 +332,7 @@ memoteca/
 │   ├── image-gen/               # Image generation, free flow first, paid API on approval
 │   └── allineamento-github-wiki-kb/  # Repo, wiki and KB aligned, with kb-commit.sh
 ├── commands/                    # /kb-* slash commands
+│   ├── kb-init.md
 │   ├── kb-ingest.md
 │   ├── kb-query.md
 │   ├── kb-promote.md
@@ -501,10 +498,28 @@ Usa un metodo solo, non entrambi, altrimenti ogni agente, skill e comando compar
 
 - `~/.claude/agents/`: i 14 file `quick-worker`, `fast-worker`, `deep-reasoner`, `fable-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (ognuno `.md`)
 - `~/.claude/skills/`: le cartelle `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`, `patterns`, `valuta-strumento`, `testi-umani`, `approvazione-telegram`, `claude-in-chrome`, `image-gen`, `allineamento-github-wiki-kb`
-- `~/.claude/commands/`: `kb-ingest.md`, `kb-query.md`, `kb-promote.md`, `kb-lint.md`, `kb-output.md`
+- `~/.claude/commands/`: `kb-init.md`, `kb-ingest.md`, `kb-query.md`, `kb-promote.md`, `kb-lint.md`, `kb-output.md`
 - `~/.claude/README-AGENTI.md`, e le cartelle `patterns/` e `workflows/` se contengono solo i file di Memoteca (il plugin porta le sue copie)
 
 `~/.claude` su Windows è `%USERPROFILE%\.claude`. Lascia i file che hai scritto tu.
+
+#### (Facoltativo) La tua wiki e la tua KB
+
+Il sistema KB-driven completo usa due cartelle tue e due variabili d'ambiente che le indicano: `LLM_WIKI_PATH` (la tua wiki, la memoria di lavoro) e `KB_PATH` (la tua KB stabile, dove scrive `/kb-promote`). Senza, `/kb-ingest`, `/kb-query`, `/kb-promote` e `/kb-lint` non sanno dove leggere e scrivere.
+
+**Con il plugin basta un comando:**
+
+```
+/memoteca:kb-init
+```
+
+Propone `~/llm-wiki` e `~/memoteca-kb` (su Windows `C:\Users\<tu>\...`), crea la wiki dal modello incluso nel plugin e una KB vuota con le cartelle che i comandi usano, fa `git init` e un primo commit in entrambe, e imposta le due variabili nella chiave `env` di `~/.claude/settings.json` dopo averti mostrato il diff. Non sovrascrive mai una cartella non vuota e chiede prima di ogni scrittura fuori dalle due cartelle nuove. Con `codex` (`/memoteca:kb-init codex`) prepara anche Codex CLI, vedi [docs/adattatore-codex.md](docs/adattatore-codex.md). Riavvia Claude Code dopo, per essere sicuro che le variabili siano viste. Poi, a fine di una sessione di lavoro, lancia `/memoteca:kb-ingest nome-progetto`.
+
+**A mano** (chi usa lo script, o preferisce così):
+
+- La wiki: copia `llm-wiki-template/` da un clone del repo, poi `git init`, `git add -A` e un primo commit nella copia. `/kb-ingest` e `/kb-promote` ci fanno commit e senza repository non possono. Un remote privato è facoltativo.
+- La KB è una copia che ti appartiene: un fork su GitHub, oppure un clone di `thomascasali/memoteca` con un remote tuo (`git remote set-url origin <url-del-tuo-repo>`) o nessuno (`git remote remove origin`). Non usare come `KB_PATH` un clone in cui fai pull degli aggiornamenti di Memoteca: i tuoi commit andrebbero in conflitto con l'originale.
+- Le variabili. Windows: `setx LLM_WIKI_PATH "C:\Users\<tu>\llm-wiki"` e `setx KB_PATH "C:\Users\<tu>\memoteca-kb"`, poi un nuovo terminale e riavvio di Claude Code. macOS e Linux: `export LLM_WIKI_PATH=~/llm-wiki` e `export KB_PATH=~/memoteca-kb` nel profilo della shell, poi un nuovo terminale e un riavvio.
 
 **Perché l'italiano**: questo toolkit è costruito anche per i miei studenti,
 l'Italia ha poche risorse native su questi temi. La documentazione core nasce

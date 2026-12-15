@@ -37,6 +37,8 @@ Se qualcosa di questo elenco funziona o si rompe da te, apri una issue.
 
 Prerequisito: Node.js 18 o successivo con npm.
 
+Via più corta: installa Codex (punto 1), poi in Claude Code con il plugin lancia `/memoteca:kb-init codex`. Prepara la tua wiki e la tua KB se non l'hai già fatto, aggiunge le nostre istruzioni in fondo a `~/.codex/AGENTS.md` (non lo sostituisce mai) e copia le due skill in `~/.agents/skills/`, chiedendo prima di ogni scrittura. Usa il `~/.codex` predefinito e non tocca `config.toml`. I punti numerati qui sotto sono la via a mano, per chi installa con lo script o vuole un `CODEX_HOME` dedicato.
+
 1. Installa Codex nel modo normale: `npm i -g @openai/codex`. Poi accedi con `codex login`: apre il browser, usa il tuo account ChatGPT.
    Alternativa facoltativa, installazione separata in una cartella sua: `npm i --prefix <TOOLS_DIR>/codex @openai/codex`, eseguibile in `<TOOLS_DIR>/codex/node_modules/.bin/codex` (`codex.cmd` su Windows).
 2. Dove stanno le cose. Di default Codex usa `~/.codex` e le skill vanno in `~/.agents/skills`. Su Windows sono `C:\Users\<nome>\.codex` e `C:\Users\<nome>\.agents\skills`. Se hai installato in modo normale, resta su `~/.codex` e salta `CODEX_HOME`: è la via consigliata.
@@ -49,9 +51,16 @@ Prerequisito: Node.js 18 o successivo con npm.
    ```
 
    Nella home sta anche il login (`auth.json`): non committare mai quella cartella.
-3. Copia `adapters/codex/AGENTS.md` in `$CODEX_HOME/AGENTS.md` (di default `~/.codex/AGENTS.md`) e sostituisci `<KB_DIR>` e `<WIKI_DIR>` con le cartelle della tua KB e della tua wiki.
+3. Copia `adapters/codex/AGENTS.md` in `$CODEX_HOME/AGENTS.md` (di default `~/.codex/AGENTS.md`) e sostituisci `<KB_DIR>` e `<WIKI_DIR>` con le cartelle della tua KB e della tua wiki. Se hai già un `AGENTS.md` globale, non sostituirlo: aggiungi in fondo il contenuto del nostro.
 4. Copia le due cartelle di skill in `~/.agents/skills/` (tutti i progetti) o in `<repo>/.agents/skills/` (un progetto, dalla documentazione, non provato). Sostituisci gli stessi due segnaposto in `kb-query`.
-5. Solo Windows, se i comandi shell tornano "blocked by policy": copia `config.toml.example` in `$CODEX_HOME/config.toml` e togli il commento all'impostazione.
+5. Solo Windows, e solo se serve. Il problema si riconosce così: Codex lancia un comando (anche una semplice lettura dentro il repo) e la risposta è che è stato "blocked by policy". Allora copia `config.toml.example` in `$CODEX_HOME/config.toml` e togli il commento all'impostazione. Se hai già un `config.toml`, aggiungi solo la sezione `[windows]` e lascia il resto com'è.
+6. Primo avvio in un repo: Codex può chiedere se fidarsi della cartella. Le skill appena copiate si vedono dalla sessione successiva (dedotto, non trovato nella documentazione): se Codex è già aperto, riavvialo.
+
+## Come far partire le skill
+
+- In modo implicito: Codex sceglie la skill dalla sua `description`. È quello che è successo nella prova.
+- Chiedendolo a parole, per esempio "usa la skill kb-handoff per registrare questa lezione" o "usa la skill kb-query: come facciamo il login con Google e Apple?". Questa forma è stata verificata il 15 dicembre 2026.
+- Con `$kb-handoff` e `$kb-query`: dalla documentazione, non provato.
 
 I file in `adapters/codex/` sono scritti in inglese. Se vuoi risposte in italiano, aggiungi una riga in `AGENTS.md`.
 

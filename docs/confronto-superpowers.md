@@ -172,7 +172,7 @@ In sostanza: 9 skill su 14 di Superpowers sono **duplicate da funzionalità nati
 | **`flutter-production-skill`** (Firebase, streaming, push) | Non presente |
 | **`educational-presentation-skill`** (slide didattiche) | Non presente |
 | **Sistema KB-driven a 3 livelli** | Non presente |
-| **5 comandi `/kb-*`** | Non presenti |
+| **6 comandi `/kb-*`** | Non presenti |
 | **Template project memory** | Non presente |
 | **Documentazione in italiano** | Non presente |
 

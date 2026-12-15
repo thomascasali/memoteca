@@ -74,7 +74,19 @@ Naive solutions fail because:
 
 ---
 
-## The 5 commands
+## The 6 commands
+
+### `/kb-init [codex]`
+
+**When**: once, to set up your own wiki and KB (with the plugin: `/memoteca:kb-init`).
+
+**What it does**:
+1. Proposes `~/llm-wiki` and `~/memoteca-kb`, never overwrites a non-empty folder
+2. Creates the wiki from the template and an empty KB with the folders the commands use
+3. `git init` and a first commit in both (a private remote only if you ask)
+4. Sets `LLM_WIKI_PATH` and `KB_PATH` in the `env` key of `~/.claude/settings.json`, after showing the diff
+5. With `codex`, also prepares Codex CLI (see [the Codex adapter](codex.md))
+
 
 ### `/kb-ingest [target]`
 

@@ -14,13 +14,13 @@ Esegui un ingest nella LLM Wiki per il progetto o argomento specificato: $ARGUME
 
 1. **Leggi schema** `$LLM_WIKI_PATH/schema.md` per le convenzioni
 
-2. **Raccogli sorgenti** in base all'argomento:
+2. **Raccogli sorgenti** in base all'argomento. Se il comando gira nella stessa sessione in cui si è lavorato, usa anche la conversazione corrente come fonte: cosa si è deciso, cosa si è risolto, cosa resta aperto. Non basta il `git log`. Niente secret nel raw, nemmeno se compaiono nella conversazione.
    - Se è un progetto (es. `nome-progetto`):
      - `git -C <path-progetto> log --oneline -10`
      - Leggi `CURRENT_STATUS.md` se esiste
      - Leggi `CLAUDE.md` header per stato corrente
-   - Se è `decision [titolo]`: usa le note fornite dall'utente
-   - Se è `lesson [descrizione]`: usa la descrizione del bug/problema risolto
+   - Se è `decision [titolo]`: usa le note fornite dall'utente (più la conversazione, se pertinente). Via rapida quando non ci sono commit: `/kb-ingest decision "<titolo>"`
+   - Se è `lesson [descrizione]`: usa la descrizione del bug/problema risolto (più la conversazione, se pertinente). Via rapida quando non ci sono commit: `/kb-ingest lesson "<descrizione>"`
    - Se è `handoff`: segui il caso "handoff" qui sotto, che sostituisce i passi 3-8
 
 3. **Salva raw** in `$LLM_WIKI_PATH/raw/` con nome `YYYY-MM-DD-[slug].md`:
@@ -61,6 +61,8 @@ Esegui un ingest nella LLM Wiki per il progetto o argomento specificato: $ARGUME
 ## Caso handoff
 
 `/kb-ingest handoff` consolida le note lasciate da una sessione che non poteva scrivere in KB e wiki (cloud, usa-e-getta, o un altro strumento come Codex CLI). Si lancia dal repo del progetto, in una sessione locale con KB e wiki scrivibili.
+
+Qui la sorgente sono le note, non la conversazione: la sessione che le ha scritte non è questa.
 
 1. Leggi ogni file `docs/kb-handoff/*.md` del progetto corrente. Se non ce ne sono, dillo e fermati.
 2. Per ogni nota segui la sua sezione "Dove va" (o "Where it goes") e integra "Cosa è stato imparato" (o "What was learned") nella pagina di destinazione, con la struttura e lo stile già in uso in quel file. Non duplicare ciò che c'è già.

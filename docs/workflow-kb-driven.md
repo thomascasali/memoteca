@@ -74,7 +74,19 @@ Le soluzioni naïve falliscono perché:
 
 ---
 
-## I 5 comandi
+## I 6 comandi
+
+### `/kb-init [codex]`
+
+**Quando**: una volta, per preparare la tua wiki e la tua KB (col plugin: `/memoteca:kb-init`).
+
+**Cosa fa**:
+1. Propone `~/llm-wiki` e `~/memoteca-kb`, non sovrascrive mai una cartella non vuota
+2. Crea la wiki dal modello e una KB vuota con le cartelle che i comandi usano
+3. `git init` e primo commit in entrambe (un remote privato solo se lo chiedi)
+4. Imposta `LLM_WIKI_PATH` e `KB_PATH` nella chiave `env` di `~/.claude/settings.json`, dopo aver mostrato il diff
+5. Con `codex` prepara anche Codex CLI (vedi [l'adattatore Codex](adattatore-codex.md))
+
 
 ### `/kb-ingest [target]`
 

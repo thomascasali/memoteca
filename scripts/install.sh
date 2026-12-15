@@ -45,7 +45,7 @@ echo "  - 14 subagent (4 orchestratori + 10 specialisti), con frontmatter YAML (
 echo "  - 16 pattern generalizzati + convenzioni personali IT (patterns/)"
 echo "  - Workflow comuni (workflows/)"
 echo "  - 13 skill (skills/), tra cui patterns, che dà il percorso di pattern e workflow"
-echo "  - 5 comandi /kb-* (commands/)"
+echo "  - 6 comandi /kb-* (commands/)"
 echo "  (l'hook degli standard per contesto, hooks/ e standards/, funziona solo come plugin)"
 echo ""
 echo -e "${RED}Sovrascriverà i file con lo stesso nome esistenti in $CLAUDE_HOME${NC}"

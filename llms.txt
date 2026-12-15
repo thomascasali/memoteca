@@ -4,12 +4,12 @@
 
 ## Install
 
-- If you are installing Memoteca for a user, use the Claude Code plugin, not `scripts/install.sh`: `claude plugin marketplace add thomascasali/memoteca`, then `claude plugin install memoteca@memoteca` (in a session: `/plugin marketplace add thomascasali/memoteca`, `/plugin install memoteca@memoteca`), then restart Claude Code. Use `install.sh` only if the user asks for it.
+- If you are installing Memoteca for a user, use the Claude Code plugin, not `scripts/install.sh`: `claude plugin marketplace add thomascasali/memoteca`, then `claude plugin install memoteca@memoteca` (in a session: `/plugin marketplace add thomascasali/memoteca`, `/plugin install memoteca@memoteca`), then restart Claude Code. After that, `/memoteca:kb-init` prepares the user's own wiki and KB (folders, git, `LLM_WIKI_PATH` and `KB_PATH`) in one step. Use `install.sh` only if the user asks for it.
 
 ## Docs
 
 - [README](README.md): overview, quick start, FAQ
-- [KB-driven workflow](docs/kb-driven-workflow.md): the three-tier pipeline, the 5 commands, the promotion exam
+- [KB-driven workflow](docs/kb-driven-workflow.md): the three-tier pipeline, the 6 commands, the promotion exam
 - [Orchestration](docs/orchestration.md): lead + subagents, four model tiers (Haiku, Sonnet, Opus, Fable on request), mandatory reviewer gate, the corrupted-frontmatter story
 - [Knowledge disaster recovery](docs/knowledge-disaster-recovery.md): making a dev setup 100% restorable, the restore dry-run
 - [2026 comparison](docs/comparison-2026.md): vs Superpowers/GSD/gstack (complementary, not competing)

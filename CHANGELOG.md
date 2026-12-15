@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.8.1] - 2026-12-15
+
+Gaps found while writing an install-from-zero card for an outside person on Windows.
+
+### Added
+- `commands/kb-init.md` (`/memoteca:kb-init [codex]`): with the plugin alone, prepares your wiki and KB. Proposes `~/llm-wiki` and `~/memoteca-kb`, never overwrites a non-empty folder (an already valid one is left as it is, so it is safe to rerun), copies the wiki template, creates an empty KB with the folders the commands use (`patterns/`, `project-memories/`, `knowledge-base/`), runs `git init` and a first commit in both, and merges `LLM_WIKI_PATH` and `KB_PATH` into the `env` key of `~/.claude/settings.json` after showing the diff. With `codex` it also appends to `~/.codex/AGENTS.md` and copies the two skills. It asks before every write outside the two new folders. The template is looked up at `${CLAUDE_PLUGIN_ROOT}`, then in the current folder, then in the plugin cache under `~/.claude/plugins/`, because the Claude Code documentation is inconsistent on whether `${CLAUDE_PLUGIN_ROOT}` is expanded in command bodies.
+- Commands go from 5 to 6 (README, `llms.txt`, `TESTING-GUIDE.md`, `scripts/install.sh`, workflow docs).
+
+### Changed
+- README (English and Italian), installation: the main path is now the plugin plus `/memoteca:kb-init`; the by-hand steps stay as a shorter alternative. New section "Your wiki and your KB". It explains `LLM_WIKI_PATH` (your wiki) and `KB_PATH` (your stable KB), that the KB is your own copy of the repo (a fork, or a clone with its own remote or none) and never a clone you pull updates into, how to set the variables (`setx` plus a new terminal and a restart of Claude Code on Windows, `export` in the shell profile on macOS and Linux), and that the wiki copy needs `git init` and a first commit because `/kb-ingest` and `/kb-promote` commit in it (a private remote is optional).
+- `commands/kb-ingest.md`: when it runs in the session where the work was done, the current conversation is also a source (what was decided, what was solved, what is open), not only `git log` and status files. The quick routes `/kb-ingest lesson "<description>"` and `/kb-ingest decision "<title>"` are documented. The handoff case says its source is the notes, not the conversation.
+- `docs/codex.md` and `docs/adattatore-codex.md`: how to start the skills (implicitly, in words, or with `$name`; only the first two were verified), append to an existing global `AGENTS.md` instead of replacing it, add only the `[windows]` section to an existing `config.toml` and how to recognise "blocked by policy", first launch in a repository, skills seen from the next session (deduced).
+- `.claude-plugin/plugin.json`: version 0.8.1.
+
 ## [0.8.0] - 2026-12-15
 
 An experimental adapter so Codex CLI can read the same KB and wiki, based on one real cross-tool trial.
