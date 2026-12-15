@@ -181,7 +181,7 @@ Already ran `install.sh`? Remove what it copied, then install the plugin. From t
 bash scripts/install.sh --uninstall
 ```
 
-On Windows it can take 15 to 30 seconds. It lists what it will remove and what it leaves, and asks before removing (`--yes` skips the question). It removes only files identical to a Memoteca version (any release, line endings ignored); a file you edited is reported as "modificato da te, lo lascio" and stays, and so does any file of yours. It never touches `settings.json`, `CLAUDE.md`, memories, projects, or your wiki and KB. Then, in Claude Code:
+On Windows it can take 15 to 30 seconds, and it can stay silent for up to a minute before showing the list: wait. It lists what it will remove and what it leaves, and asks before removing (`--yes` skips the question). It removes only files identical to a Memoteca version (any release, line endings ignored); a file you edited is reported as "modificato da te, lo lascio" and stays, and so does any file of yours. It never touches `settings.json`, `CLAUDE.md`, memories, projects, or your wiki and KB. Then, in Claude Code:
 
 ```
 /plugin marketplace add thomascasali/memoteca
@@ -520,7 +520,7 @@ Hai già lanciato `install.sh`? Togli ciò che ha copiato, poi installa il plugi
 bash scripts/install.sh --uninstall
 ```
 
-Su Windows può impiegare da 15 a 30 secondi. Elenca cosa rimuove e cosa lascia, e chiede conferma prima di rimuovere (`--yes` salta la domanda). Rimuove solo i file identici a una versione di Memoteca (qualunque release, ignorando i ritorni a capo); un file che hai modificato è segnalato come "modificato da te, lo lascio" e resta, come ogni file tuo. Non tocca mai `settings.json`, `CLAUDE.md`, memorie, progetti, né la tua wiki e la tua KB. Poi, in Claude Code:
+Su Windows può impiegare da 15 a 30 secondi e può restare fermo fino a un minuto prima di mostrare la lista: attendi. Elenca cosa rimuove e cosa lascia, e chiede conferma prima di rimuovere (`--yes` salta la domanda). Rimuove solo i file identici a una versione di Memoteca (qualunque release, ignorando i ritorni a capo); un file che hai modificato è segnalato come "modificato da te, lo lascio" e resta, come ogni file tuo. Non tocca mai `settings.json`, `CLAUDE.md`, memorie, progetti, né la tua wiki e la tua KB. Poi, in Claude Code:
 
 ```
 /plugin marketplace add thomascasali/memoteca
@@ -542,7 +542,7 @@ Usa un metodo solo, non entrambi, altrimenti ogni agente, skill e comando compar
 
 `~/.claude` su Windows è `%USERPROFILE%\.claude`. Lascia i file che hai scritto tu.
 
-#### (Facoltativo) La tua wiki e la tua KB
+### (Facoltativo) La tua wiki e la tua KB
 
 Il sistema KB-driven completo usa due cartelle tue e due variabili d'ambiente che le indicano: `LLM_WIKI_PATH` (la tua wiki, la memoria di lavoro) e `KB_PATH` (la tua KB stabile, dove scrive `/kb-promote`). Senza, `/kb-ingest`, `/kb-query`, `/kb-promote` e `/kb-lint` non sanno dove leggere e scrivere.
 

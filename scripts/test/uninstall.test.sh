@@ -46,7 +46,7 @@ echo "# mia modifica" >> "$CLAUDE_CONFIG_DIR/agents/reviewer.md"
 echo "# estraneo" > "$CLAUDE_CONFIG_DIR/agents/mio-agente.md"
 mkdir -p "$CLAUDE_CONFIG_DIR/skills/mia-skill" && echo "# mia" > "$CLAUDE_CONFIG_DIR/skills/mia-skill/SKILL.md"
 # un file di CRLF (clone Windows) deve essere riconosciuto
-sed -i 's/$/\r/' "$CLAUDE_CONFIG_DIR/commands/kb-query.md"
+awk '{ printf "%s\r\n", $0 }' "$CLAUDE_CONFIG_DIR/commands/kb-query.md" > "$WORK/kbq.crlf" && mv -f "$WORK/kbq.crlf" "$CLAUDE_CONFIG_DIR/commands/kb-query.md"
 # un file mio dentro una cartella di skill di Memoteca: la cartella deve restare
 echo "mio" > "$CLAUDE_CONFIG_DIR/skills/patterns/mio.txt"
 
