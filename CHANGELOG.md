@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- README, "Does this only work with Claude Code?": reports the December 2026 cross-tool trial with Codex CLI (`AGENTS.md` and two skills on the same KB and wiki; subagents and hooks not tested).
+
 ## [0.7.0] - 2026-12-14
 
 Standards that arrive by themselves when a session starts, and one rule for slides.

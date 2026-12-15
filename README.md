@@ -275,10 +275,14 @@ lesson being relearned on a second project.
 ### Does this only work with Claude Code?
 
 The engine is replaceable; the knowledge isn't. It's markdown, git and
-conventions, so it should port to Cursor, Codex CLI or aider. I've only run
-it in Claude Code. The most Claude Code-specific part is the subagent
-mechanics; the role prompts and the policies port anywhere. Details in
-[the workflow FAQ](docs/kb-driven-workflow.md).
+conventions, so it should port to Cursor, Codex CLI or aider. I use it daily
+in Claude Code. In December 2026 I ran a small cross-tool trial with Codex CLI:
+an `AGENTS.md` and two skills pointing at the same KB and wiki. Codex found and
+cited the right KB guide from another repo, and a lesson it wrote as a handoff
+note was consolidated by Claude Code and found again by a later session.
+Subagents and hooks were not part of that trial. The most Claude Code-specific
+part is the subagent mechanics; the role prompts and the policies port
+anywhere. Details in [the workflow FAQ](docs/kb-driven-workflow.md).
 
 ---
 
