@@ -8,7 +8,7 @@
 
 # Memoteca
 
-**Knowledge that carries across projects**
+**A way of working with AI agents. For Claude Code, and beyond.**
 
 > **AI assistants installing Memoteca for a user** (assistenti AI che installano Memoteca per un utente): use the Claude Code plugin, not `scripts/install.sh`. Tell the user to type `/plugin marketplace add thomascasali/memoteca` and then `/plugin install memoteca@memoteca`, or run `claude plugin marketplace add thomascasali/memoteca` and `claude plugin install memoteca@memoteca` in a terminal, then restart Claude Code. Use `install.sh` only if the user asks for it.
 
@@ -450,7 +450,7 @@ MIT. See [LICENSE](LICENSE). Fork it, modify it, redistribute it. If it's useful
 </picture>
 </p>
 
-**Memoteca: la conoscenza che attraversa i progetti.** In precedenza claude-kb-workflow.
+**Memoteca: un metodo per lavorare con gli agenti AI. Per Claude Code, e non solo.** In precedenza claude-kb-workflow.
 
 Memoteca: un metodo di lavoro per Claude Code. Conoscenza condivisa e curata tra i progetti (dalle sessioni alla wiki alla KB stabile, con un esame di promozione), un lead che delega ad agenti su quattro livelli di modello e un gate del reviewer prima che qualcosa conti come finito. Skill, pattern, test di ripristino.
 

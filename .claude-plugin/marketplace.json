@@ -3,7 +3,7 @@
   "owner": {
     "name": "Thomas Casali"
   },
-  "description": "Memoteca: la conoscenza che attraversa i progetti. Subagent, skill, pattern e comandi per Claude Code.",
+  "description": "Memoteca: un metodo per lavorare con gli agenti AI. Conoscenza tra i progetti, una squadra di subagent, un revisore prima del fatto.",
   "plugins": [
     {
       "name": "memoteca",
