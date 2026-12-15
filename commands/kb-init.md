@@ -39,9 +39,11 @@ Con l'argomento `codex` esegui anche il passo 8 senza chiederlo; senza argomento
 
 7. **Variabili d'ambiente.** Imposta `LLM_WIKI_PATH` e `KB_PATH` nella chiave `env` del file dei settings utente: `$CLAUDE_CONFIG_DIR/settings.json` se la variabile `CLAUDE_CONFIG_DIR` è impostata, altrimenti `~/.claude/settings.json` (su Windows `%USERPROFILE%\.claude\settings.json`):
    - leggi il file se esiste; se non è JSON valido, fermati e non scrivere;
+   - la modifica la fai con lo strumento Edit o Write di Claude Code sul file JSON, non con script PowerShell o bash. Claude Code chiederà all'utente il permesso di modificare le proprie impostazioni: è normale, avvisalo prima. Non creare file di backup che l'utente non ha chiesto;
    - fai il merge: aggiungi o aggiorna solo queste due chiavi dentro `env`, lascia intatto tutto il resto;
+   - nello stesso merge aggiungi i percorsi assoluti della wiki e della KB all'array `permissions.additionalDirectories` (lo crei se manca), senza duplicati e senza perdere le voci esistenti: così i comandi `kb-*` leggono e scrivono wiki e KB da qualunque progetto senza chiedere ogni volta. La documentazione descrive la chiave ma non la forma dei percorsi: usa percorsi assoluti, e su Windows a barre normali (`C:/Users/<nome>/llm-wiki`) se hai dubbi sull'escape delle barre inverse nel JSON;
    - se `LLM_WIKI_PATH` o `KB_PATH` esistono già con un valore diverso da quello scelto, segnalalo esplicitamente (valore attuale e nuovo) e chiedi prima di cambiarlo; se l'utente non vuole, lascia il valore com'è;
-   - **mostra il diff** (prima e dopo) e chiedi conferma prima di scrivere;
+   - **mostra il diff** (prima e dopo), con `env` e `permissions.additionalDirectories`, e chiedi conferma prima di scrivere;
    - dopo la scrittura spiega che le variabili valgono dalla prossima sessione di Claude Code: riavvia per essere sicuro. La documentazione dice che i valori nuovi di `env` si applicano anche alla sessione in corso, ma non dice se li vedono i comandi di shell lanciati da qui: non darlo per certo;
    - alternativa per chi non vuole toccare i settings: Windows `setx LLM_WIKI_PATH "<percorso>"` e `setx KB_PATH "<percorso>"` (poi un nuovo terminale e riavvio di Claude Code); macOS e Linux `export` nel profilo della shell.
 
@@ -51,7 +53,7 @@ Con l'argomento `codex` esegui anche il passo 8 senza chiederlo; senza argomento
    - Windows: non toccare `config.toml`. Spiega che la sezione `[windows] sandbox = "unelevated"` (esempio in `adapters/codex/config.toml.example`) serve solo se i comandi di Codex vengono rifiutati con "blocked by policy"; se `config.toml` esiste, vi si aggiunge solo quella sezione;
    - Codex vede le skill nuove dalla sessione successiva (dedotto, non trovato nella documentazione).
 
-9. **Riepilogo** (poche righe): percorsi creati o già validi, cosa è stato scritto in `settings.json` (o l'alternativa scelta), cosa è stato scritto per Codex, e il prossimo passo: a fine di una sessione di lavoro lancia `/kb-ingest <progetto>` (con il plugin `/memoteca:kb-ingest <progetto>`).
+9. **Riepilogo** (poche righe): percorsi creati o già validi, cosa è stato scritto in `settings.json`, variabili e cartelle consentite (o l'alternativa scelta), cosa è stato scritto per Codex, **riavvia Claude Code per rendere attive le variabili**, e il prossimo passo: a fine di una sessione di lavoro lancia `/kb-ingest <progetto>` (con il plugin `/memoteca:kb-ingest <progetto>`).
 
 ## Idempotenza
 
