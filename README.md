@@ -159,7 +159,7 @@ With the plugin, names carry the `memoteca:` prefix: agents are `memoteca:review
 
 **To update**: run `/plugin marketplace update memoteca`, then open `/plugin`, go to the Installed tab, select memoteca and choose Update now. From a terminal: `claude plugin update memoteca@memoteca`. Restart Claude Code. Third-party marketplaces do not update on their own unless you turn auto-update on in the Marketplaces tab.
 
-If you see `/kb-ingest` without the `memoteca:` prefix, Memoteca was installed with the script (also when you asked Claude to install it from this repo): `/plugin` cannot update it. Switch to the plugin as described in "Already installed with the script?" below.
+If you see `/kb-ingest` without the `memoteca:` prefix, Memoteca was installed with the script (also when you asked Claude to install it from this repo): `/plugin` cannot update it. Switch to the plugin as described in "Switching from the install script to the plugin" below.
 
 #### Alternative: the install script
 
@@ -173,9 +173,28 @@ cd memoteca
 
 Restart Claude Code and ask: "Show me the agent decision tree".
 
-#### Already installed with the script?
+#### Switching from the install script to the plugin
 
-Use one method, not both, or you get every agent, skill and command twice. Before installing the plugin, remove the files the script copied:
+Already ran `install.sh`? Remove what it copied, then install the plugin. From the clone you installed from:
+
+```bash
+bash scripts/install.sh --uninstall
+```
+
+It lists what it will remove and what it leaves, and asks before removing (`--yes` skips the question). It removes only files identical to a Memoteca version (any release, line endings ignored); a file you edited is reported as "modificato da te, lo lascio" and stays, and so does any file of yours. It never touches `settings.json`, `CLAUDE.md`, memories, projects, or your wiki and KB. Then, in Claude Code:
+
+```
+/plugin marketplace add thomascasali/memoteca
+/plugin install memoteca@memoteca
+```
+
+Restart Claude Code and run `/memoteca:kb-init` to prepare your wiki and KB (it leaves existing valid ones untouched).
+
+**Already have the plugin and want the new version?** `/plugin marketplace update memoteca`, then `/plugin`, Installed tab, memoteca, Update now (from a terminal: `claude plugin marketplace update memoteca`, then `claude plugin update memoteca@memoteca`; the catalog and the plugin are two separate steps), then run `/reload-plugins` or start a new session. If it answers "already at the latest version", the release did not change the plugin version.
+
+#### Without the uninstall option
+
+Use one method, not both, or you get every agent, skill and command twice. If you prefer to remove the files by hand instead of `--uninstall`, these are the ones the script copied:
 
 - `~/.claude/agents/`: the 14 files `quick-worker`, `fast-worker`, `deep-reasoner`, `fable-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (each `.md`)
 - `~/.claude/skills/`: the folders `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`, `patterns`, `valuta-strumento`, `testi-umani`, `approvazione-telegram`, `claude-in-chrome`, `image-gen`, `allineamento-github-wiki-kb`
@@ -364,6 +383,7 @@ memoteca/
     ├── restore-test.sh          # Restore test on an empty temporary HOME
     ├── lib/secret-scan.sh       # Secret scanner, also used by .githooks/pre-commit
     ├── lib/frontmatter-lint.sh  # YAML frontmatter check for agents and skills (pre-commit)
+    ├── lib/uninstall.sh         # install.sh --uninstall: removes only unmodified Memoteca files (list in lib/install-manifest.txt)
     └── test/                    # Scanner, lint, kb-commit and session-start tests
 ```
 
@@ -478,7 +498,7 @@ Con il plugin i nomi hanno il prefisso `memoteca:`: gli agenti sono `memoteca:re
 
 **Per aggiornare**: scrivi `/plugin marketplace update memoteca`, poi apri `/plugin`, vai su Installed, scegli memoteca e Update now. Da terminale: `claude plugin update memoteca@memoteca`. Riavvia Claude Code. I marketplace di terzi non si aggiornano da soli, a meno che tu attivi l'auto-update nella scheda Marketplaces.
 
-Se vedi `/kb-ingest` senza il prefisso `memoteca:`, Memoteca è stata installata con lo script (anche quando hai chiesto a Claude di installarla da questo repo): `/plugin` non la aggiorna. Passa al plugin come spiegato in "Hai già installato con lo script?" qui sotto.
+Se vedi `/kb-ingest` senza il prefisso `memoteca:`, Memoteca è stata installata con lo script (anche quando hai chiesto a Claude di installarla da questo repo): `/plugin` non la aggiorna. Passa al plugin come spiegato in "Passare da install.sh al plugin" qui sotto.
 
 #### In alternativa: lo script di installazione
 
@@ -492,9 +512,28 @@ cd memoteca
 
 Poi riavvia Claude Code: agenti, pattern e skill sono da subito disponibili.
 
-#### Hai già installato con lo script?
+#### Passare da install.sh al plugin
 
-Usa un metodo solo, non entrambi, altrimenti ogni agente, skill e comando compare due volte. Prima di installare il plugin togli i file copiati dallo script:
+Hai già lanciato `install.sh`? Togli ciò che ha copiato, poi installa il plugin. Dal clone da cui hai installato:
+
+```bash
+bash scripts/install.sh --uninstall
+```
+
+Elenca cosa rimuove e cosa lascia, e chiede conferma prima di rimuovere (`--yes` salta la domanda). Rimuove solo i file identici a una versione di Memoteca (qualunque release, ignorando i ritorni a capo); un file che hai modificato è segnalato come "modificato da te, lo lascio" e resta, come ogni file tuo. Non tocca mai `settings.json`, `CLAUDE.md`, memorie, progetti, né la tua wiki e la tua KB. Poi, in Claude Code:
+
+```
+/plugin marketplace add thomascasali/memoteca
+/plugin install memoteca@memoteca
+```
+
+Riavvia Claude Code e lancia `/memoteca:kb-init` per preparare wiki e KB (se ci sono già e sono valide non le tocca).
+
+**Hai già il plugin e vuoi la versione nuova?** `/plugin marketplace update memoteca`, poi `/plugin`, scheda Installed, memoteca, Update now (da terminale: `claude plugin marketplace update memoteca`, poi `claude plugin update memoteca@memoteca`; catalogo e plugin sono due passi separati), poi lancia `/reload-plugins` o apri una nuova sessione. Se risponde "already at the latest version", la release non ha cambiato la versione del plugin.
+
+#### Senza l'opzione di disinstallazione
+
+Usa un metodo solo, non entrambi, altrimenti ogni agente, skill e comando compare due volte. Se preferisci togliere i file a mano invece di usare `--uninstall`, sono questi, quelli che lo script ha copiato:
 
 - `~/.claude/agents/`: i 14 file `quick-worker`, `fast-worker`, `deep-reasoner`, `fable-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (ognuno `.md`)
 - `~/.claude/skills/`: le cartelle `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`, `patterns`, `valuta-strumento`, `testi-umani`, `approvazione-telegram`, `claude-in-chrome`, `image-gen`, `allineamento-github-wiki-kb`

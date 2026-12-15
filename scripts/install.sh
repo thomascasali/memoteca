@@ -4,6 +4,7 @@
 # Installazione interattiva degli agenti, pattern, skill, comandi.
 # Alternativa al plugin (/plugin marketplace add thomascasali/memoteca).
 # Su Windows va lanciato da Git Bash.
+# bash scripts/install.sh --uninstall [--yes] rimuove ciò che ha installato.
 # ============================================
 
 set -e
@@ -16,6 +17,10 @@ for arg in "$@"; do
     case "$arg" in
         --yes|-y)
             ASSUME_YES=1
+            ;;
+        --uninstall)
+            # Rimuove ciò che questo script ha installato (vedi scripts/lib/uninstall.sh).
+            exec bash "$REPO_DIR/scripts/lib/uninstall.sh" "$@"
             ;;
     esac
 done
@@ -131,4 +136,4 @@ echo "  3. Test rapido:"
 echo "       In Claude Code, scrivi: 'Mostrami il decision tree degli agenti'"
 echo "       (Dovrebbe leggere ~/.claude/README-AGENTI.md)"
 echo ""
-echo -e "${BLUE}Per disinstallare: rimuovi i file da $CLAUDE_HOME/agents,patterns,workflows,skills,commands${NC}"
+echo -e "${BLUE}Per disinstallare: bash scripts/install.sh --uninstall (rimuove solo i file identici a quelli di Memoteca)${NC}"
