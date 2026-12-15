@@ -34,7 +34,7 @@ Gli altri posti tengono al massimo un link o una riga. Se stai per copiare un fa
 3. **Strada in base alla sessione.**
    - Sessione locale, con KB e wiki scrivibili: ingest con `/kb-ingest` (con il plugin `/memoteca:kb-ingest`), oppure scrivi tu nelle pagine giuste.
    - Sessione cloud, con KB e wiki in sola lettura: scrivi una nota in `docs/kb-handoff/AAAA-MM-GG-<slug>.md` nel repo del progetto e committala lì. Non si scrive in KB o wiki da una sessione cloud.
-4. **Consolidamento in locale (handoff).** `/kb-ingest` non legge `docs/kb-handoff/`: lo fai a mano, in una sessione locale.
+4. **Consolidamento in locale (handoff).** In una sessione locale lancia `/kb-ingest handoff` (con il plugin `/memoteca:kb-ingest handoff`), oppure fai gli stessi passi a mano.
    - Leggi ogni nota. Segui la sua sezione "Dove va".
    - Integra "Cosa è stato imparato" nella pagina di destinazione, con la struttura e lo stile già in uso in quel file.
    - Se la nota contiene un segreto, fermati e segnalalo. Non lo copiare.

@@ -28,7 +28,7 @@ information, which place is the source, and what the other places are allowed to
 | **Post-mortem or dated lesson** | `wiki/lessons/` | log: one line |
 | **Chronology and history** | a summary page in the wiki, plus git | nothing |
 | **Secrets** | the password manager, or the server's `.env` | everywhere else: only where the secret lives, never its value |
-| **Note from a temporary session** (for example a cloud or throwaway one) | `docs/kb-handoff/` in the project repo | folded into the wiki by hand (`/kb-ingest` does not read `docs/kb-handoff/`), then removed |
+| **Note from a temporary session** (for example a cloud or throwaway one) | `docs/kb-handoff/` in the project repo | folded in with `/kb-ingest handoff`, then removed |
 
 `wiki/infra/` is not in the starter template. Create it when you have shared resources to inventory.
 

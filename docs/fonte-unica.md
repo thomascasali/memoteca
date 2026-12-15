@@ -28,7 +28,7 @@ per ogni tipo di informazione, qual è la fonte e cosa possono contenere gli alt
 | **Post-mortem o lezione datata** | `wiki/lessons/` | log: una riga |
 | **Cronologia e panoramica storica** | una pagina di riepilogo nella wiki, più git | niente |
 | **Secret** | il password manager, o il `.env` sul server | ovunque altrove: solo dove stanno, mai il valore |
-| **Nota da sessione temporanea** (per esempio cloud o usa-e-getta) | `docs/kb-handoff/` nel repo del progetto | consolidata nella wiki a mano (`/kb-ingest` non legge `docs/kb-handoff/`), poi rimossa |
+| **Nota da sessione temporanea** (per esempio cloud o usa-e-getta) | `docs/kb-handoff/` nel repo del progetto | consolidata con `/kb-ingest handoff`, poi rimossa |
 
 `wiki/infra/` non c'è nel template di partenza. Creala quando hai risorse condivise da inventariare.
 

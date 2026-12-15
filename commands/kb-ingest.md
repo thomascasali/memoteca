@@ -20,6 +20,7 @@ Esegui un ingest nella LLM Wiki per il progetto o argomento specificato: $ARGUME
      - Leggi `CLAUDE.md` header per stato corrente
    - Se è `decision [titolo]`: usa le note fornite dall'utente
    - Se è `lesson [descrizione]`: usa la descrizione del bug/problema risolto
+   - Se è `handoff`: segui il caso "handoff" qui sotto, che sostituisce i passi 3-8
 
 3. **Salva raw** in `$LLM_WIKI_PATH/raw/` con nome `YYYY-MM-DD-[slug].md`:
    - Formato: metadata header (fonte, data raccolta) + contenuto grezzo
@@ -55,6 +56,16 @@ Esegui un ingest nella LLM Wiki per il progetto o argomento specificato: $ARGUME
    ```
    git -C $LLM_WIKI_PATH add -A && git commit -m "wiki: ingest [target] - YYYY-MM-DD"
    ```
+
+## Caso handoff
+
+`/kb-ingest handoff` consolida le note lasciate da una sessione che non poteva scrivere in KB e wiki (cloud, usa-e-getta, o un altro strumento come Codex CLI). Si lancia dal repo del progetto, in una sessione locale con KB e wiki scrivibili.
+
+1. Leggi ogni file `docs/kb-handoff/*.md` del progetto corrente. Se non ce ne sono, dillo e fermati.
+2. Per ogni nota segui la sua sezione "Dove va" e integra "Cosa è stato imparato" nella pagina di destinazione, con la struttura e lo stile già in uso in quel file. Non duplicare ciò che c'è già.
+3. Se la nota contiene un secret (token, password, chiave), fermati e segnalalo: non copiarlo.
+4. Commit mirato dei file toccati in KB e wiki (`git -C $LLM_WIKI_PATH ...`, `git -C $KB_PATH ...`), mai `add -A`.
+5. Solo dopo il commit, rimuovi dal repo del progetto le note consolidate con `git rm` e un commit. Il push del progetto segue le sue regole.
 
 ## Nota
 
