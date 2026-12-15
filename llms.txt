@@ -17,6 +17,7 @@
 - [Single source of truth](docs/single-source-of-truth.md): which kind of information lives where, and what the other places may hold
 - [Incremental review log](docs/incremental-review-log.md): review only the diff since the last logged review
 - [Standards at session start](standards/README.md): a SessionStart hook (plugin only) injects short standard cards by project context (compose file, frontend, social login); the rules live in each card's frontmatter, add your own with `MEMOTECA_STANDARDS_DIR`
+- [Codex CLI adapter](docs/codex.md): experimental `AGENTS.md` and two skills (`adapters/codex/`) so Codex reads the same KB and wiki, lessons come back through `docs/kb-handoff/`; one cross-tool trial, subagents and hooks not tried
 - [Design skills](docs/design-skills.md): the UI, design system, branding, banner and slides skills we recommend, installed from their own project (not redistributed), and how they pair with `image-gen`
 
 ## Italiano
@@ -26,4 +27,5 @@
 - [Disaster recovery della conoscenza](docs/disaster-recovery-conoscenza.md)
 - [Fonte unica](docs/fonte-unica.md)
 - [Review log incrementale](docs/review-log-incrementale.md)
+- [Adattatore Codex](docs/adattatore-codex.md)
 - [Skill di design](docs/design-skills.md#italiano)

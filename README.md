@@ -282,7 +282,8 @@ cited the right KB guide from another repo, and a lesson it wrote as a handoff
 note was consolidated by Claude Code and found again by a later session.
 Subagents and hooks were not part of that trial. The most Claude Code-specific
 part is the subagent mechanics; the role prompts and the policies port
-anywhere. Details in [the workflow FAQ](docs/kb-driven-workflow.md).
+anywhere. The adapter files and what was and was not tried are in
+[docs/codex.md](docs/codex.md) (experimental). Details in [the workflow FAQ](docs/kb-driven-workflow.md).
 
 ---
 
@@ -296,6 +297,7 @@ memoteca/
 ├── LICENSE                      # MIT
 ├── .claude-plugin/              # plugin.json + marketplace.json (the plugin is the repo root)
 ├── .githooks/                   # pre-commit hook: secret scan on staged files
+├── adapters/codex/              # Experimental Codex CLI adapter: AGENTS.md, two skills, config example (not loaded by the plugin)
 ├── hooks/                       # hooks.json: SessionStart hook (plugin only)
 ├── standards/                   # Standard cards injected at session start by project context
 ├── .gitattributes               # LF line endings for scripts, hook and scanner rules
@@ -354,6 +356,7 @@ memoteca/
 │   ├── incremental-review-log.md / review-log-incrementale.md  # Review only what changed since the last review
 │   ├── knowledge-disaster-recovery.md / disaster-recovery-conoscenza.md  # 100%-restorable knowledge
 │   ├── kb-driven-workflow.md / workflow-kb-driven.md    # + retroactive census from transcripts
+│   ├── codex.md / adattatore-codex.md  # Experimental Codex CLI adapter: what was tried, install, gotchas
 │   ├── design-skills.md         # Recommended design skills (English and Italian in one page)
 │   └── comparison-2026.md / confronto-superpowers.md
 └── scripts/

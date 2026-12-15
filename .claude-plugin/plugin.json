@@ -1,6 +1,6 @@
 {
   "name": "memoteca",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Metodo di lavoro per Claude Code: 14 subagent su quattro livelli di modello, pattern di produzione, skill di metodo e comandi /kb-* per la pipeline sessioni, wiki, KB.",
   "author": {
     "name": "Thomas Casali"

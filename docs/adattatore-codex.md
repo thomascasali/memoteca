@@ -1,0 +1,90 @@
+# Adattatore per Codex CLI (sperimentale)
+
+> 🇬🇧 English version: [docs/codex.md](codex.md)
+
+Un modo sperimentale per far leggere a [OpenAI Codex CLI](https://github.com/openai/codex) la stessa KB e la stessa LLM wiki che costruisce Memoteca, e per riportare indietro le lezioni. Poggia su una sola prova incrociata reale, descritta qui sotto con i suoi limiti. Io Codex non lo uso ogni giorno: pubblico e aspetto le issue.
+
+## Cos'è
+
+Tre cose piccole in [`adapters/codex/`](../adapters/codex/):
+
+- `AGENTS.md`: modello di istruzioni globali per Codex. Dice dove stanno KB e wiki, che per lui sono in sola lettura, e che le lezioni vanno in `docs/kb-handoff/` del repo del progetto.
+- `skills/kb-query` e `skills/kb-handoff`: due skill di Codex. La prima cerca in KB e wiki e risponde citando i file. La seconda scrive la nota di handoff.
+- `config.toml.example`: un'impostazione commentata per Windows, vedi i gotcha.
+
+Il plugin non carica `adapters/`: Claude Code legge solo `skills/`, `agents/`, `commands/` e `hooks/`. I file sono lì da copiare a mano.
+
+## Cosa è stato provato
+
+Una prova il 15 dicembre 2026, su un PC Windows 11 con Codex CLI 0.177.4 e un account ChatGPT, nelle due direzioni:
+
+- Da Claude Code a Codex. In un repo di progetto che con Memoteca non c'entra, a Codex è stato chiesto come fare il login con Google e Apple. Ha letto l'indice della wiki, ha trovato la guida giusta in KB e due pagine wiki, le ha citate e ha distinto ciò che la guida copre (un framework) da ciò che usa quel progetto (un altro). Non ha modificato nulla nel repo.
+- Da Codex a Claude Code. In un altro repo Codex ha scritto una nota in `docs/kb-handoff/` con la skill `kb-handoff`. Una sessione locale di Claude Code l'ha integrata nella wiki e rimossa. Una sessione successiva ha ritrovato la lezione.
+
+Tutto qui. Una macchina, una versione, qualche prompt.
+
+## Cosa non è stato provato
+
+- I subagent (la tabella sotto viene solo dalla documentazione).
+- Gli hook, compreso `SessionStart`.
+- macOS e Linux.
+- Altre versioni di Codex CLI, altri modelli, l'estensione per IDE, l'app desktop.
+- Più di un progetto, o sessioni lunghe.
+
+Se qualcosa di questo elenco funziona o si rompe da te, apri una issue.
+
+## Installazione
+
+1. Facoltativo: installa Codex in una cartella sua, così non si mescola con altro.
+
+   ```
+   npm i --prefix <TOOLS_DIR>/codex @openai/codex
+   ```
+
+   Eseguibile: `<TOOLS_DIR>/codex/node_modules/.bin/codex` (`codex.cmd` su Windows).
+2. Facoltativo: dagli una home dedicata, separata da `~/.codex`.
+
+   ```
+   export CODEX_HOME=<TOOLS_DIR>/codex/home            # bash
+   $env:CODEX_HOME = '<TOOLS_DIR>\codex\home'          # PowerShell
+   ```
+
+   Senza, Codex usa `~/.codex`. Lì sta anche il login (`auth.json`): non committare mai quella cartella.
+3. Copia `adapters/codex/AGENTS.md` in `$CODEX_HOME/AGENTS.md` e sostituisci `<KB_DIR>` e `<WIKI_DIR>` con le cartelle della tua KB e della tua wiki.
+4. Copia le due cartelle di skill in `~/.agents/skills/` (tutti i progetti) o in `<repo>/.agents/skills/` (un progetto). Sostituisci gli stessi due segnaposto in `kb-query`.
+5. Solo Windows, se i comandi shell tornano "blocked by policy": copia `config.toml.example` in `$CODEX_HOME/config.toml` e togli il commento all'impostazione.
+
+I file in `adapters/codex/` sono scritti in inglese. Se vuoi risposte in italiano, aggiungi una riga in `AGENTS.md`.
+
+## Come passano le lezioni
+
+Codex non ha accesso in scrittura a KB e wiki per scelta (è una regola in `AGENTS.md`, non un blocco tecnico). Quando impara qualcosa che il codice non mostra, scrive `docs/kb-handoff/AAAA-MM-GG-<slug>.md` nel repo del progetto. Poi, in una sessione locale di Claude Code con KB e wiki scrivibili:
+
+```
+/kb-ingest handoff            # col plugin: /memoteca:kb-ingest handoff
+```
+
+Il comando legge le note, segue la sezione "Dove va" di ciascuna, integra "Cosa è stato imparato", rifiuta di copiare un secret, committa solo i file toccati e poi rimuove dal progetto le note consolidate. È la stessa strada di una sessione cloud. Cosa va dove: [fonte unica](fonte-unica.md).
+
+## Claude Code e Codex a confronto
+
+Dalla documentazione di Codex, dicembre 2026. Non verificato da questo adattatore, salvo la prima riga e quella delle skill.
+
+| Claude Code | Codex CLI |
+|---|---|
+| `CLAUDE.md` globale e per cartella | `AGENTS.md` globale in `CODEX_HOME`, un `AGENTS.md` per cartella nel repo |
+| Skill `SKILL.md` | Skill `SKILL.md` in `.agents/skills/`, uso implicito o con `$nome` |
+| Subagent (markdown con frontmatter) in `agents/` | Subagent in TOML in `.codex/agents/` con `name`, `description`, `developer_instructions` e `model` |
+| Hook in `hooks/hooks.json`, evento `SessionStart` | Hook in `hooks.json`, evento `SessionStart` |
+| Comandi `/kb-*` | Nessun equivalente usato qui: le due skill sostituiscono i comandi che servono a Codex |
+
+## Gotcha su Windows
+
+Visti su Windows 11 nativo (non WSL), Codex CLI 0.177.4.
+
+1. Sandbox predefinita: in `codex exec` ogni comando shell veniva rifiutato con `blocked by policy`, anche una lettura dentro il repo. Con `[windows] sandbox = "unelevated"` in `config.toml` funzionava. `codex sandbox -- <cmd>` funzionava già prima.
+2. Approvazioni: `codex exec` non ha nessuno che risponda, quindi le richieste di approvazione vengono respinte subito. Per le esecuzioni non interattive usa `-c 'approval_policy="never"'` con `--sandbox read-only` (domande) o `--sandbox workspace-write` (scrive solo dentro il repo).
+
+## Segnala
+
+Apri una issue sul [repository](https://github.com/thomascasali/memoteca/issues) con sistema operativo, versione di Codex CLI, cosa hai lanciato e cosa è successo. Un fallimento serve quanto un successo.

@@ -1,9 +1,18 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.0] - 2026-12-15
+
+An experimental adapter so Codex CLI can read the same KB and wiki, based on one real cross-tool trial.
+
+### Added
+- `adapters/codex/`: `AGENTS.md` (global instructions template with `<KB_DIR>` and `<WIKI_DIR>`, KB and wiki read-only for Codex, lessons in `docs/kb-handoff/`), two skills (`kb-query`, `kb-handoff`) to copy into `~/.agents/skills/` or `<repo>/.agents/skills/`, and `config.toml.example` (one commented Windows setting). The plugin does not load this folder.
+- `docs/codex.md` and `docs/adattatore-codex.md`: what the adapter is, what was tried (15 December 2026, one Windows 11 machine, Codex CLI 0.177.4, both directions), what was not (subagents, hooks, macOS, Linux, other versions), install, how lessons travel, a Claude Code to Codex table taken from the Codex documentation, Windows gotchas. Linked from the READMEs and `llms.txt`.
+- `commands/kb-ingest.md`: `/kb-ingest handoff` reads `docs/kb-handoff/*.md` of the current project, integrates each note following its "Where it goes" section, refuses secrets, commits only the touched files, then removes the consolidated notes.
 
 ### Changed
-- README, "Does this only work with Claude Code?": reports the December 2026 cross-tool trial with Codex CLI (`AGENTS.md` and two skills on the same KB and wiki; subagents and hooks not tested).
+- README, "Does this only work with Claude Code?": reports the cross-tool trial with Codex CLI and links `docs/codex.md`. The repo structure lists `adapters/`.
+- `docs/single-source-of-truth.md`, `docs/fonte-unica.md` and `skills/allineamento-github-wiki-kb`: they said `/kb-ingest` does not read `docs/kb-handoff/`; they now point to `/kb-ingest handoff`.
+- `.claude-plugin/plugin.json`: version 0.8.0.
 
 ## [0.7.0] - 2026-12-14
 

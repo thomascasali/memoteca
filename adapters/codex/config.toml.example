@@ -1,0 +1,10 @@
+# Optional: copy to $CODEX_HOME/config.toml (default ~/.codex/config.toml).
+#
+# Windows only. On the native Windows sandbox, in one trial (Codex CLI 0.177.4,
+# Windows 11), `codex exec` rejected every shell command with "blocked by policy",
+# even a read inside the repository. Setting the sandbox to "unelevated" fixed it.
+# Leave it commented out and uncomment it only if you see the same error.
+# On macOS and Linux this adapter has not been tried.
+#
+# [windows]
+# sandbox = "unelevated"
