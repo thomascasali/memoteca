@@ -117,7 +117,7 @@ worked example of a cross-project conventions file rather than as advice for you
 
 ### 4. Methodological skills (`skills/`)
 
-13 skills that Claude picks up from their description, when the description matches:
+14 skills that Claude picks up from their description, when the description matches:
 - `debugging-sistematico` — root cause before the fix
 - `verifica-prima-di-completare` — evidence before declaring "done"
 - `brainstorming-design` — design approval for non-trivial tasks
@@ -131,6 +131,7 @@ worked example of a cross-project conventions file rather than as advice for you
 - `claude-in-chrome` — with several Chrome browsers or profiles, pick the right one by `deviceId` and what to do when the extension does not answer
 - `image-gen` — AI image generation that starts free (quote, mockup, a prompt you paste into a chat app) and calls a paid API only after you approve the quote; API keys stay in environment variables
 - `allineamento-github-wiki-kb` — keeps project repo, wiki and KB aligned: where each piece of information goes, the checks before every push, one control session, and `kb-commit.sh`, which commits and pushes only the files you name
+- `coordinatore-social` — an editorial calendar for social posts kept as one file per post in the project repo, with a script that records your approval against a fingerprint of text and media (change a comma and the OK lapses), a weekly batch to approve in chat or on Telegram, and interchangeable publishing backends (browser, phone, self-hosted Postiz)
 
 For UI, design systems, branding, banners and slides we recommend skills from another project, installed from its own repository. See [design skills](docs/design-skills.md).
 
@@ -199,7 +200,7 @@ Restart Claude Code and run `/memoteca:kb-init` to prepare your wiki and KB (it 
 Use one method, not both, or you get every agent, skill and command twice. If you prefer to remove the files by hand instead of `--uninstall`, these are the ones the script copied:
 
 - `~/.claude/agents/`: the 14 files `quick-worker`, `fast-worker`, `deep-reasoner`, `fable-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (each `.md`)
-- `~/.claude/skills/`: the folders `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`, `patterns`, `valuta-strumento`, `testi-umani`, `approvazione-telegram`, `claude-in-chrome`, `image-gen`, `allineamento-github-wiki-kb`
+- `~/.claude/skills/`: the folders `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`, `patterns`, `valuta-strumento`, `testi-umani`, `approvazione-telegram`, `claude-in-chrome`, `image-gen`, `allineamento-github-wiki-kb`, `coordinatore-social`
 - `~/.claude/commands/`: `kb-init.md`, `kb-ingest.md`, `kb-query.md`, `kb-promote.md`, `kb-lint.md`, `kb-output.md`
 - `~/.claude/README-AGENTI.md`, and the `patterns/` and `workflows/` folders if they hold only the Memoteca files (the plugin brings its own copies)
 
@@ -338,7 +339,7 @@ memoteca/
 │   └── field-notes-it.md        # personal conventions, Italian (worked example)
 ├── workflows/                   # Operational workflows
 │   └── common-tasks.md
-├── skills/                      # 13 skills
+├── skills/                      # 14 skills
 │   ├── patterns/                # Path to patterns/ and workflows/ (plugin and install.sh)
 │   ├── debugging-sistematico/   # Root cause before the fix
 │   ├── verifica-prima-di-completare/  # Evidence before "done"
@@ -351,7 +352,8 @@ memoteca/
 │   ├── approvazione-telegram/   # Ask for an OK on Telegram before an irreversible action
 │   ├── claude-in-chrome/        # Several Chrome browsers: pick by deviceId
 │   ├── image-gen/               # Image generation, free flow first, paid API on approval
-│   └── allineamento-github-wiki-kb/  # Repo, wiki and KB aligned, with kb-commit.sh
+│   ├── allineamento-github-wiki-kb/  # Repo, wiki and KB aligned, with kb-commit.sh
+│   └── coordinatore-social/     # Social calendar, approval by fingerprint, publishing backends
 ├── commands/                    # /kb-* slash commands
 │   ├── kb-init.md
 │   ├── kb-ingest.md
@@ -542,7 +544,7 @@ Riavvia Claude Code e lancia `/memoteca:kb-init` per preparare wiki e KB (se ci 
 Usa un metodo solo, non entrambi, altrimenti ogni agente, skill e comando compare due volte. Se preferisci togliere i file a mano invece di usare `--uninstall`, sono questi, quelli che lo script ha copiato:
 
 - `~/.claude/agents/`: i 14 file `quick-worker`, `fast-worker`, `deep-reasoner`, `fable-reasoner`, `backend-dev`, `frontend-dev`, `mobile-dev`, `devops`, `database`, `integrations`, `realtime-dev`, `ci-cd`, `reviewer`, `security` (ognuno `.md`)
-- `~/.claude/skills/`: le cartelle `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`, `patterns`, `valuta-strumento`, `testi-umani`, `approvazione-telegram`, `claude-in-chrome`, `image-gen`, `allineamento-github-wiki-kb`
+- `~/.claude/skills/`: le cartelle `brainstorming-design`, `debugging-sistematico`, `deploy-production-skill`, `educational-presentation-skill`, `flutter-production-skill`, `verifica-prima-di-completare`, `patterns`, `valuta-strumento`, `testi-umani`, `approvazione-telegram`, `claude-in-chrome`, `image-gen`, `allineamento-github-wiki-kb`, `coordinatore-social`
 - `~/.claude/commands/`: `kb-init.md`, `kb-ingest.md`, `kb-query.md`, `kb-promote.md`, `kb-lint.md`, `kb-output.md`
 - `~/.claude/README-AGENTI.md`, e le cartelle `patterns/` e `workflows/` se contengono solo i file di Memoteca (il plugin porta le sue copie)
 

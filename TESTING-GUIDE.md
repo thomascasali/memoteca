@@ -67,7 +67,7 @@ Lo script ti chiederà conferma e copierà:
 - 14 agenti in `~/.claude/agents/`
 - Pattern in `~/.claude/patterns/`
 - Workflow in `~/.claude/workflows/`
-- 13 skill in `~/.claude/skills/`
+- 14 skill in `~/.claude/skills/`
 - 6 comandi `/kb-*` in `~/.claude/commands/`
 
 Riavvia Claude Code, poi chiedi: `Mostrami il decision tree degli agenti`. Con lo script i nomi restano senza prefisso (`backend-dev`, `/kb-ingest`). L'hook degli standard per contesto (vedi sotto) c'è solo con il plugin.
@@ -263,7 +263,7 @@ Questo è il feedback più utile! Apri una Issue su GitHub con:
 
 - **Agente** = specialista di dominio (es. `backend-dev` per Laravel/Node)
 - **Skill** = metodologia o competenza riusabile (es. `debugging-sistematico`)
-- Agenti hai 14, skill ne hai 13 — gli agenti sono "chi", le skill sono "come"
+- Agenti hai 14, skill ne hai 14 — gli agenti sono "chi", le skill sono "come"
 
 ### "Il sistema KB-driven non lo capisco"
 

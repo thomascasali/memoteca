@@ -29,6 +29,12 @@ skills/approvazione-telegram/SKILL.md
 skills/approvazione-telegram/chiedi_ok.py
 skills/brainstorming-design/SKILL.md
 skills/claude-in-chrome/SKILL.md
+skills/coordinatore-social/SKILL.md
+skills/coordinatore-social/modelli/brief.md
+skills/coordinatore-social/modelli/diffusione.md
+skills/coordinatore-social/modelli/uscita.md
+skills/coordinatore-social/scripts/calendario.py
+skills/coordinatore-social/tests/test_calendario.py
 skills/debugging-sistematico/SKILL.md
 skills/deploy-production-skill/SKILL.md
 skills/educational-presentation-skill/SKILL.md

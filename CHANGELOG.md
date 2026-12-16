@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.9.0] - 2026-12-16
+
+A skill to run the social side of a project: an editorial calendar kept in the repo, approval you cannot skip, and interchangeable ways to publish. Ported by hand from a private KB and generalized.
+
+### Added
+- `skills/coordinatore-social/`: calendar for posts, carousels, reels and stories of one or more projects. One file per post in `docs/social/uscite/` of the project repo is the single source of state; the overview is generated, never saved. Includes a launch plan for an app (T-3 weeks to T+4), resuming a dormant page (read-only audit first), who does what in production, weekly batch approval, measurement with free data only, and a budget proposal that is never spent without an explicit yes.
+- `skills/coordinatore-social/scripts/calendario.py` (Python standard library only): `vista`, `lotto` (HTML preview of the batch), `approva`, `controlla`, `imposta`, `impronta`. Approval is recorded against a sha256 fingerprint of destination, text blocks and asset bytes: change a comma, an image or the account and the OK lapses and scheduling is refused. Only `approva` can write the `approvato` field, state transitions are enforced by a table, near-miss text fences and duplicate keys are errors. 62 tests in `skills/coordinatore-social/tests/` (`python -m pytest -q skills/coordinatore-social/tests`).
+- Backends named `browser-nativo`, `browser-diretto` (Claude in Chrome on a dedicated browser chosen by `deviceId`, see `claude-in-chrome`), `telefono` (you publish from the phone, the agent keeps the record) and `postiz` (self-hosted, public API at `/api/public/v1`, `Authorization` header without `Bearer`, multipart media upload, posts with `type` set to `schedule`, known issues [#2557](https://github.com/gitroomhq/postiz-app/issues/2557) and [#2554](https://github.com/gitroomhq/postiz-app/issues/2554)). `postiz` is known but disabled: `BACKEND_ABILITATI` in the script, or the `CALENDARIO_BACKEND_ABILITATI` environment variable, enables it after a 24-hour trial (a reel and a story scheduled 24 hours ahead come out once, on time).
+- Batch approval in two ways: in chat, or on Telegram with `approvazione-telegram` (one message per post, media sent before the buttons, the OK bound to the sha256 of text plus media, long texts split and never truncated, a social bot separate from the technical one). The skill says plainly that `chiedi_ok.py` covers text and buttons only.
+- Short browser gotchas: the 10 MB `file_upload` limit and the ffmpeg recipe, contenteditable editors, Meta Business Suite story link sticker (it lands in the centre: design stories with a free centre) and Draft.js captions.
+- Outreach as part of every content family: a `diffusione` post format (one per family: tags, Collab invites, messages to chosen people, posts in other people's groups, useful comments, resharing on your own channels), the template `modelli/diffusione.md`, and a `SENZA DIFFUSIONE` warning in `calendario.py vista` when a family has content but no outreach card. No automated likes, follows or bulk direct messages.
+- Templates `modelli/brief.md`, `modelli/uscita.md` and `modelli/diffusione.md`.
+- Skills go from 13 to 14 (README, `TESTING-GUIDE.md`, `scripts/install.sh`, `llms.txt`, `scripts/lib/install-manifest.txt`).
+
+### Changed
+- `.claude-plugin/plugin.json`: version 0.9.0.
+
 ## [0.8.1] - 2026-12-15
 
 Gaps found while writing an install-from-zero card for an outside person on Windows.

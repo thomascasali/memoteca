@@ -19,6 +19,7 @@
 - [Standards at session start](standards/README.md): a SessionStart hook (plugin only) injects short standard cards by project context (compose file, frontend, social login); the rules live in each card's frontmatter, add your own with `MEMOTECA_STANDARDS_DIR`
 - [Codex CLI adapter](docs/codex.md): experimental `AGENTS.md` and two skills (`adapters/codex/`) so Codex reads the same KB and wiki, lessons come back through `docs/kb-handoff/`; one cross-tool trial, subagents and hooks not tried
 - [Design skills](docs/design-skills.md): the UI, design system, branding, banner and slides skills we recommend, installed from their own project (not redistributed), and how they pair with `image-gen`
+- [Social calendar skill](skills/coordinatore-social/SKILL.md): `coordinatore-social`, one file per post in the project repo, approval recorded against a fingerprint of text and media, weekly batch approved in chat or on Telegram, interchangeable publishing backends (Italian)
 
 ## Italiano
 
