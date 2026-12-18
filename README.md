@@ -158,6 +158,8 @@ If you added the Memoteca marketplace in the past, Claude Code keeps its old cop
 
 To check: type `/` and look for `/memoteca:kb-ingest`, or type `/agents` and look for the 14 `memoteca:` agents.
 
+**Next step: run `/memoteca:kb-init`.** It prepares your wiki and KB and adds the orchestration rules to your global `CLAUDE.md`. Until you do, Memoteca reminds you at every start. To turn the reminder off, set `MEMOTECA_NO_SETUP_NOTICE=1` in the `env` key of your settings.
+
 With the plugin, names carry the `memoteca:` prefix: agents are `memoteca:reviewer`, `memoteca:quick-worker`, commands are `/memoteca:kb-ingest`, skills are `memoteca:patterns`. The lead picks agents from their description, so you rarely type the name. When you do (for example in your routing policy in `CLAUDE.md`), use the prefixed name.
 
 **To update**: run `/plugin marketplace update memoteca`, then open `/plugin`, go to the Installed tab, select memoteca and choose Update now. From a terminal: `claude plugin update memoteca@memoteca`. Restart Claude Code. Third-party marketplaces do not update on their own unless you turn auto-update on in the Marketplaces tab.
@@ -191,7 +193,7 @@ On Windows it can take 15 to 30 seconds, and it can stay silent for up to a minu
 /plugin install memoteca@memoteca
 ```
 
-Restart Claude Code and run `/memoteca:kb-init` to prepare your wiki and KB (it leaves existing valid ones untouched).
+Restart Claude Code and run `/memoteca:kb-init`: it prepares your wiki and KB (it leaves existing valid ones untouched) and adds the orchestration rules to your global `CLAUDE.md`. Until you do, Memoteca reminds you at every start. To turn the reminder off, set `MEMOTECA_NO_SETUP_NOTICE=1` in the `env` key of your settings.
 
 **Already have the plugin and want the new version?** `/plugin marketplace update memoteca`, then `/plugin`, Installed tab, memoteca, Update now (from a terminal: `claude plugin marketplace update memoteca`, then `claude plugin update memoteca@memoteca`; the catalog and the plugin are two separate steps), then run `/reload-plugins` or start a new session. If it answers "already at the latest version", the release did not change the plugin version.
 
@@ -216,7 +218,7 @@ The full KB-driven system uses two folders that you own and two environment vari
 /memoteca:kb-init
 ```
 
-It proposes `~/llm-wiki` and `~/memoteca-kb` (on Windows `C:\Users\<you>\...`), creates the wiki from the template bundled in the plugin and an empty KB with the folders the commands use, runs `git init` and a first commit in both, and sets the two variables in the `env` key of `~/.claude/settings.json` and allows the two folders in `permissions.additionalDirectories`, after showing you the diff (Claude Code will ask your permission to edit its own settings: that is normal). It never overwrites a non-empty folder, and asks before every write outside the two new folders. Run it in an interactive session: it asks 2 to 4 confirmations (paths, git identity if missing, the settings change, Codex). Add `codex` (`/memoteca:kb-init codex`) to also prepare Codex CLI, see [docs/codex.md](docs/codex.md). Restart Claude Code afterwards to be sure the variables are seen. Then, at the end of a work session, run `/memoteca:kb-ingest project-name`.
+It proposes `~/llm-wiki` and `~/memoteca-kb` (on Windows `C:\Users\<you>\...`), creates the wiki from the template bundled in the plugin and an empty KB with the folders the commands use, runs `git init` and a first commit in both, and sets the two variables in the `env` key of `~/.claude/settings.json` and allows the two folders in `permissions.additionalDirectories`, after showing you the diff (Claude Code will ask your permission to edit its own settings: that is normal). Then it shows you the orchestration block from `templates/orchestrazione-globale.md` and, if you confirm, appends it to the end of your global `CLAUDE.md` between two HTML comment markers (`memoteca:orchestrazione:inizio` and `:fine`). It never replaces or deletes what is already there, and if the markers are already present it adds nothing, so it is safe to rerun. It never overwrites a non-empty folder, and asks before every write outside the two new folders. Run it in an interactive session: it asks 3 to 5 confirmations (paths, git identity if missing, the settings change, the `CLAUDE.md` block, Codex). Add `codex` (`/memoteca:kb-init codex`) to also prepare Codex CLI, see [docs/codex.md](docs/codex.md). Restart Claude Code afterwards to be sure the variables are seen. Then, at the end of a work session, run `/memoteca:kb-ingest project-name`.
 
 **By hand** (install-script users, or if you prefer):
 
@@ -502,6 +504,8 @@ Con il plugin, all'avvio di ogni sessione un hook riconosce il tipo di progetto 
 
 Per controllare: scrivi `/` e cerca `/memoteca:kb-ingest`, oppure scrivi `/agents` e cerca i 14 agenti `memoteca:`.
 
+**Passo successivo: lancia `/memoteca:kb-init`.** Prepara wiki e KB e aggiunge le regole di orchestrazione al tuo `CLAUDE.md` globale. Finché non lo fai, Memoteca te lo ricorda a ogni avvio. Per spegnere il promemoria imposta `MEMOTECA_NO_SETUP_NOTICE=1` nella chiave `env` dei tuoi settings.
+
 Con il plugin i nomi hanno il prefisso `memoteca:`: gli agenti sono `memoteca:reviewer` e `memoteca:quick-worker`, i comandi `/memoteca:kb-ingest`, le skill `memoteca:patterns`. Il lead sceglie gli agenti dalla description, quindi di rado scrivi il nome. Quando lo scrivi (per esempio nella politica di routing del tuo `CLAUDE.md`), usa il nome con prefisso.
 
 **Per aggiornare**: scrivi `/plugin marketplace update memoteca`, poi apri `/plugin`, vai su Installed, scegli memoteca e Update now. Da terminale: `claude plugin update memoteca@memoteca`. Riavvia Claude Code. I marketplace di terzi non si aggiornano da soli, a meno che tu attivi l'auto-update nella scheda Marketplaces.
@@ -535,7 +539,7 @@ Su Windows può impiegare da 15 a 30 secondi e può restare fermo fino a un minu
 /plugin install memoteca@memoteca
 ```
 
-Riavvia Claude Code e lancia `/memoteca:kb-init` per preparare wiki e KB (se ci sono già e sono valide non le tocca).
+Riavvia Claude Code e lancia `/memoteca:kb-init`: prepara wiki e KB (se ci sono già e sono valide non le tocca) e aggiunge le regole di orchestrazione al tuo `CLAUDE.md` globale. Finché non lo fai, Memoteca te lo ricorda a ogni avvio. Per spegnere il promemoria imposta `MEMOTECA_NO_SETUP_NOTICE=1` nella chiave `env` dei tuoi settings.
 
 **Hai già il plugin e vuoi la versione nuova?** `/plugin marketplace update memoteca`, poi `/plugin`, scheda Installed, memoteca, Update now (da terminale: `claude plugin marketplace update memoteca`, poi `claude plugin update memoteca@memoteca`; catalogo e plugin sono due passi separati), poi lancia `/reload-plugins` o apri una nuova sessione. Se risponde "already at the latest version", la release non ha cambiato la versione del plugin.
 
@@ -560,7 +564,7 @@ Il sistema KB-driven completo usa due cartelle tue e due variabili d'ambiente ch
 /memoteca:kb-init
 ```
 
-Propone `~/llm-wiki` e `~/memoteca-kb` (su Windows `C:\Users\<tu>\...`), crea la wiki dal modello incluso nel plugin e una KB vuota con le cartelle che i comandi usano, fa `git init` e un primo commit in entrambe, e imposta le due variabili nella chiave `env` di `~/.claude/settings.json` e consente le due cartelle in `permissions.additionalDirectories`, dopo averti mostrato il diff (Claude Code ti chiederà il permesso di modificare le proprie impostazioni: è normale). Non sovrascrive mai una cartella non vuota e chiede prima di ogni scrittura fuori dalle due cartelle nuove. Va lanciato in una sessione interattiva: chiede da 2 a 4 conferme (percorsi, identità git se manca, modifica delle impostazioni, Codex). Con `codex` (`/memoteca:kb-init codex`) prepara anche Codex CLI, vedi [docs/adattatore-codex.md](docs/adattatore-codex.md). Riavvia Claude Code dopo, per essere sicuro che le variabili siano viste. Poi, a fine di una sessione di lavoro, lancia `/memoteca:kb-ingest nome-progetto`.
+Propone `~/llm-wiki` e `~/memoteca-kb` (su Windows `C:\Users\<tu>\...`), crea la wiki dal modello incluso nel plugin e una KB vuota con le cartelle che i comandi usano, fa `git init` e un primo commit in entrambe, e imposta le due variabili nella chiave `env` di `~/.claude/settings.json` e consente le due cartelle in `permissions.additionalDirectories`, dopo averti mostrato il diff (Claude Code ti chiederà il permesso di modificare le proprie impostazioni: è normale). Poi ti mostra il blocco di orchestrazione di `templates/orchestrazione-globale.md` e, se confermi, lo aggiunge in fondo al tuo `CLAUDE.md` globale tra due marcatori in commento HTML (`memoteca:orchestrazione:inizio` e `:fine`). Non sostituisce e non cancella mai ciò che c'è già, e se i marcatori ci sono già non aggiunge niente: si può rilanciare senza rischi. Non sovrascrive mai una cartella non vuota e chiede prima di ogni scrittura fuori dalle due cartelle nuove. Va lanciato in una sessione interattiva: chiede da 3 a 5 conferme (percorsi, identità git se manca, modifica delle impostazioni, blocco nel `CLAUDE.md`, Codex). Con `codex` (`/memoteca:kb-init codex`) prepara anche Codex CLI, vedi [docs/adattatore-codex.md](docs/adattatore-codex.md). Riavvia Claude Code dopo, per essere sicuro che le variabili siano viste. Poi, a fine di una sessione di lavoro, lancia `/memoteca:kb-ingest nome-progetto`.
 
 **A mano** (chi usa lo script, o preferisce così):
 

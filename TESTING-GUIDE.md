@@ -24,7 +24,7 @@ Prima di iniziare, verifica di avere:
 - [ ] **Claude Code installato** ([download](https://claude.com/claude-code))
 - [ ] **Git** funzionante (`git --version` da terminale)
 - [ ] **Node 18 o successivo nel PATH** (`node --version`), solo per il plugin: serve all'hook di avvio. Se manca, l'hook segnala un errore all'avvio ma la sessione continua
-- [ ] **Bash** disponibile, solo per `install.sh` (Linux/macOS nativo; Windows: Git Bash o WSL)
+- [ ] **Bash** disponibile, solo per `install.sh` e per lo scanner di secret (Linux/macOS nativo; Windows: Git Bash o WSL). Lo scanner richiede bash 4 o successivo: su macOS `brew install bash`
 - [ ] Un **progetto reale tuo** dove fare test (anche piccolo va bene)
 - [ ] Almeno 30 minuti senza interruzioni per il primo giro
 
@@ -46,6 +46,10 @@ Il secondo comando apre un pannello: scegli "Install for you" e conferma.
 ### Riavvia Claude Code
 
 **IMPORTANTE**: chiudi e riapri Claude Code per caricare le nuove configurazioni.
+
+### Prepara wiki, KB e orchestrazione
+
+Lancia `/memoteca:kb-init`: prepara wiki e KB e aggiunge le regole di orchestrazione al tuo `CLAUDE.md` globale (mostra il testo e chiede conferma). Finché non lo fai, a ogni avvio Memoteca ti ricorda che manca la configurazione.
 
 ### Verifica installazione
 

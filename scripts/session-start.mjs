@@ -12,10 +12,18 @@
 // e 150 ms di scansione. Mai un errore che blocchi l'avvio: se qualcosa va
 // storto esce 0 senza output.
 //
+// In più, controllo leggero della configurazione di Memoteca: se wiki/KB non sono
+// impostate (LLM_WIKI_PATH, KB_PATH) o se il CLAUDE.md globale non ha il blocco di
+// orchestrazione (marcatore scritto da /memoteca:kb-init), aggiunge un avviso al
+// contesto. Le variabili si cercano prima nell'ambiente del processo, poi nella
+// chiave `env` di settings.json (di questo si legge solo il nome delle chiavi,
+// mai si stampa). Niente da configurare: nessun output in più.
+//
 // Schede proprie: MEMOTECA_STANDARDS_DIR = cartella con schede nello stesso
 // formato. Una scheda con lo stesso `id` di una del plugin la sostituisce.
 
-import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +37,8 @@ const SKIP_DIRS = new Set([
   'node_modules', 'vendor', 'build', 'dist', 'Pods', 'venv', '__pycache__', 'target', 'coverage', 'storage',
 ]);
 const TITLE = '## Standard del progetto';
+const ORCH_MARKER = '<!-- memoteca:orchestrazione:inizio -->';
+const SETUP_TITLE = '## Memoteca: configurazione incompleta';
 
 main().catch(() => { process.exitCode = 0; });
 
@@ -36,7 +46,7 @@ async function main() {
   try {
     const input = await readHookInput(STDIN_TIMEOUT_MS);
     const entries = findStandards(resolveWorkDir(input));
-    const text = format(entries);
+    const text = [formatSetupNotice(checkSetup()), format(entries)].filter(Boolean).join('\n\n');
     if (text) {
       process.stdout.write(JSON.stringify({
         hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text },
@@ -253,4 +263,100 @@ function format(entries) {
   const out = [TITLE, ...fit.map((e) => e.body)];
   if (excluded.length > 0) out.push(`[standard esclusi per spazio: ${excluded.join(', ')}; vedi standards/]`);
   return out.join('\n');
+}
+
+/** Cartella di configurazione di Claude Code. */
+function configDir() {
+  return process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
+}
+
+function isDirectory(p) {
+  try {
+    return statSync(p).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+/** Chiave `env` di settings.json come oggetto; vuoto se manca, illeggibile o non valido. */
+function readSettingsEnv(dir) {
+  try {
+    const parsed = JSON.parse(readFileSync(path.join(dir, 'settings.json'), 'utf8'));
+    return parsed && typeof parsed.env === 'object' && parsed.env ? parsed.env : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Percorso con `~`, `$HOME/` e `%USERPROFILE%\\` iniziali espansi; null se il valore non è una stringa non vuota. */
+function expandHome(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const v = value.trim();
+  const m = /^(?:~|\$HOME|\$\{HOME\}|%USERPROFILE%)(?:[\\/](.*))?$/i.exec(v);
+  if (!m) return v;
+  return m[1] ? path.join(os.homedir(), m[1]) : os.homedir();
+}
+
+/** Wiki e KB: ogni variabile vale se punta a una cartella esistente, nell'ambiente del
+ * processo oppure in settings.json (si prova anche il secondo valore se il primo non va). */
+function wikiKbConfigured(settingsEnv) {
+  return ['LLM_WIKI_PATH', 'KB_PATH'].every((name) =>
+    [process.env[name], settingsEnv[name]].some((raw) => {
+      const value = expandHome(raw);
+      return value !== null && isDirectory(value);
+    }));
+}
+
+/** true se il CLAUDE.md contiene il marcatore, anche in un file importato con una riga
+ * `@percorso` di primo livello (nessuna ricorsione oltre il primo livello). */
+function hasOrchestrationMarker(claudeMdPath) {
+  let text;
+  try {
+    text = readFileSync(claudeMdPath, 'utf8');
+  } catch {
+    return false;
+  }
+  if (text.includes(ORCH_MARKER)) return true;
+  const baseDir = path.dirname(claudeMdPath);
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^@(\S+)/.exec(line.trim());
+    if (!m) continue;
+    try {
+      const target = path.resolve(baseDir, expandHome(m[1]));
+      if (!statSync(target).isFile()) continue;
+      if (readFileSync(target, 'utf8').includes(ORCH_MARKER)) return true;
+    } catch {
+      // import mancante o illeggibile: si ignora
+    }
+  }
+  return false;
+}
+
+/** Elenco di ciò che manca: 'wiki/KB' e/o 'orchestrazione'. Mai un'eccezione. */
+function checkSetup() {
+  const missing = [];
+  if (process.env.MEMOTECA_NO_SETUP_NOTICE === '1') return missing;
+  try {
+    if (!wikiKbConfigured(readSettingsEnv(configDir()))) missing.push('wiki/KB');
+  } catch {
+    // controllo non riuscito: non si segnala niente
+  }
+  try {
+    if (!hasOrchestrationMarker(path.join(configDir(), 'CLAUDE.md'))) {
+      missing.push('orchestrazione nel CLAUDE.md globale');
+    }
+  } catch {
+    // niente
+  }
+  return missing;
+}
+
+function formatSetupNotice(missing) {
+  if (!missing || missing.length === 0) return '';
+  return [
+    SETUP_TITLE,
+    `Memoteca è installata ma non configurata (manca: ${missing.join(', ')}). ` +
+      "All'inizio della conversazione di' all'utente di lanciare /memoteca:kb-init: " +
+      'prepara wiki e KB e aggiunge le regole di orchestrazione al CLAUDE.md globale.',
+  ].join('\n');
 }

@@ -37,11 +37,31 @@ function tempDir(prefix) {
 // (il repo stesso) e inietterebbe schede che i test non si aspettano.
 const NEUTRAL_CWD = tempDir('memoteca-sstest-neutral-');
 
+// Configurazione FINTA e completa (wiki e KB esistenti, marcatore di orchestrazione):
+// i test non leggono mai i veri settings.json o CLAUDE.md dell'utente.
+const MARKER = '<!-- memoteca:orchestrazione:inizio -->';
+function makeConfigDir({ env = true, marker = true, claudeMd = true } = {}) {
+  const dir = tempDir('memoteca-sstest-cfg-');
+  const wiki = path.join(dir, 'wiki-dir');
+  const kb = path.join(dir, 'kb-dir');
+  mkdirSync(wiki);
+  mkdirSync(kb);
+  if (env) {
+    writeFileSync(path.join(dir, 'settings.json'), JSON.stringify({ env: { LLM_WIKI_PATH: wiki, KB_PATH: kb } }));
+  }
+  if (claudeMd) {
+    writeFileSync(path.join(dir, 'CLAUDE.md'), `# Mie regole\n${marker ? `\n${MARKER}\nregole\n<!-- memoteca:orchestrazione:fine -->\n` : ''}`);
+  }
+  return dir;
+}
+const CONFIGURED_DIR = makeConfigDir();
+
 function baseEnv(extra = {}) {
   return {
     PATH: process.env.PATH,
     SystemRoot: process.env.SystemRoot, // richiesto da node su Windows
     USERPROFILE: process.env.USERPROFILE,
+    CLAUDE_CONFIG_DIR: CONFIGURED_DIR,
     ...extra,
   };
 }
@@ -270,4 +290,110 @@ test('hooks/hooks.json: un solo hook SessionStart che lancia session-start.mjs',
   assert.deepEqual(Object.keys(cfg.hooks), ['SessionStart']);
   const cmd = cfg.hooks.SessionStart[0].hooks[0].command;
   assert.match(cmd, /\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/session-start\.mjs/);
+});
+
+// --- Avviso di configurazione incompleta ---
+
+const NOTICE = /Memoteca è installata ma non configurata \(manca: ([^)]*)\)/;
+
+test('configurazione completa -> nessun avviso', () => {
+  assert.equal(hook(makeProject({ 'README.md': '' })).raw, '');
+});
+
+test('manca il blocco wiki/KB (nessuna variabile) -> avviso con /memoteca:kb-init', () => {
+  const cfg = makeConfigDir({ env: false });
+  const r = hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: cfg });
+  assert.equal(r.exitCode, 0);
+  assert.match(r.context, /^## Memoteca: configurazione incompleta/);
+  assert.equal(NOTICE.exec(r.context)[1], 'wiki/KB');
+  assert.match(r.context, /\/memoteca:kb-init/);
+});
+
+test('le variabili possono stare nell ambiente del processo invece che in settings.json', () => {
+  const cfg = makeConfigDir({ env: false });
+  const wiki = path.join(cfg, 'wiki-dir');
+  const kb = path.join(cfg, 'kb-dir');
+  const r = hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: cfg, LLM_WIKI_PATH: wiki, KB_PATH: kb });
+  assert.equal(r.raw, '');
+});
+
+test('variabili impostate ma cartelle inesistenti -> avviso wiki/KB', () => {
+  const cfg = makeConfigDir({ env: false });
+  const r = hook(makeProject({ 'README.md': '' }), {
+    CLAUDE_CONFIG_DIR: cfg, LLM_WIKI_PATH: path.join(cfg, 'no1'), KB_PATH: path.join(cfg, 'no2'),
+  });
+  assert.equal(NOTICE.exec(r.context)[1], 'wiki/KB');
+});
+
+test('manca il marcatore di orchestrazione -> avviso', () => {
+  const cfg = makeConfigDir({ marker: false });
+  const r = hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: cfg });
+  assert.equal(NOTICE.exec(r.context)[1], 'orchestrazione nel CLAUDE.md globale');
+});
+
+test('CLAUDE.md globale assente -> avviso; manca tutto -> avviso con entrambe le voci', () => {
+  const cfg = makeConfigDir({ claudeMd: false });
+  assert.equal(NOTICE.exec(hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: cfg }).context)[1],
+    'orchestrazione nel CLAUDE.md globale');
+  const nothing = makeConfigDir({ env: false, claudeMd: false });
+  assert.equal(NOTICE.exec(hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: nothing }).context)[1],
+    'wiki/KB, orchestrazione nel CLAUDE.md globale');
+});
+
+test('settings.json rotto o con env non oggetto -> trattato come non configurato, exit 0, niente del file nell output', () => {
+  const cfg = makeConfigDir({ env: false });
+  writeFileSync(path.join(cfg, 'settings.json'), '{ non json SEGRETO-DA-NON-STAMPARE');
+  const r = hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: cfg });
+  assert.equal(r.exitCode, 0);
+  assert.match(r.context, /wiki\/KB/);
+  assert.doesNotMatch(r.raw, /SEGRETO/);
+  writeFileSync(path.join(cfg, 'settings.json'), '{"env":"stringa","altro":"SEGRETO-DA-NON-STAMPARE"}');
+  assert.doesNotMatch(hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: cfg }).raw, /SEGRETO/);
+});
+
+test('MEMOTECA_NO_SETUP_NOTICE=1 spegne l avviso', () => {
+  const cfg = makeConfigDir({ env: false, claudeMd: false });
+  assert.equal(hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: cfg, MEMOTECA_NO_SETUP_NOTICE: '1' }).raw, '');
+});
+
+test('marcatore in un file importato con @percorso di primo livello -> nessun avviso', () => {
+  const cfg = makeConfigDir({ marker: false });
+  writeFileSync(path.join(cfg, 'orch.md'), `${MARKER}\nregole\n`);
+  writeFileSync(path.join(cfg, 'CLAUDE.md'), '# Mie regole\n@orch.md\n');
+  assert.equal(hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: cfg }).raw, '');
+});
+
+test('@import: solo il primo livello, import mancanti ignorati', () => {
+  const cfg = makeConfigDir({ marker: false });
+  writeFileSync(path.join(cfg, 'livello2.md'), `${MARKER}\n`);
+  writeFileSync(path.join(cfg, 'livello1.md'), '@livello2.md\n');
+  writeFileSync(path.join(cfg, 'CLAUDE.md'), '@non-esiste.md\n@livello1.md\n');
+  const r = hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: cfg });
+  assert.equal(r.exitCode, 0);
+  assert.equal(NOTICE.exec(r.context)[1], 'orchestrazione nel CLAUDE.md globale');
+});
+
+test('valore env non vuoto ma cartella inesistente: vale quello di settings.json', () => {
+  const cfg = makeConfigDir();
+  const r = hook(makeProject({ 'README.md': '' }), {
+    CLAUDE_CONFIG_DIR: cfg, LLM_WIKI_PATH: path.join(cfg, 'no1'), KB_PATH: path.join(cfg, 'no2'),
+  });
+  assert.equal(r.raw, '');
+});
+
+test('percorsi con $HOME/ e %USERPROFILE%\\ letterali si espandono', () => {
+  const home = tempDir('memoteca-sstest-home-');
+  mkdirSync(path.join(home, 'w'));
+  mkdirSync(path.join(home, 'k'));
+  const cfg = makeConfigDir({ env: false });
+  const homeEnv = { HOME: home, USERPROFILE: home };
+  for (const [w, k] of [['$HOME/w', '$HOME/k'], ['%USERPROFILE%\\w', '%USERPROFILE%\\k'], ['~/w', '~/k']]) {
+    assert.equal(hook(makeProject({ 'README.md': '' }), { CLAUDE_CONFIG_DIR: cfg, LLM_WIKI_PATH: w, KB_PATH: k, ...homeEnv }).raw, '', w);
+  }
+});
+
+test('l avviso viene prima delle schede standard e convive con esse', () => {
+  const cfg = makeConfigDir({ marker: false });
+  const r = hook(makeProject({ 'docker-compose.yml': '' }), { CLAUDE_CONFIG_DIR: cfg });
+  assert.match(r.context, /^## Memoteca: configurazione incompleta[\s\S]*## Standard del progetto/);
 });

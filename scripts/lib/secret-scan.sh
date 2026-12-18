@@ -1,4 +1,10 @@
 #!/bin/bash
+# Richiede bash >= 4 (array associativi, ${x,,}, [[ -v ]]). macOS ha bash 3.2:
+# serve bash di Homebrew (brew install bash); kb-commit.sh lo sceglie da solo.
+if [ -z "${BASH_VERSINFO:-}" ] || [ "${BASH_VERSINFO[0]}" -lt 4 ]; then
+    echo "[FAIL] secret-scan.sh richiede bash 4 o successivo (trovato ${BASH_VERSION:-sconosciuto}). Su macOS: brew install bash." >&2
+    exit 2
+fi
 # ============================================================================
 # scripts/lib/secret-scan.sh — scanner anti-secret, BLOCCANTE
 # ============================================================================

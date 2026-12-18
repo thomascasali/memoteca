@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.9.1] - 2026-12-18
+
+Installing the plugin did not tell you to set up the wiki, the KB and the orchestration rules. Now Memoteca reminds you, and `/memoteca:kb-init` does it.
+
+### Added
+- Setup notice in `scripts/session-start.mjs` (SessionStart hook): if `LLM_WIKI_PATH` or `KB_PATH` are missing or point to folders that do not exist (looked up in the process environment, then in the `env` key of `settings.json`, whose content is never printed), or the global `CLAUDE.md` has no orchestration block, the context gets a short line asking the assistant to tell the user to run `/memoteca:kb-init`. Nothing extra when all is set. It never throws. `MEMOTECA_NO_SETUP_NOTICE=1` turns it off. 8 new tests in `scripts/test/plugin/session-start.test.mjs`.
+- `/memoteca:kb-init` step 8: shows and, on confirmation, appends the orchestration block to the end of the global `CLAUDE.md` between `memoteca:orchestrazione:inizio` and `:fine` markers. It never replaces or deletes existing content, adds nothing if the markers are there, and asks if hand-written orchestration rules already exist.
+- `templates/orchestrazione-globale.md`: the text of that block, with `<KB_DIR>` and `<WIKI_DIR>` placeholders.
+
+### Changed
+- README (English and Italian), `llms.txt`, `TESTING-GUIDE.md`, `docs/kb-driven-workflow.md`, `docs/workflow-kb-driven.md`, `CONTRIBUTING.md`: after installing, run `/memoteca:kb-init`; the bash 4 requirement of the secret scanner is documented.
+- `.claude-plugin/plugin.json`: version 0.9.1.
+
+### Fixed
+- `scripts/lib/secret-scan.sh` now stops with a clear message on bash older than 4 (macOS ships 3.2; `brew install bash`) instead of failing in obscure ways.
+
 ## [0.9.0] - 2026-12-16
 
 A skill to run the social side of a project: an editorial calendar kept in the repo, approval you cannot skip, and interchangeable ways to publish. Ported by hand from a private KB and generalized.

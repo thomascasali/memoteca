@@ -85,7 +85,8 @@ Le soluzioni naïve falliscono perché:
 2. Crea la wiki dal modello e una KB vuota con le cartelle che i comandi usano
 3. `git init` e primo commit in entrambe (un remote privato solo se lo chiedi)
 4. Imposta `LLM_WIKI_PATH` e `KB_PATH` nella chiave `env` di `~/.claude/settings.json`, dopo aver mostrato il diff
-5. Con `codex` prepara anche Codex CLI (vedi [l'adattatore Codex](adattatore-codex.md))
+5. Mostra il blocco di orchestrazione (`templates/orchestrazione-globale.md`) e, se confermi, lo aggiunge al tuo `CLAUDE.md` globale tra i marcatori `memoteca:orchestrazione` (non sostituisce mai, non aggiunge niente se c'è già)
+6. Con `codex` prepara anche Codex CLI (vedi [l'adattatore Codex](adattatore-codex.md))
 
 
 ### `/kb-ingest [target]`

@@ -1,15 +1,15 @@
 ---
-description: "Prepara la tua wiki e la tua KB (cartelle, git, variabili d'ambiente) con un solo comando"
+description: "Prepara la tua wiki e la tua KB (cartelle, git, variabili d'ambiente) e aggiunge le regole di orchestrazione al CLAUDE.md globale"
 argument-hint: "[codex]"
 ---
 
 # /kb-init — Prepara wiki e KB
 
-Crea la tua LLM Wiki e la tua KB stabile, le rende repository git e imposta `LLM_WIKI_PATH` e `KB_PATH`, così che `/kb-ingest`, `/kb-query`, `/kb-promote` e `/kb-lint` funzionino. Argomento: $ARGUMENTS
+Crea la tua LLM Wiki e la tua KB stabile, le rende repository git e imposta `LLM_WIKI_PATH` e `KB_PATH`, aggiunge al tuo `CLAUDE.md` globale il blocco con le regole di orchestrazione, così che `/kb-ingest`, `/kb-query`, `/kb-promote` e `/kb-lint` funzionino. Argomento: $ARGUMENTS
 
-Con l'argomento `codex` esegui anche il passo 8 senza chiederlo; senza argomento chiedilo alla fine.
+Con l'argomento `codex` esegui anche il passo 9 senza chiederlo; senza argomento chiedilo alla fine.
 
-> **Regola**: prima di ogni scrittura fuori dalle due cartelle nuove (settings di Claude Code, `~/.codex`, `~/.agents`) mostra cosa stai per scrivere e aspetta una conferma esplicita. Non cancellare e non sovrascrivere mai niente.
+> **Regola**: prima di ogni scrittura fuori dalle due cartelle nuove (settings e `CLAUDE.md` di Claude Code, `~/.codex`, `~/.agents`) mostra cosa stai per scrivere e aspetta una conferma esplicita. Non cancellare e non sovrascrivere mai niente.
 
 ## Steps
 
@@ -47,14 +47,24 @@ Con l'argomento `codex` esegui anche il passo 8 senza chiederlo; senza argomento
    - dopo la scrittura spiega che le variabili valgono dalla prossima sessione di Claude Code: riavvia per essere sicuro. La documentazione dice che i valori nuovi di `env` si applicano anche alla sessione in corso, ma non dice se li vedono i comandi di shell lanciati da qui: non darlo per certo;
    - alternativa per chi non vuole toccare i settings: Windows `setx LLM_WIKI_PATH "<percorso>"` e `setx KB_PATH "<percorso>"` (poi un nuovo terminale e riavvio di Claude Code); macOS e Linux `export` nel profilo della shell.
 
-8. **Facoltativo, Codex CLI.** Solo se l'utente usa Codex (argomento `codex` o risposta alla domanda finale "Usi anche Codex CLI?"). Il materiale è in `adapters/codex/` accanto al modello del passo 3 (stessa radice del plugin o del clone). Conferma prima di scrivere:
+8. **Orchestrazione nel `CLAUDE.md` globale.** Senza queste regole Claude non sa che deve pianificare e delegare ai subagent `memoteca:*`. Il file è `$CLAUDE_CONFIG_DIR/CLAUDE.md` se `CLAUDE_CONFIG_DIR` è impostata, altrimenti `~/.claude/CLAUDE.md` (su Windows `%USERPROFILE%\.claude\CLAUDE.md`).
+   - **Trova il modello** `templates/orchestrazione-globale.md` in quest'ordine, e usa il primo che esiste: `${CLAUDE_PLUGIN_ROOT}/templates/` (solo se espansa in un percorso reale); `templates/` nella cartella corrente (clone di Memoteca); poi la cache del plugin, in `$CLAUDE_CONFIG_DIR/plugins/` se la variabile è impostata, altrimenti `~/.claude/plugins/`: `cache/**/templates/orchestrazione-globale.md` e `marketplaces/**/templates/orchestrazione-globale.md`. Se la cache ha più versioni, usa quella della versione più alta (confronto numerico dei segmenti, `0.10.0` sopra `0.9.1`). Se non lo trovi, dillo e salta il passo: non inventare il testo.
+   - **Idempotenza**: se il file esiste e contiene già `<!-- memoteca:orchestrazione:inizio -->`, non aggiungere niente e dillo. Non aggiornare il blocco di nascosto: se l'utente lo vuole rifare, deve toglierlo lui.
+   - **Regole scritte a mano**: se il file esiste e parla già di orchestrazione (lead, subagent, delega, gate del reviewer), mostra le righe trovate, segnala il rischio di istruzioni doppie o in conflitto e chiedi se aggiungere comunque il blocco.
+   - **Prepara il testo**: leggi il modello e sostituisci `<KB_DIR>` con il percorso assoluto della KB e `<WIKI_DIR>` con quello della wiki (quelli scelti nei passi 1 e 2).
+   - **Mostra il testo** che aggiungerai e dove, e chiedi conferma esplicita prima di scrivere.
+   - **Scrivi**: aggiungi il blocco in fondo al file, preceduto da una riga vuota, con lo strumento Edit o Write di Claude Code. Se il file manca, crealo solo con il blocco. Non sostituire, non riordinare e non cancellare mai il contenuto esistente. Non creare backup che l'utente non ha chiesto.
+   - Il testo vale dalla prossima sessione: riavvia Claude Code.
+   - **Se l'utente rifiuta il blocco**: non scrivere niente e digli che l'avviso all'avvio si spegne con `MEMOTECA_NO_SETUP_NOTICE=1`, da mettere nella chiave `env` dei settings (stesso file del passo 7).
+
+9. **Facoltativo, Codex CLI.** Solo se l'utente usa Codex (argomento `codex` o risposta alla domanda finale "Usi anche Codex CLI?"). Il materiale è in `adapters/codex/` accanto al modello del passo 3 (stessa radice del plugin o del clone). Conferma prima di scrivere:
    - `~/.codex/AGENTS.md`: leggi `adapters/codex/AGENTS.md`, togli il commento HTML iniziale, sostituisci `<KB_DIR>` con il percorso della KB e `<WIKI_DIR>` con quello della wiki. Se `~/.codex/AGENTS.md` esiste, aggiungi il testo in fondo, mai sostituire; se non esiste, crealo. Se contiene già il titolo del nostro file, dillo e non duplicare;
    - skill: copia `adapters/codex/skills/kb-query` e `kb-handoff` in `~/.agents/skills/` (nel `kb-query` sostituisci gli stessi due segnaposto). Se una skill con lo stesso nome esiste, chiedi e non sovrascrivere;
    - Windows: non toccare `config.toml`. Spiega che la sezione `[windows] sandbox = "unelevated"` (esempio in `adapters/codex/config.toml.example`) serve solo se i comandi di Codex vengono rifiutati con "blocked by policy"; se `config.toml` esiste, vi si aggiunge solo quella sezione;
    - Codex vede le skill nuove dalla sessione successiva (dedotto, non trovato nella documentazione).
 
-9. **Riepilogo** (poche righe): percorsi creati o già validi, cosa è stato scritto in `settings.json`, variabili e cartelle consentite (o l'alternativa scelta), cosa è stato scritto per Codex, **riavvia Claude Code per rendere attive le variabili**, e il prossimo passo: a fine di una sessione di lavoro lancia `/kb-ingest <progetto>` (con il plugin `/memoteca:kb-ingest <progetto>`).
+10. **Riepilogo** (poche righe): percorsi creati o già validi, cosa è stato scritto in `settings.json`, variabili e cartelle consentite (o l'alternativa scelta), se il blocco di orchestrazione è stato aggiunto al `CLAUDE.md` globale (o era già presente, o l'utente ha rifiutato: in quel caso ricorda che l'avviso si spegne con `MEMOTECA_NO_SETUP_NOTICE=1` nella chiave `env` dei settings), cosa è stato scritto per Codex, **riavvia Claude Code per rendere attive variabili e regole** (finché non lo fai, all'avvio Memoteca ti ricorda che manca la configurazione), e il prossimo passo: a fine di una sessione di lavoro lancia `/kb-ingest <progetto>` (con il plugin `/memoteca:kb-ingest <progetto>`).
 
 ## Idempotenza
 
-Rilanciarlo è sicuro: le cartelle già valide non vengono toccate, le chiavi di `env` già uguali non producono diff, e Codex non riceve due volte lo stesso testo.
+Rilanciarlo è sicuro: le cartelle già valide non vengono toccate, le chiavi di `env` già uguali non producono diff, il blocco di orchestrazione non viene aggiunto due volte (lo riconosce dal marcatore) e Codex non riceve due volte lo stesso testo.

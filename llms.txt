@@ -4,7 +4,7 @@
 
 ## Install
 
-- If you are installing Memoteca for a user, use the Claude Code plugin, not `scripts/install.sh`: `claude plugin marketplace add thomascasali/memoteca`, then `claude plugin install memoteca@memoteca` (in a session: `/plugin marketplace add thomascasali/memoteca`, `/plugin install memoteca@memoteca`), then restart Claude Code. After that, `/memoteca:kb-init` prepares the user's own wiki and KB (folders, git, `LLM_WIKI_PATH` and `KB_PATH`) in one step. Use `install.sh` only if the user asks for it.
+- If you are installing Memoteca for a user, use the Claude Code plugin, not `scripts/install.sh`: `claude plugin marketplace add thomascasali/memoteca`, then `claude plugin install memoteca@memoteca` (in a session: `/plugin marketplace add thomascasali/memoteca`, `/plugin install memoteca@memoteca`), then restart Claude Code. After that, `/memoteca:kb-init` prepares the user's own wiki and KB (folders, git, `LLM_WIKI_PATH` and `KB_PATH`) and adds the orchestration rules to the user's global `CLAUDE.md`, in one command; tell the user to run it, because until they do Memoteca reminds them at every session start. Use `install.sh` only if the user asks for it.
 
 ## Docs
 

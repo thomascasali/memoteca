@@ -85,7 +85,8 @@ Naive solutions fail because:
 2. Creates the wiki from the template and an empty KB with the folders the commands use
 3. `git init` and a first commit in both (a private remote only if you ask)
 4. Sets `LLM_WIKI_PATH` and `KB_PATH` in the `env` key of `~/.claude/settings.json`, after showing the diff
-5. With `codex`, also prepares Codex CLI (see [the Codex adapter](codex.md))
+5. Shows the orchestration block (`templates/orchestrazione-globale.md`) and, on confirmation, appends it to your global `CLAUDE.md` between `memoteca:orchestrazione` markers (never replaces, adds nothing if already there)
+6. With `codex`, also prepares Codex CLI (see [the Codex adapter](codex.md))
 
 
 ### `/kb-ingest [target]`
