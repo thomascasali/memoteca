@@ -83,10 +83,11 @@ Naive solutions fail because:
 **What it does**:
 1. Proposes `~/llm-wiki` and `~/memoteca-kb`, never overwrites a non-empty folder
 2. Creates the wiki from the template and an empty KB with the folders the commands use
-3. `git init` and a first commit in both (a private remote only if you ask)
-4. Sets `LLM_WIKI_PATH` and `KB_PATH` in the `env` key of `~/.claude/settings.json`, after showing the diff
-5. Shows the orchestration block (`templates/orchestrazione-globale.md`) and, on confirmation, appends it to your global `CLAUDE.md` between `memoteca:orchestrazione` markers (never replaces, adds nothing if already there)
-6. With `codex`, also prepares Codex CLI (see [the Codex adapter](codex.md))
+3. `git init` and a first commit in both
+4. Offers a private GitHub backup of both (recommended, only on your yes): needs `gh` logged in by you, checks the repos are private, scans for secrets before the first push
+5. Sets `LLM_WIKI_PATH` and `KB_PATH` in the `env` key of `~/.claude/settings.json`, after showing the diff
+6. Shows the orchestration block (`templates/orchestrazione-globale.md`) and, on confirmation, appends it to your global `CLAUDE.md` between `memoteca:orchestrazione` markers (never replaces, adds nothing if already there)
+7. With `codex`, also prepares Codex CLI (see [the Codex adapter](codex.md))
 
 
 ### `/kb-ingest [target]`

@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.9.2] - 2026-12-21
+
+`/memoteca:kb-init` now offers a private GitHub backup of the wiki and the KB, because until now both lived only on one disk.
+
+### Added
+- `/memoteca:kb-init` step 7 (new, right after the first commit): asks "Do you want a private GitHub backup of wiki and KB?" (recommended, but only on an explicit yes). It checks `gh --version` and `gh auth status` (if `gh` is missing it gives the install link and skips only this step; login is always done by the user, never by Claude), proposes repo names and asks before touching an existing repo, creates the repos with `gh repo create <name> --private --source <folder> --remote origin`, checks that the visibility is `PRIVATE`, runs `scripts/lib/secret-scan.sh` on the folder before pushing (on a finding: no push, files and lines listed without the value), then `git push -u origin <branch>`. It warns that private still means data on GitHub. Idempotent: a folder that already has `origin` is skipped. If you decline, the final summary says wiki and KB are local only, with no backup, and how to enable it later (rerun `/memoteca:kb-init`).
+- The final summary of `/memoteca:kb-init` points to `kb-commit.sh` of the `allineamento-github-wiki-kb` skill for later commits.
+- `skills/allineamento-github-wiki-kb/scripts/kb-commit.sh`: when the scan command starts with `bash` and the `bash` in the PATH is older than 4 (macOS), it uses `/opt/homebrew/bin/bash` or `/usr/local/bin/bash`, as the private KB copy already did.
+- `skills/coordinatore-social/SKILL.md`: section "Quattro criteri per ogni contenuto" (a reason to save it, one easy action, say the limit, same theme more than once).
+
+### Changed
+- `/memoteca:kb-init`: the steps after the first commit are renumbered (variables 8, orchestration 9, Codex 10, summary 11) and the old "a remote only if you ask" sentence in the Git step is gone.
+- README (English and Italian), `docs/kb-driven-workflow.md`, `docs/workflow-kb-driven.md`, `llms.txt`, `TESTING-GUIDE.md`: the optional private backup.
+- `.claude-plugin/plugin.json`: version 0.9.2.
+
 ## [0.9.1] - 2026-12-18
 
 Installing the plugin did not tell you to set up the wiki, the KB and the orchestration rules. Now Memoteca reminds you, and `/memoteca:kb-init` does it.

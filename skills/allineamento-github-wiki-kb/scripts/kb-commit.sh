@@ -163,8 +163,19 @@ fi
 
 # --- 2. Scan anti-secret (facoltativo) --------------------------------------
 
+# Lo scanner richiede bash >= 4. Su macOS "bash" nel PATH può essere la 3.2 di
+# sistema: se c'è, usa quella di Homebrew.
+SCAN_BASH=bash
+if ! bash -c '[ "${BASH_VERSINFO[0]}" -ge 4 ]' 2>/dev/null; then
+    for _b in /opt/homebrew/bin/bash /usr/local/bin/bash; do
+        if [ -x "$_b" ] && "$_b" -c '[ "${BASH_VERSINFO[0]}" -ge 4 ]' 2>/dev/null; then SCAN_BASH="$_b"; break; fi
+    done
+fi
+
 if [ -n "${KB_COMMIT_SECRET_SCAN:-}" ] && [ "${#FILES[@]}" -gt 0 ]; then
     read -r -a scan_cmd <<< "$KB_COMMIT_SECRET_SCAN"
+    # Se il comando inizia con "bash", usa la bash >= 4 trovata sopra.
+    [ "${scan_cmd[0]}" = "bash" ] && scan_cmd[0]="$SCAN_BASH"
     scan_out="$("${scan_cmd[@]}" "${FILES[@]}" 2>&1)"
     scan_rc=$?
     if [ "$scan_rc" -ne 0 ]; then

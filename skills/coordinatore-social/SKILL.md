@@ -129,6 +129,17 @@ Regole del ritmo:
 
 **Una famiglia, tre formati.** Ogni settimana nasce da un materiale madre: uno screencast di 30-45 secondi o 5-6 schermate più un fatto verificato. Ne derivano un reel (15-30 s, le scene migliori), un carosello (fotogrammi chiave con una frase ciascuno), una story (un fotogramma più sticker) e, se ha senso, un post LinkedIn con GIF. Stesso fatto, parole diverse per piattaforma, una scheda per uscita.
 
+## Quattro criteri per ogni contenuto
+
+Si controllano quando si scrive la scheda, prima del lotto.
+
+1. **Un motivo per salvarlo.** Il contenuto serve anche dopo: una classifica, un calendario, una procedura, un confronto. Se è solo una presentazione, si aggiunge qualcosa da riaprire o si cambia formato. Si verifica con i salvataggi e le condivisioni.
+2. **Una sola azione, facile.** Un invito per uscita, con il link alla pagina che mostra ciò di cui si parla, non alla home.
+3. **Il limite si dice.** Se una funzione è sperimentale, è una stima o manca su una piattaforma, lo si scrive in modo semplice. Solo limiti veri e attuali, senza raccontare gli inciampi dello sviluppo (regola 4).
+4. **Lo stesso tema più volte.** Ogni famiglia torna su più canali in giorni diversi, con parole adatte a ciascuno, entro il ritmo del brief.
+
+Mai urgenza o scarsità finte, né opzioni messe lì solo per far sembrare migliore un'altra.
+
 ## Ripresa di una pagina esistente
 
 Per una pagina già aperta e poi lasciata ferma.

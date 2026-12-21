@@ -49,7 +49,7 @@ Il secondo comando apre un pannello: scegli "Install for you" e conferma.
 
 ### Prepara wiki, KB e orchestrazione
 
-Lancia `/memoteca:kb-init`: prepara wiki e KB e aggiunge le regole di orchestrazione al tuo `CLAUDE.md` globale (mostra il testo e chiede conferma). Finché non lo fai, a ogni avvio Memoteca ti ricorda che manca la configurazione.
+Lancia `/memoteca:kb-init`: prepara wiki e KB e aggiunge le regole di orchestrazione al tuo `CLAUDE.md` globale (mostra il testo e chiede conferma). Propone anche un backup privato su GitHub di wiki e KB: serve la CLI `gh` con il login fatto da te; se rifiuti restano solo in locale. Finché non lo fai, a ogni avvio Memoteca ti ricorda che manca la configurazione.
 
 ### Verifica installazione
 
