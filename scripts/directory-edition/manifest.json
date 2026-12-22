@@ -1,0 +1,123 @@
+{
+  "copy": [
+    "LICENSE",
+    "agents/ci-cd.md",
+    "agents/database.md",
+    "agents/deep-reasoner.md",
+    "agents/devops.md",
+    "agents/fable-reasoner.md",
+    "agents/fast-worker.md",
+    "agents/frontend-dev.md",
+    "agents/integrations.md",
+    "agents/mobile-dev.md",
+    "agents/quick-worker.md",
+    "agents/realtime-dev.md",
+    "agents/reviewer.md",
+    "agents/security.md",
+    "commands/kb-ingest.md",
+    "commands/kb-lint.md",
+    "commands/kb-query.md",
+    "llm-wiki-template/wiki/index.md",
+    "llm-wiki-template/wiki/log.md",
+    "patterns/field-notes-it.md",
+    "patterns/patterns.md",
+    "skills/brainstorming-design/SKILL.md",
+    "skills/claude-in-chrome/SKILL.md",
+    "skills/debugging-sistematico/SKILL.md",
+    "skills/educational-presentation-skill/SKILL.md",
+    "skills/flutter-production-skill/SKILL.md",
+    "skills/flutter-production-skill/references/api-streaming.md",
+    "skills/flutter-production-skill/references/ios-setup.md",
+    "skills/flutter-production-skill/references/troubleshooting.md",
+    "skills/verifica-prima-di-completare/SKILL.md",
+    "templates/orchestrazione-globale.md"
+  ],
+  "adapted": [
+    {
+      "path": ".claude-plugin/icon.png",
+      "source": "assets/memoteca-mark-dark.svg",
+      "sha256": "da1171fcafc0ed8f5ddb1bd211230035dec1c6ccf2f8b6056d8d892802139830"
+    },
+    {
+      "path": "agents/backend-dev.md",
+      "source": "agents/backend-dev.md",
+      "sha256": "446279df9c633ad5f77112d94c51704d497abbbf67e8d7367d1f3e2f56403a2f"
+    },
+    {
+      "path": "commands/kb-init.md",
+      "source": "commands/kb-init.md",
+      "sha256": "bbd3b01b0bb8ca94d23e0a3883794e41a67c6dcc5b600ea96260cdbe2ce6c556"
+    },
+    {
+      "path": "commands/kb-output.md",
+      "source": "commands/kb-output.md",
+      "sha256": "79a963e66d7e46670cbc571183e2e9543201f78df6519483dab428be22fb160d"
+    },
+    {
+      "path": "commands/kb-promote.md",
+      "source": "commands/kb-promote.md",
+      "sha256": "b13f6e420c5e154354ba7b7c4e4d1b7387406cb226c0c63b746b0d809683ad95"
+    },
+    {
+      "path": "llm-wiki-template/schema.md",
+      "source": "llm-wiki-template/schema.md",
+      "sha256": "2dcaab623d3acde216d7292cc154594c8c35a889c8ab153875cbd2b01028f7aa"
+    },
+    {
+      "path": "skills/allineamento-github-wiki-kb/SKILL.md",
+      "source": "skills/allineamento-github-wiki-kb/SKILL.md",
+      "sha256": "83bc91c200b54b84d690125ee06e82a3006c7d8437bfb72e83b73e7b69597f3a"
+    },
+    {
+      "path": "skills/deploy-production-skill/SKILL.md",
+      "source": "skills/deploy-production-skill/SKILL.md",
+      "sha256": "ddd6a03085a563c054e2d567c236ad9618311e6ddb7bc700e452d9d8cecdc182"
+    },
+    {
+      "path": "skills/flutter-production-skill/references/firebase-patterns.md",
+      "source": "skills/flutter-production-skill/references/firebase-patterns.md",
+      "sha256": "979a168e36baccc81e5e60cac341aff895e508d9fdcbd6f8287777e9dde7acd1"
+    },
+    {
+      "path": "skills/patterns/SKILL.md",
+      "source": "skills/patterns/SKILL.md",
+      "sha256": "e8c1e30207c5a5e6c3ed367f142e5f3de8798463f54fb1b876782c756996fe46"
+    },
+    {
+      "path": "skills/testi-umani/SKILL.md",
+      "source": "skills/testi-umani/SKILL.md",
+      "sha256": "592a521a5d2c711a6f02cd63b15ad3c76edc71e24203c9549b43ed0a105151c9"
+    },
+    {
+      "path": "skills/valuta-strumento/SKILL.md",
+      "source": "skills/valuta-strumento/SKILL.md",
+      "sha256": "1f0b6df3196c9c86b0ff20249291fe8b6e18f9e59d43f3c0f93d8112a2997fba"
+    },
+    {
+      "path": "workflows/common-tasks.md",
+      "source": "workflows/common-tasks.md",
+      "sha256": "07b082e428bcac7172f40bfc1f4577e5f46fd3e57de4f6b907e04137ceadc841"
+    }
+  ],
+  "excluded": [
+    "skills/approvazione-telegram/",
+    "skills/coordinatore-social/",
+    "skills/image-gen/",
+    "skills/allineamento-github-wiki-kb/scripts/",
+    "skills/testi-umani/check.py",
+    "llm-wiki-template/raw/sessions/.gitkeep",
+    "llm-wiki-template/wiki/concepts/.gitkeep",
+    "llm-wiki-template/wiki/decisions/.gitkeep",
+    "llm-wiki-template/wiki/lessons/.gitkeep",
+    "llm-wiki-template/wiki/projects/.gitkeep"
+  ],
+  "outsideDirs": [
+    "adapters",
+    "assets",
+    "docs",
+    "hooks",
+    "project-memories",
+    "scripts",
+    "standards"
+  ]
+}

@@ -181,6 +181,12 @@ Le regole sono in `scripts/lib/secret-patterns.txt`, i perimetri per cartella in
 
 ---
 
+## Edizione per la directory
+
+`directory-edition/` è generata, non si modifica a mano. Dopo aver toccato agenti, skill, comandi, pattern, workflow, template o versione: `node scripts/build-directory-edition.mjs` (con `--check` per la sola verifica). I file adattati stanno in `scripts/directory-edition/overrides/`: se cambia la loro sorgente, riallineali e lancia `--accept <sorgente>`.
+
+---
+
 ## Cosa NON viene accettato
 
 - ❌ Contributi che includono dati di clienti reali, anche anonimizzati male

@@ -8,6 +8,7 @@ argument-hint: "[domanda]"
 Rispondi alla domanda usando la LLM Wiki come fonte primaria: $ARGUMENTS
 
 > **Path della Wiki**: imposta `$LLM_WIKI_PATH` nel tuo workspace (es. `~/llm-wiki/`).
+> **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
 
 ## Steps
 

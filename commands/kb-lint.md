@@ -6,6 +6,8 @@ description: "Health-check della LLM Wiki"
 
 Esegui un controllo qualità completo della LLM Wiki in `$LLM_WIKI_PATH`.
 
+> **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
+
 ## Steps
 
 1. **Leggi schema** `$LLM_WIKI_PATH/schema.md`

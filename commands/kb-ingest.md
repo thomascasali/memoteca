@@ -9,6 +9,7 @@ Esegui un ingest nella LLM Wiki per il progetto o argomento specificato: $ARGUME
 
 > **Path della Wiki**: questa skill assume la variabile `$LLM_WIKI_PATH` puntata alla tua wiki locale (es. `~/llm-wiki/` o `D:/percorso/llm-wiki/`). Imposta la variabile in `.env` o nel `CLAUDE.md` del workspace.
 > **Path della KB**: `$KB_PATH` per la KB stabile (es. clone locale di Memoteca), usata dal caso `handoff`.
+> **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
 
 ## Steps
 
@@ -54,8 +55,10 @@ Esegui un ingest nella LLM Wiki per il progetto o argomento specificato: $ARGUME
    ```
 
 8. **Commit** (opzionale se richiesto):
-   ```
-   git -C $LLM_WIKI_PATH add -A && git commit -m "wiki: ingest [target] - YYYY-MM-DD"
+   Solo i file che hai scritto, nominati uno per uno (percorsi relativi alla wiki):
+   ```bash
+   git -C "$LLM_WIKI_PATH" add -- <file>...
+   git -C "$LLM_WIKI_PATH" commit -m "wiki(ingest): [target] - YYYY-MM-DD" -- <file>...
    ```
 
 ## Caso handoff
@@ -67,9 +70,15 @@ Qui la sorgente sono le note, non la conversazione: la sessione che le ha scritt
 1. Leggi ogni file `docs/kb-handoff/*.md` del progetto corrente. Se non ce ne sono, dillo e fermati.
 2. Per ogni nota segui la sua sezione "Dove va" (o "Where it goes") e integra "Cosa è stato imparato" (o "What was learned") nella pagina di destinazione, con la struttura e lo stile già in uso in quel file. Non duplicare ciò che c'è già.
 3. Se la nota contiene un secret (token, password, chiave), fermati e segnalalo: non copiarlo.
-4. Commit mirato dei file toccati in KB e wiki (`git -C $LLM_WIKI_PATH ...`, `git -C $KB_PATH ...`), mai `add -A`.
+4. Commit mirato dei file toccati in KB e wiki, mai `add -A`. Un commit per repo:
+   ```bash
+   git -C "$LLM_WIKI_PATH" add -- <file>...
+   git -C "$LLM_WIKI_PATH" commit -m "wiki(handoff): [progetto]" -- <file>...
+   git -C "$KB_PATH" add -- <file>...
+   git -C "$KB_PATH" commit -m "kb(handoff): [progetto]" -- <file>...
+   ```
 5. Aggiorna `$LLM_WIKI_PATH/wiki/log.md` con almeno una riga `| YYYY-MM-DD | INGEST | handoff [progetto] | [cosa è cambiato] |` e, se è nata una pagina nuova, anche `wiki/index.md`. Includi questi file nel commit del punto 4.
-6. Solo dopo il commit, rimuovi le note consolidate, una per una per nome esatto, mai con un glob. Se la nota è tracciata da git usa `git rm <file>` e un commit nel repo del progetto; se non è tracciata (le note di Codex di norma non sono committate) cancella semplicemente il file. Il push del progetto segue le sue regole.
+6. Solo dopo il commit, rimuovi le note consolidate, una per una per nome esatto, mai con un glob. Se la nota è tracciata da git usa `git rm -- <file>` e poi `git commit -m "docs(handoff): note consolidate" -- <file>` nel repo del progetto, così il resto che è in stage resta fuori; se non è tracciata (le note di Codex di norma non sono committate) cancella semplicemente il file. Il push del progetto segue le sue regole.
 
 ## Nota
 

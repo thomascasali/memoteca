@@ -29,7 +29,7 @@ Lo script segnala caratteri invisibili, tipografia sospetta, lessico da chatbot 
 costruzioni formulaiche, con numero di riga. Segnala, non corregge: le sostituzioni
 si fanno a mano, leggendo la frase.
 
-## Le 10 impronte da eliminare
+## Le 18 impronte da eliminare
 
 ### 1. La lineetta lunga nella prosa
 È il tell più citato in assoluto. Nelle liste di definizioni (`` `comando` — cosa fa ``)

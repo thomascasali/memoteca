@@ -6,7 +6,7 @@ Questo blocco lo ha aggiunto `/memoteca:kb-init`. Puoi modificarlo, ma tieni i d
 ### Wiki e KB
 - KB stabile (pattern, guide, memorie di progetto): `<KB_DIR>`
 - Wiki di lavoro (memoria viva): `<WIKI_DIR>`, punto di partenza `wiki/index.md`
-- `/memoteca:kb-query <domanda>` cerca nella wiki e nella KB.
+- `/memoteca:kb-query <domanda>` cerca nella wiki e risponde citando le pagine.
 - `/memoteca:kb-ingest <progetto>` porta nella wiki ciò che hai imparato in una sessione.
 - Prima di rifare qualcosa di infrastrutturale (login, pagamenti, deploy), cerca prima la guida nella KB.
 

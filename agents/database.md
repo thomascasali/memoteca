@@ -252,16 +252,15 @@ const withUser = await Model.aggregate([
 
 ```bash
 # SEMPRE usare mongo-exec.sh per query MongoDB dirette
-# Il segreto resta sul server: mai in command line (finisce in ps/history)
-# MONGO_PASSWORD viene letto dal .env GIA' presente sul server, non passato via SSH
+# Il segreto resta sul server: lo script legge da sé la password, che non passa
+# mai dalla command line (finisce in ps/history)
 
-# Query semplici
-ssh root@<VPS_IP> "cd /opt/<progetto> && set -a && . ./.env && set +a && ./scripts/mongo-exec.sh 'db.users.countDocuments({})'"
+# Esegui lo script sul server
+ssh <utente>@<VPS> "cd /opt/<progetto> && ./scripts/mongo-exec.sh 'db.users.countDocuments({})'"
 
 # Query con $ (usare --stdin)
-ssh root@<VPS_IP> 'cd /opt/<progetto> && set -a && . ./.env && set +a && \
-  echo '\''db.players.countDocuments({ "field": { $exists: true } })'\'' | \
-  ./scripts/mongo-exec.sh --stdin --quiet'
+echo 'db.players.countDocuments({ "field": { $exists: true } })' | \
+  ssh <utente>@<VPS> "cd /opt/<progetto> && ./scripts/mongo-exec.sh --stdin --quiet"
 ```
 
 ---

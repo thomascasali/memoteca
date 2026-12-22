@@ -8,6 +8,7 @@ argument-hint: "[pagina] [--slides|--summary|--report]"
 Esporta una pagina della LLM Wiki in formato slide deck Marp: $ARGUMENTS
 
 > **Path**: `$LLM_WIKI_PATH` per la wiki sorgente.
+> **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
 
 ## Parsing argomenti
 
@@ -55,13 +56,13 @@ Esporta una pagina della LLM Wiki in formato slide deck Marp: $ARGUMENTS
 3. **Mostra** il comando di esportazione da eseguire:
    ```bash
    # Preview nel browser
-   npx @marp-team/marp-cli $LLM_WIKI_PATH/output/[file].md -o output.html --allow-local-files
+   npx @marp-team/marp-cli "$LLM_WIKI_PATH/output/[file].md" -o output.html --allow-local-files
 
    # PDF
-   npx @marp-team/marp-cli $LLM_WIKI_PATH/output/[file].md --pdf -o output.pdf
+   npx @marp-team/marp-cli "$LLM_WIKI_PATH/output/[file].md" --pdf -o output.pdf
 
    # PPTX
-   npx @marp-team/marp-cli $LLM_WIKI_PATH/output/[file].md --pptx -o output.pptx
+   npx @marp-team/marp-cli "$LLM_WIKI_PATH/output/[file].md" --pptx -o output.pptx
    ```
 
 ### Modalità `--summary`

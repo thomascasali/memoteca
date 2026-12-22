@@ -558,6 +558,5 @@ org.gradle.jvmargs=-Xmx4096m -XX:+HeapDumpOnOutOfMemoryError
 
 - `[PROGETTO]/.github/workflows/` - Workflow GitHub Actions
 - `[PROGETTO]/codemagic.yaml` - Config Codemagic (solo se usi l'alternativa)
-- `knowledge-base/APP-STORE-DEPLOYMENT.md` - Guida pubblicazione iOS
 - `agents/devops.md` - Per deploy VPS
 - `agents/mobile-dev.md` - Per build Flutter

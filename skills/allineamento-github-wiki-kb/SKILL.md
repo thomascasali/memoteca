@@ -39,7 +39,7 @@ Gli altri posti tengono al massimo un link o una riga. Se stai per copiare un fa
    - Integra "Cosa è stato imparato" nella pagina di destinazione, con la struttura e lo stile già in uso in quel file.
    - Se la nota contiene un segreto, fermati e segnalalo. Non lo copiare.
    - Commit mirato di KB e wiki (fase 5).
-   - Rimuovi le note consolidate dal repo del progetto con `git rm` e un commit. Il push del progetto segue le sue regole.
+   - Rimuovi le note consolidate dal repo del progetto con `git rm -- <file>` e poi `git commit -m "docs(handoff): note consolidate" -- <file>`, così il resto che è in stage resta fuori. Il push del progetto segue le sue regole.
 5. **Commit mirato e push di KB e wiki** con lo script di questa skill (sotto), un commit per repo toccato.
 
 Modello di nota handoff:

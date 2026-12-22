@@ -8,6 +8,7 @@ argument-hint: "[concetto]"
 Promuovi il concetto specificato da `llm-wiki/wiki/concepts/` alla **KB stabile** (questo repo o un fork): $ARGUMENTS
 
 > **Path**: `$LLM_WIKI_PATH` per la wiki, `$KB_PATH` per la KB stabile (es. clone locale di Memoteca).
+> **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
 
 ## Esame di promozione (verifica prima di procedere)
 
@@ -29,7 +30,7 @@ E sempre:
 3. Identifica destinazione in `$KB_PATH/`:
    - Pattern riusabile cross-progetto → `patterns/patterns.md` (aggiungi sezione)
    - Convenzione personale (deploy, naming, provider) → `patterns/field-notes-it.md`
-   - Pattern specifico per stack → aggiorna agente rilevante `agents/[agente].md`
+   - Pattern specifico per stack → se la KB ha una cartella `agents/`, aggiorna l'agente rilevante; altrimenti una sezione in `patterns/patterns.md` con lo stack nel titolo
    - Guida operativa → `knowledge-base/[NOME].md`
 4. Aggiungi il pattern con formato coerente agli altri (vedi convenzioni in `CONTRIBUTING.md`)
 5. Aggiorna `wiki/concepts/[concetto].md` con nota:
@@ -40,10 +41,12 @@ E sempre:
    ```
    | YYYY-MM-DD | PROMOTE | [concetto] | Promosso a KB/[destinazione] |
    ```
-7. Commit su entrambi i repo:
+7. Commit su entrambi i repo, con i soli file toccati (`<destinazione>` è il file scelto al passo 3, relativo alla KB):
    ```bash
-   git -C $LLM_WIKI_PATH commit -m "wiki: promote [concetto]"
-   git -C $KB_PATH commit -m "kb: add pattern [concetto] (from llm-wiki)"
+   git -C "$LLM_WIKI_PATH" add -- "wiki/concepts/[concetto].md" wiki/log.md
+   git -C "$LLM_WIKI_PATH" commit -m "wiki(promote): [concetto]" -- "wiki/concepts/[concetto].md" wiki/log.md
+   git -C "$KB_PATH" add -- "<destinazione>"
+   git -C "$KB_PATH" commit -m "kb(promote): [concetto] (from llm-wiki)" -- "<destinazione>"
    ```
 
 ## Filosofia
