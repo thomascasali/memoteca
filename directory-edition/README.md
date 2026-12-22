@@ -2,7 +2,7 @@
 
 A way of working with AI agents in Claude Code: sessions are compiled into a wiki, what proves useful is promoted to a stable knowledge base, and a lead hands work to subagents with a reviewer pass at the end. This edition is a reduced, text only build of [Memoteca](https://github.com/thomascasali/memoteca), made for the Claude plugin directory. Most of the content is in Italian.
 
-Version 0.9.2. The files in this folder are generated from the main repository.
+Version 0.9.3. The files in this folder are generated from the main repository.
 
 ## What is inside
 

@@ -1,6 +1,6 @@
 {
   "name": "memoteca",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "Metodo di lavoro per Claude Code, edizione solo testo: 14 subagent, 11 skill di metodo e 6 comandi per la pipeline sessioni, wiki, KB.",
   "author": {
     "name": "Thomas Casali"
