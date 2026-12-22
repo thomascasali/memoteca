@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- `directory-edition/`: `PRIVACY.md`, `privacyPolicyUrl` and `supportUrl`, and an English description in `plugin.json`, as the plugin directory asks. The full plugin is unchanged.
+
 ## [0.9.3] - 2026-12-22
 
 Two commands did not commit where they should. Update if you use `/memoteca:kb-ingest` or `/memoteca:kb-promote`.

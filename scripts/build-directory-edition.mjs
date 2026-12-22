@@ -91,8 +91,8 @@ function checkSources(manifest) {
     }
     if (!fs.existsSync(abs(`${BASE}/overrides/${a.path}`))) errors.push(`file adattato mancante: ${BASE}/overrides/${a.path}`);
   }
-  // Override presenti su disco ma non dichiarati (README.md è il modello del README).
-  const declared = new Set(['README.md', ...manifest.adapted.map((a) => a.path)]);
+  // Override presenti su disco ma non dichiarati (README.md e PRIVACY.md non derivano da un file del principale).
+  const declared = new Set(['README.md', 'PRIVACY.md', ...manifest.adapted.map((a) => a.path)]);
   for (const file of walk(abs(`${BASE}/overrides`))) {
     if (!declared.has(file)) errors.push(`override non dichiarato: ${BASE}/overrides/${file}`);
   }
@@ -127,10 +127,12 @@ function pluginJson(files) {
   const manifest = {
     name: PLUGIN_NAME,
     version: main.version,
-    description: `Metodo di lavoro per Claude Code, edizione solo testo: ${count.agents} subagent, ${count.skills} skill di metodo e ${count.commands} comandi per la pipeline sessioni, wiki, KB.`,
+    description: `A working method for Claude Code, text only: what sessions teach goes into a wiki, then into a knowledge base shared across projects. ${count.agents} agents, ${count.skills} skills, ${count.commands} commands. Content mostly in Italian.`,
     author: main.author,
     homepage: main.homepage,
     repository: main.repository,
+    privacyPolicyUrl: `${main.repository}/blob/main/${OUT_NAME}/PRIVACY.md`,
+    supportUrl: `${main.repository}/issues`,
     license: main.license,
     keywords: main.keywords,
   };
@@ -163,6 +165,7 @@ function expectedFiles(manifest) {
   const readme = lf(fs.readFileSync(abs(`${BASE}/overrides/README.md`), 'utf8'))
     .replace(/\{\{([A-Z]+)\}\}/g, (m, k) => values[k.toLowerCase()] ?? m);
   files.set('README.md', Buffer.from(readme));
+  files.set('PRIVACY.md', rename(readBytes(`${BASE}/overrides/PRIVACY.md`), 'PRIVACY.md'));
   return new Map([...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 
