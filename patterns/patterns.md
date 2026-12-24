@@ -247,8 +247,8 @@ apps owned by the same party. Between different owners, use OAuth/OIDC instead, 
 specifically to avoid this.
 
 **Variant B, a shared OAuth hub for the organization.** With Google Workspace, one GCP project
-with an Internal consent screen and one OAuth client per app avoids per-app user caps and
-verification requirements. The project ID is immutable once created, though the display name
+with an Internal consent screen and one OAuth client per app is enough: Google does not ask
+Internal apps for verification. The project ID is immutable once created, though the display name
 can be renamed freely; Internal-consent projects are visible only to accounts inside the
 organization.
 
@@ -296,7 +296,7 @@ The five levers, in the order they come up in practice:
    usually a cold buffer pool, not a slow query.
 5. **Warm the cache via a loopback request**, a scheduled job that hits the heavy landing pages
    on `127.0.0.1` so the warmer pays the recompute cost instead of the first real visitor.
-   Exclude the warmer's user agent from analytics and rate limiting, and never warm a page that
+   Exclude loopback requests from analytics and from your own rate limiter, and never warm a page that
    itself calls the warmer.
 
 ---

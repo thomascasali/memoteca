@@ -136,7 +136,7 @@ test('file di troppo nell\'output con estensione vietata', () => {
 for (const [name, size, message] of [['file', 260, /file oltre 256 KiB/], ['totale', 200, /peso totale/]]) {
   test(`limite di peso: ${name}`, () => {
     const root = repoCopy();
-    appendFileSync(path.join(root, 'patterns/patterns.md'), 'a'.repeat(size * 1024));
+    appendFileSync(path.join(root, 'patterns/field-notes-it.md'), 'a'.repeat(size * 1024));
     const r = run(root);
     assert.equal(r.code, 1);
     assert.match(r.out, message);

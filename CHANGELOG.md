@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.9.4] - 2026-12-24
+
+A release for the plugin directory. If you use the full plugin, there is nothing new to install for.
+
+### Changed
+- `directory-edition/`: removed the pattern about routing requests through WARP when Cloudflare blocks a server, because the plugin directory does not accept instructions for getting past a site's defences. The reduced edition now has 15 patterns, renumbered from 8 on. The full plugin still has 16.
+- `patterns/patterns.md`: clearer wording in the Google SSO and cache warming patterns.
+
 ### Added
 - `directory-edition/`: `PRIVACY.md`, `privacyPolicyUrl` and `supportUrl`, and an English description in `plugin.json`, as the plugin directory asks. The full plugin is unchanged.
 

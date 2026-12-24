@@ -1,6 +1,6 @@
 # Privacy policy of Memoteca, directory edition
 
-Last updated: 22 December 2026. It covers the Memoteca plugin distributed through the Claude plugin directory (the `directory-edition` folder of <https://github.com/thomascasali/memoteca>). The author is Thomas Casali.
+Last updated: 24 December 2026. It covers the Memoteca plugin distributed through the Claude plugin directory (the `directory-edition` folder of <https://github.com/thomascasali/memoteca>). The author is Thomas Casali.
 
 ## In short
 
@@ -41,7 +41,7 @@ The folders that `/memoteca:kb-init` creates have no remote copy. Data can leave
 - **GitHub and web pages.** Requests to the GitHub API and to public pages, when you ask to evaluate a tool.
 - **Your own servers and APIs.** `ssh` and `curl` to the addresses you give, for deployment, database and review tasks.
 - **Your Chrome profile.** If you have the Claude in Chrome extension, Claude can act on sites where you are signed in.
-- **Package registries, app stores and other services.** The agents and skills contain examples for package managers, the App Store and Google Play, Stripe, SumUp, Gmail SMTP, Resend, Google Sheets, Google and Apple sign in, Firebase, Telegram, Gemini, Pusher, Codemagic, Cloudflare and Let's Encrypt. They are contacted only if you run or approve that work, with your own accounts.
+- **Package registries, app stores and other services.** The agents and skills contain examples for package managers, the App Store and Google Play, Stripe, SumUp, Gmail SMTP, Resend, Google Sheets, Google and Apple sign in, Firebase, Telegram, Gemini, Pusher, Codemagic and Let's Encrypt. They are contacted only if you run or approve that work, with your own accounts.
 - **Presentations.** Lessons made with the presentation skill load libraries and fonts from unpkg and Google Fonts when opened, so those services see the address of whoever opens them, and can be published to GitHub Pages if you ask.
 
 Each of these services has its own privacy policy. Claude Code asks for your permission according to the settings you choose.

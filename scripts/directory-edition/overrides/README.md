@@ -45,7 +45,7 @@ The plugin contains no executable code, no MCP server and no telemetry, and has 
 - `ssh` and `curl` to your own servers and APIs (deployment skill; DevOps, database and reviewer agents)
 - your own Chrome profile with its logins, if you have the Claude in Chrome extension (skill for that extension)
 - package downloads from public registries (npm, Flutter, Composer), in examples and in work done by the agents, and app builds sent to the stores (CI and mobile material)
-- examples for third party services: Stripe, SumUp, Gmail SMTP, Resend, Google Sheets, Google and Apple sign in, Firebase, Telegram, Gemini, Pusher, Codemagic, Cloudflare and Let's Encrypt (agents and skills for backend, integrations, mobile and deployment)
+- examples for third party services: Stripe, SumUp, Gmail SMTP, Resend, Google Sheets, Google and Apple sign in, Firebase, Telegram, Gemini, Pusher, Codemagic and Let's Encrypt (agents and skills for backend, integrations, mobile and deployment)
 - HTML lessons produced by the presentation skill load libraries and fonts from public CDNs (unpkg, Google Fonts), and its example workflow publishes to GitHub Pages
 
 The agents do not restrict their tools, so they can use whatever your session allows. What goes to the model is handled by Claude Code under your own account.

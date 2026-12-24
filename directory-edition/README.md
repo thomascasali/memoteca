@@ -2,14 +2,14 @@
 
 A way of working with AI agents in Claude Code: sessions are compiled into a wiki, what proves useful is promoted to a stable knowledge base, and a lead hands work to subagents with a reviewer pass at the end. This edition is a reduced, text only build of [Memoteca](https://github.com/thomascasali/memoteca), made for the Claude plugin directory. Most of the content is in Italian.
 
-Version 0.9.3. The files in this folder are generated from the main repository.
+Version 0.9.4. The files in this folder are generated from the main repository.
 
 ## What is inside
 
 - 14 subagents, on four model tiers
 - 11 skills
 - 6 commands: `/memoteca:kb-init`, `kb-ingest`, `kb-query`, `kb-promote`, `kb-lint`, `kb-output`
-- 16 production patterns, personal field notes, a task workflow file
+- 15 production patterns, personal field notes, a task workflow file
 - the wiki template and the orchestration block that `kb-init` can add to your global instructions
 
 Start with `/memoteca:kb-init`.
@@ -45,7 +45,7 @@ The plugin contains no executable code, no MCP server and no telemetry, and has 
 - `ssh` and `curl` to your own servers and APIs (deployment skill; DevOps, database and reviewer agents)
 - your own Chrome profile with its logins, if you have the Claude in Chrome extension (skill for that extension)
 - package downloads from public registries (npm, Flutter, Composer), in examples and in work done by the agents, and app builds sent to the stores (CI and mobile material)
-- examples for third party services: Stripe, SumUp, Gmail SMTP, Resend, Google Sheets, Google and Apple sign in, Firebase, Telegram, Gemini, Pusher, Codemagic, Cloudflare and Let's Encrypt (agents and skills for backend, integrations, mobile and deployment)
+- examples for third party services: Stripe, SumUp, Gmail SMTP, Resend, Google Sheets, Google and Apple sign in, Firebase, Telegram, Gemini, Pusher, Codemagic and Let's Encrypt (agents and skills for backend, integrations, mobile and deployment)
 - HTML lessons produced by the presentation skill load libraries and fonts from public CDNs (unpkg, Google Fonts), and its example workflow publishes to GitHub Pages
 
 The agents do not restrict their tools, so they can use whatever your session allows. What goes to the model is handled by Claude Code under your own account.
@@ -56,7 +56,7 @@ The same information, with what is stored and for how long, is in the [privacy p
 
 ## Italiano
 
-Edizione ridotta, solo testo, di Memoteca per la directory dei plugin di Claude: 14 subagent, 11 skill, 6 comandi, 16 pattern e il modello della wiki. Non ci sono script né hook, quindi mancano l'avviso all'avvio, gli standard per contesto, lo scanner dei segreti, il backup su GitHub, l'adattatore per Codex e le skill per immagini, approvazione via Telegram e calendario social.
+Edizione ridotta, solo testo, di Memoteca per la directory dei plugin di Claude: 14 subagent, 11 skill, 6 comandi, 15 pattern e il modello della wiki. Non ci sono script né hook, quindi mancano l'avviso all'avvio, gli standard per contesto, lo scanner dei segreti, il backup su GitHub, l'adattatore per Codex e le skill per immagini, approvazione via Telegram e calendario social.
 
 `/memoteca:kb-init` crea wiki e KB in due cartelle che confermi tu, e scrive in `settings.json` e nel `CLAUDE.md` globale solo dopo conferma. Wiki e KB restano solo in locale. Per backup e scanner usa l'edizione completa, al posto di questa: <https://github.com/thomascasali/memoteca>.
 

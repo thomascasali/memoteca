@@ -226,7 +226,7 @@ orto/suolo/umidita
 ## Quick Reference: Quale Pattern per Quale Progetto
 
 > Nota: gli esempi usano nomi progetto anonimizzati (ProgettoWeb1, ProgettoApi2...). I pattern
-> cross-progetto trasversali (ex multi-tenant, SSO, WARP, webhook, ecc.) sono stati spostati in
+> cross-progetto trasversali (ex multi-tenant, SSO, webhook, ecc.) sono stati spostati in
 > [patterns/patterns.md](patterns.md) e non compaiono più in questa tabella.
 
 | Pattern | ProgettoWeb1 | ProgettoWeb2 | ProgettoWeb3 | ProgettoApi1 | ProgettoApi2 | ProgettoRealtime | ProgettoMobile1 | ProgettoIoT1 | ProgettoIoT2 |
