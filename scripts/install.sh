@@ -47,7 +47,7 @@ fi
 echo ""
 echo -e "${YELLOW}Questo installerà nel tuo Claude Code:${NC}"
 echo "  - 14 subagent (4 orchestratori + 10 specialisti), con frontmatter YAML (agents/)"
-echo "  - 16 pattern generalizzati + convenzioni personali IT (patterns/)"
+echo "  - 15 pattern generalizzati + convenzioni personali IT (patterns/)"
 echo "  - Workflow comuni (workflows/)"
 echo "  - 14 skill (skills/), tra cui patterns, che dà il percorso di pattern e workflow"
 echo "  - 6 comandi /kb-* (commands/)"
@@ -85,7 +85,7 @@ echo -e "${YELLOW}[2/5] Installando patterns...${NC}"
 mkdir -p "$CLAUDE_HOME/patterns"
 rm -f "$CLAUDE_HOME/patterns/critical-patterns.md"   # sostituito da patterns.md + field-notes-it.md
 cp -f "$REPO_DIR/patterns/"*.md "$CLAUDE_HOME/patterns/"
-echo "  ✓ $(ls "$CLAUDE_HOME/patterns/"*.md | wc -l) file di pattern installati (16 pattern generalizzati + convenzioni personali IT)"
+echo "  ✓ $(ls "$CLAUDE_HOME/patterns/"*.md | wc -l) file di pattern installati (15 pattern generalizzati + convenzioni personali IT)"
 
 # 3. Workflows
 echo -e "${YELLOW}[3/5] Installando workflows...${NC}"

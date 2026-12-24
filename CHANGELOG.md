@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Removed
+- `patterns/patterns.md`: the pattern about routing requests through WARP when Cloudflare blocks a server. The full plugin now has the same 15 patterns as `directory-edition/`, renumbered from 8 on.
+
 ## [0.9.4] - 2026-12-24
 
 A release for the plugin directory. If you use the full plugin, there is nothing new to install for.

@@ -20,6 +20,7 @@
     "llm-wiki-template/wiki/index.md",
     "llm-wiki-template/wiki/log.md",
     "patterns/field-notes-it.md",
+    "patterns/patterns.md",
     "skills/brainstorming-design/SKILL.md",
     "skills/claude-in-chrome/SKILL.md",
     "skills/debugging-sistematico/SKILL.md",
@@ -63,11 +64,6 @@
       "sha256": "2dcaab623d3acde216d7292cc154594c8c35a889c8ab153875cbd2b01028f7aa"
     },
     {
-      "path": "patterns/patterns.md",
-      "source": "patterns/patterns.md",
-      "sha256": "278ebe072cdb94649b68c3a94529a76e9469a7fe7103fea4da1f827f56c5e47b"
-    },
-    {
       "path": "skills/allineamento-github-wiki-kb/SKILL.md",
       "source": "skills/allineamento-github-wiki-kb/SKILL.md",
       "sha256": "83bc91c200b54b84d690125ee06e82a3006c7d8437bfb72e83b73e7b69597f3a"
@@ -85,7 +81,7 @@
     {
       "path": "skills/patterns/SKILL.md",
       "source": "skills/patterns/SKILL.md",
-      "sha256": "e8c1e30207c5a5e6c3ed367f142e5f3de8798463f54fb1b876782c756996fe46"
+      "sha256": "98eea39046b0b58b85c0542e267499d90d8b44301d8ec67632b26c9fac3d8566"
     },
     {
       "path": "skills/testi-umani/SKILL.md",

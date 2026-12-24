@@ -83,7 +83,7 @@ Memoteca parte da una premessa opposta: **non un framework, ma un livello di con
 
 ```
 14 subagent (4 orchestratori + 10 specialisti) (cosa fare per stack)
-+ 16 pattern (cosa evitare, generalizzati da esperienza reale)
++ 15 pattern (cosa evitare, generalizzati da esperienza reale)
 + skill metodologiche (come ragionare, leggermente)
 + Sistema KB-driven (come accumulare conoscenza nel tempo)
 ```
@@ -167,7 +167,7 @@ In sostanza: 9 skill su 14 di Superpowers sono **duplicate da funzionalità nati
 | Feature Memoteca | Stato in Superpowers |
 |---------------------|----------------------|
 | **14 subagent (4 orchestratori + 10 specialisti) per stack specifici** | Non presenti — Superpowers è stack-agnostic |
-| **16 pattern generalizzati da produzione reale** | Non presenti |
+| **15 pattern generalizzati da produzione reale** | Non presenti |
 | **`deploy-production-skill`** (Docker+Traefik) | Non presente |
 | **`flutter-production-skill`** (Firebase, streaming, push) | Non presente |
 | **`educational-presentation-skill`** (slide didattiche) | Non presente |

@@ -87,7 +87,7 @@ Memoteca starts from the opposite premise: **not a framework, but a shared knowl
 
 ```
 14 subagents (4 orchestrators + 10 specialists) (what to do per stack)
-+ 16 patterns (what to avoid, generalized from real experience)
++ 15 patterns (what to avoid, generalized from real experience)
 + methodological skills (how to reason, lightly)
 + KB-driven system (how to accumulate knowledge over time)
 ```
@@ -176,7 +176,7 @@ Memoteca doesn't include them.
 | Memoteca feature | Status in Superpowers |
 |---------------------|----------------------|
 | **14 subagents (4 orchestrators + 10 specialists) for specific stacks** | Not present — Superpowers is stack-agnostic |
-| **16 patterns generalized from real production** | Not present |
+| **15 patterns generalized from real production** | Not present |
 | **`deploy-production-skill`** (Docker+Traefik) | Not present |
 | **`flutter-production-skill`** (Firebase, streaming, push) | Not present |
 | **`educational-presentation-skill`** (teaching slides) | Not present |

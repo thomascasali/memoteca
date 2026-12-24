@@ -1,6 +1,6 @@
 # Patterns
 
-> Sixteen patterns pulled from production bugs, generalized so they hold up outside the
+> Fifteen patterns pulled from production bugs, generalized so they hold up outside the
 > project that taught them. Each one states the problem, the fix, and the code.
 >
 > These are stack-specific pitfalls, not opinions about how to structure a codebase: if you
@@ -150,58 +150,7 @@ deploy script rather than in the image.
 
 ---
 
-## 8. Cloudflare blocks the datacenter IP, so proxy through a self-hosted WARP client
-
-A server consuming an API or site behind Cloudflare gets an immediate 403 "Attention Required".
-Routing the request through a Cloudflare Worker as an egress proxy works for a while, until the
-Worker's own egress gets blocked too.
-
-The WAF is blocking by IP and ASN, not by user agent: a datacenter IP gets denylisted regardless
-of how convincing the request headers look. A Worker's egress is still Cloudflare network
-space, and it eventually joins the same denylist. Routing instead through a self-hosted WARP
-client bypasses this, because WARP's consumer IP pool isn't in the datacenter denylist.
-
-```bash
-# WARP container, run as standalone infrastructure, not part of the app's compose file
-docker run -d --name warp-proxy --restart unless-stopped --network <app-network> \
-  --cap-add NET_ADMIN \
-  --sysctl net.ipv6.conf.all.disable_ipv6=1 \
-  --sysctl net.ipv4.conf.all.src_valid_mark=1 \
-  -v /root/warp-data:/var/lib/cloudflare-warp \
-  caomingjun/warp
-```
-
-```php
-// Route through the SOCKS5 proxy only when it's configured, so the app
-// degrades to a direct request rather than depending on WARP being up.
-$req = Http::timeout(30);
-if ($proxy = config('services.origin_api.http_proxy')) { // e.g. socks5h://warp-proxy:1080
-    $req = $req->withOptions(['proxy' => $proxy]); // socks5h resolves DNS through the proxy
-}
-$resp = $req->get($originUrl);
-```
-
-Three things make this resilient in practice. First, IP rotation: a cron probes the origin
-through the proxy and, if it's failing, re-registers WARP for a new IP (`warp-cli registration
-delete/new/connect`), throttled so it doesn't spin uselessly when the whole WARP range is
-blocked. Second, alerting that makes a real call to the origin rather than a TCP ping, since a
-ping succeeding tells you nothing about whether the WAF is blocking requests. Third, the
-client's circuit breaker has to count thrown transport exceptions (403s, timeouts), not just
-parsed application errors, or it never trips on "origin unreachable".
-
-To diagnose: `curl https://origin` from the datacenter host returning 403 confirms the
-datacenter IP is blocked; `curl --socks5-hostname warp-proxy:1080 https://origin` returning 200
-confirms WARP works, and 403 means the WARP IP itself got blocked and needs to rotate. If a
-different service hitting the same origin is down too, it's an origin outage, not a targeted
-block.
-
-Skip all of this if the provider offers an official SDK, an API key, or IP allowlisting: use
-that instead. And don't reach for this to get around rate limits or terms of service; it's for
-a legitimate integration hitting a WAF that can't tell your server apart from an attacker's.
-
----
-
-## 9. Multi-tenant SaaS on a single database
+## 8. Multi-tenant SaaS on a single database
 
 For a SaaS with dozens of ordinary tenants (clubs, centers, organizations), a single database
 with a `tenant_id` column, subdomain-based resolution, and automatic ORM scoping is simpler to
@@ -232,7 +181,7 @@ retrofitted onto an existing single-tenant app:
 
 ---
 
-## 10. Internal SSO between apps in the same organization
+## 9. Internal SSO between apps in the same organization
 
 Two variants show up depending on what already exists.
 
@@ -254,7 +203,7 @@ organization.
 
 ---
 
-## 11. The sync-selector catch-22
+## 10. The sync-selector catch-22
 
 Live entities (matches, orders, jobs) stay stale for tens of minutes even though the sync job
 is running and everything else looks healthy.
@@ -276,7 +225,7 @@ correctly, the bug is in the selector, not in the sync logic itself.
 
 ---
 
-## 12. Page speed: the cold-cache cost is the one that bites
+## 11. Page speed: the cold-cache cost is the one that bites
 
 Measure time-to-first-byte twice in a row, cold then warm. A page that's slow cold and fast
 warm is paying a cache-population cost, not running a slow query, and optimizing the query
@@ -301,7 +250,7 @@ The five levers, in the order they come up in practice:
 
 ---
 
-## 13. Git and deploy over an unstable network
+## 12. Git and deploy over an unstable network
 
 A handful of hard-won rules for deploying to a remote host over `git pull` when the network to
 that host is flaky:
@@ -324,7 +273,7 @@ that host is flaky:
 
 ---
 
-## 14. OTP-over-email as a "simple e-signature" for people without an account
+## 13. OTP-over-email as a "simple e-signature" for people without an account
 
 For getting signatures on documents (consent forms, agreements) from people who don't have an
 account (parents, external guardians, off-platform partners), and where you need evidentiary
@@ -346,7 +295,7 @@ run it past legal counsel or a data protection officer first.
 
 ---
 
-## 15. Web push through FCM's HTTP v1 API without the server SDK
+## 14. Web push through FCM's HTTP v1 API without the server SDK
 
 The Firebase Admin SDK is a heavy dependency for what the HTTP v1 API actually needs: sign a
 JWT with RS256 by hand (`openssl_sign` works fine), exchange it for an OAuth token, then POST to
@@ -364,7 +313,7 @@ than assuming it will.
 
 ---
 
-## 16. Payment webhooks: "paid" can arrive before the transaction settles
+## 15. Payment webhooks: "paid" can arrive before the transaction settles
 
 Symptom: double credits or vouchers, or an inconsistent state after a refund or a chargeback.
 

@@ -105,10 +105,10 @@ story of how corrupted frontmatter kept the whole thing dormant for months.
 
 ### 3. Patterns (`patterns/`)
 
-**16 patterns** in [`patterns/patterns.md`](patterns/patterns.md), generalized from
+**15 patterns** in [`patterns/patterns.md`](patterns/patterns.md), generalized from
 production bugs on live sites so they hold up outside my own setup:
 - Laravel/Express routing errors, a Flutter+Stripe Android gotcha, Docker bind-mount permissions
-- Socket.io disconnects, a Cloudflare WAF bypass via self-hosted WARP, multi-tenant single-DB SaaS
+- Socket.io disconnects, multi-tenant single-DB SaaS
 - Internal SSO, sync-selector catch-22, cold-cache page speed, git/deploy over an unstable network, OTP e-signatures, FCM push without the server SDK, idempotent payment webhooks
 
 The personal counterpart, [`patterns/field-notes-it.md`](patterns/field-notes-it.md),
@@ -337,7 +337,7 @@ memoteca/
 │   ├── realtime-dev.md          # Socket.io + WebSocket + MQTT
 │   └── ci-cd.md                 # GitHub Actions: Android on a hosted runner, iOS on macOS (Codemagic as alternative)
 ├── patterns/                    # patterns + personal field notes
-│   ├── patterns.md              # 16 generalized patterns (English)
+│   ├── patterns.md              # 15 generalized patterns (English)
 │   └── field-notes-it.md        # personal conventions, Italian (worked example)
 ├── workflows/                   # Operational workflows
 │   └── common-tasks.md
