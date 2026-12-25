@@ -35,8 +35,8 @@ Gli altri posti tengono al massimo un link o una riga. Se stai per copiare un fa
    - Integra "Cosa è stato imparato" nella pagina di destinazione, con la struttura e lo stile già in uso in quel file.
    - Se la nota contiene un segreto, fermati e segnalalo. Non lo copiare.
    - Commit mirato di KB e wiki (fase 5).
-   - Rimuovi le note consolidate dal repo del progetto con `git rm -- <file>` e poi `git commit -m "docs(handoff): note consolidate" -- <file>`, così il resto che è in stage resta fuori. Il push del progetto segue le sue regole.
-5. **Commit mirato e push di KB e wiki** con la procedura della fase 4 di questa skill, un commit per repo toccato.
+   - Mostra l'elenco delle note consolidate, avvisa per quelle non tracciate da git (non si recuperano) e aspetta il sì dell'utente. Poi rimuovile dal repo del progetto con `git rm -- <file>` e poi `git commit -m "docs(handoff): note consolidate" -- <file>`, così il resto che è in stage resta fuori. Il push del progetto si propone e si fa dopo il sì dell'utente.
+5. **Commit mirato di KB e wiki, poi proposta di push**, con la procedura della fase 4 di questa skill, un commit per repo toccato.
 
 Modello di nota handoff:
 
@@ -80,7 +80,7 @@ Prima guarda se c'è un remote: `git -C <repo> remote get-url origin`. Se fallis
    - È un controllo a lettura: meno affidabile di uno scanner automatico. Dillo se il diff è troppo grande per leggerlo tutto, e in quel caso non fare il push.
 5. **Commit.** Senza modificare i file dopo il controllo: `git -C <repo> commit -m "<messaggio>" -- <file>...`. Il messaggio inizia con un prefisso riconoscibile: `kb(`, `wiki(`, `docs(`, `fix(`, `feat(`, `chore(`, `handoff(`.
 6. **Commit in uscita** (solo se `origin` esiste). `git -C <repo> log origin/<branch>..HEAD --format="%h %an %s"`; se il branch non è ancora su `origin`, `git -C <repo> log --format="%h %an %s"`. Se c'è un commit che non riconosci, non fare il push: il tuo resta in locale.
-7. **Push** (solo se `origin` esiste). `git -C <repo> push origin HEAD:refs/heads/<branch>`. Se è rifiutato, il commit resta locale: `git fetch`, `git rebase origin/<branch>`, rifai il punto 6 e riprova. Se il rebase dà conflitti, `git rebase --abort` e chiedi.
+7. **Push, solo dopo il sì** (solo se `origin` esiste). Mostra repo, remote, branch e commit in uscita, proponi il push e aspetta la conferma dell'utente. Senza un sì il commit resta in locale. Poi `git -C <repo> push origin HEAD:refs/heads/<branch>`. Se è rifiutato, il commit resta locale: `git fetch`, `git rebase origin/<branch>`, rifai il punto 6 e proponi di nuovo il push. Se il rebase dà conflitti, `git rebase --abort` e chiedi.
 8. **Rimasti fuori.** `git -C <repo> status --porcelain`: segnala ciò che è ancora modificato.
 
 Esempio, dopo aver aggiornato una pagina della wiki:
@@ -94,10 +94,10 @@ git -C ~/wiki commit -m "wiki(progetto-x): stato dopo la release 1.2" -- wiki/pr
 ## 5. Una sola sessione di controllo
 
 - Più agenti in parallelo vanno bene, ognuno sul proprio compito e sui propri file.
-- **Commit, merge, push e deploy li decide la sessione principale.** Gli agenti consegnano file e report, non pubblicano.
+- **Commit e merge li decide la sessione principale; push e deploy si fanno solo dopo il sì dell'utente.** Gli agenti consegnano file e report, non pubblicano.
 - Niente sessioni secondarie che committano per conto loro sugli stessi repo.
 - Prima di ogni push, la sessione principale guarda `git log origin/<branch>..HEAD`.
-- Se hai scritto in KB o wiki, commit e push con la procedura della fase 4 sui soli file toccati, prima del report finale.
+- Se hai scritto in KB o wiki, fai il commit con la procedura della fase 4 sui soli file toccati e proponi il push nel report finale.
 
 ## 6. Review log
 

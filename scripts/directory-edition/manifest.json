@@ -1,36 +1,24 @@
 {
   "copy": [
     "LICENSE",
-    "agents/ci-cd.md",
-    "agents/database.md",
     "agents/deep-reasoner.md",
-    "agents/devops.md",
     "agents/fable-reasoner.md",
     "agents/fast-worker.md",
-    "agents/frontend-dev.md",
     "agents/integrations.md",
     "agents/mobile-dev.md",
     "agents/quick-worker.md",
     "agents/realtime-dev.md",
-    "agents/reviewer.md",
     "agents/security.md",
-    "commands/kb-ingest.md",
-    "commands/kb-lint.md",
-    "commands/kb-query.md",
     "llm-wiki-template/wiki/index.md",
     "llm-wiki-template/wiki/log.md",
-    "patterns/field-notes-it.md",
     "patterns/patterns.md",
     "skills/brainstorming-design/SKILL.md",
-    "skills/claude-in-chrome/SKILL.md",
     "skills/debugging-sistematico/SKILL.md",
-    "skills/educational-presentation-skill/SKILL.md",
     "skills/flutter-production-skill/SKILL.md",
     "skills/flutter-production-skill/references/api-streaming.md",
     "skills/flutter-production-skill/references/ios-setup.md",
     "skills/flutter-production-skill/references/troubleshooting.md",
-    "skills/verifica-prima-di-completare/SKILL.md",
-    "templates/orchestrazione-globale.md"
+    "skills/verifica-prima-di-completare/SKILL.md"
   ],
   "adapted": [
     {
@@ -44,9 +32,44 @@
       "sha256": "446279df9c633ad5f77112d94c51704d497abbbf67e8d7367d1f3e2f56403a2f"
     },
     {
+      "path": "agents/ci-cd.md",
+      "source": "agents/ci-cd.md",
+      "sha256": "88eb2beeae667239627d408151feef29bb1740e5fa2a0af26c7d547b9860e419"
+    },
+    {
+      "path": "agents/database.md",
+      "source": "agents/database.md",
+      "sha256": "dc93b3e310d22f779d8158d5999c2226f07588dab5cd5bd182a1909e03dde4c5"
+    },
+    {
+      "path": "agents/devops.md",
+      "source": "agents/devops.md",
+      "sha256": "44594549451d2574ab9387310897e4e290ecda4eca50dff180980b2a94d093f7"
+    },
+    {
+      "path": "agents/frontend-dev.md",
+      "source": "agents/frontend-dev.md",
+      "sha256": "e14484c641eb1af32c6fc5d2b75db68afc8a06046c4b13c73263adf1d7d259f9"
+    },
+    {
+      "path": "agents/reviewer.md",
+      "source": "agents/reviewer.md",
+      "sha256": "b257b4563a24941ac9d580482a87151b37d1ddba11d6f6cd9a2918c710f6bf6b"
+    },
+    {
+      "path": "commands/kb-ingest.md",
+      "source": "commands/kb-ingest.md",
+      "sha256": "b2d45257d0579667a0e2be90160525bf66c9e54bc92a537d9776a2f585bd038a"
+    },
+    {
       "path": "commands/kb-init.md",
       "source": "commands/kb-init.md",
       "sha256": "bbd3b01b0bb8ca94d23e0a3883794e41a67c6dcc5b600ea96260cdbe2ce6c556"
+    },
+    {
+      "path": "commands/kb-lint.md",
+      "source": "commands/kb-lint.md",
+      "sha256": "3baab52ebd567f40dbb39c704036ab2f5d25dda15cb490ad2baa8a7e85ef9ad4"
     },
     {
       "path": "commands/kb-output.md",
@@ -59,9 +82,19 @@
       "sha256": "b13f6e420c5e154354ba7b7c4e4d1b7387406cb226c0c63b746b0d809683ad95"
     },
     {
+      "path": "commands/kb-query.md",
+      "source": "commands/kb-query.md",
+      "sha256": "7457fb5f2804cd2c58eec7a68ff4464ee5305df829eb134809e08403d49379f7"
+    },
+    {
       "path": "llm-wiki-template/schema.md",
       "source": "llm-wiki-template/schema.md",
       "sha256": "2dcaab623d3acde216d7292cc154594c8c35a889c8ab153875cbd2b01028f7aa"
+    },
+    {
+      "path": "patterns/field-notes-it.md",
+      "source": "patterns/field-notes-it.md",
+      "sha256": "3c09c70d879f5ee7fcdafb4aa80ea83af4a0af2d3d8a4094e9c3502b0528550d"
     },
     {
       "path": "skills/allineamento-github-wiki-kb/SKILL.md",
@@ -69,9 +102,19 @@
       "sha256": "83bc91c200b54b84d690125ee06e82a3006c7d8437bfb72e83b73e7b69597f3a"
     },
     {
+      "path": "skills/claude-in-chrome/SKILL.md",
+      "source": "skills/claude-in-chrome/SKILL.md",
+      "sha256": "c574a4c7f5f000920ae4891a5adbbf09c6fa9d8875702af8090a7b3f1daaa4e5"
+    },
+    {
       "path": "skills/deploy-production-skill/SKILL.md",
       "source": "skills/deploy-production-skill/SKILL.md",
       "sha256": "ddd6a03085a563c054e2d567c236ad9618311e6ddb7bc700e452d9d8cecdc182"
+    },
+    {
+      "path": "skills/educational-presentation-skill/SKILL.md",
+      "source": "skills/educational-presentation-skill/SKILL.md",
+      "sha256": "26647551c21a4617488fc520322904bd0cf41c234c354f519198e6beb7732c63"
     },
     {
       "path": "skills/flutter-production-skill/references/firebase-patterns.md",
@@ -92,6 +135,11 @@
       "path": "skills/valuta-strumento/SKILL.md",
       "source": "skills/valuta-strumento/SKILL.md",
       "sha256": "1f0b6df3196c9c86b0ff20249291fe8b6e18f9e59d43f3c0f93d8112a2997fba"
+    },
+    {
+      "path": "templates/orchestrazione-globale.md",
+      "source": "templates/orchestrazione-globale.md",
+      "sha256": "a2d0cf7ff9bf6fef811beb16e4dfdbe4035bfb787ae4582ed5e003713969ed00"
     },
     {
       "path": "workflows/common-tasks.md",

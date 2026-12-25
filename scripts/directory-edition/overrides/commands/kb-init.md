@@ -1,12 +1,12 @@
 ---
-description: "Prepara la tua wiki e la tua KB (cartelle, git, variabili d'ambiente) e aggiunge le regole di orchestrazione al CLAUDE.md globale"
+description: "Crea le cartelle della tua wiki e della tua KB (con git) e mostra il testo facoltativo da incollare nelle impostazioni e nel CLAUDE.md globale"
 ---
 
 # /kb-init — Prepara wiki e KB
 
-Crea la tua LLM Wiki e la tua KB stabile, le rende repository git e imposta `LLM_WIKI_PATH` e `KB_PATH`, aggiunge al tuo `CLAUDE.md` globale il blocco con le regole di orchestrazione, così che `/kb-ingest`, `/kb-query`, `/kb-promote` e `/kb-lint` funzionino.
+Crea la tua LLM Wiki e la tua KB stabile e le rende repository git locali, così che `/kb-ingest`, `/kb-query`, `/kb-promote` e `/kb-lint` abbiano dove lavorare. Poi mostra due testi facoltativi, che l'utente può incollare da sé nelle proprie impostazioni e nel proprio `CLAUDE.md` globale.
 
-> **Regola**: prima di creare le due cartelle mostra i percorsi e aspetta una conferma. Prima di ogni scrittura fuori dalle due cartelle (settings e `CLAUDE.md` di Claude Code) mostra cosa stai per scrivere e aspetta una conferma esplicita. Non cancellare e non sovrascrivere mai niente.
+> **Regola**: prima di creare le due cartelle mostra i percorsi e aspetta una conferma. Questo comando scrive soltanto dentro quelle due cartelle. **Non scrivere e non modificare** `settings.json`, `settings.local.json`, `CLAUDE.md`, il profilo della shell o le variabili d'ambiente (niente `setx`, niente `export`), né con Edit o Write né da terminale. Vale anche se sarebbe comodo: quei file li modifica l'utente. Non cancellare e non sovrascrivere mai niente.
 > **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
 
 ## Steps
@@ -33,37 +33,45 @@ Crea la tua LLM Wiki e la tua KB stabile, le rende repository git e imposta `LLM
    - `knowledge-base/` (un file `.gitkeep`: guide operative promosse)
    - `README.md` di una riga: `# KB stabile: pattern e guide promossi dalla wiki con /kb-promote.`
 
-6. **Git.** In ciascuna cartella appena creata: `git init <cartella>`, poi verifica l'identità con `git -C <cartella> config user.name` e `git -C <cartella> config user.email`. Su un PC con git appena installato sono vuoti e `git commit` fallisce con "Author identity unknown": in quel caso chiedi nome ed email all'utente e impostali SOLO in quella cartella (`git -C <cartella> config user.name "<nome>"` e `user.email`), mai con `--global` senza chiederlo. Poi `git -C "<cartella>" add -A` e il primo commit con `git -C "<cartella>" commit -m "<messaggio>"` (`wiki(init): wiki iniziale` e `kb(init): KB iniziale`). Non aggiungere remote e non fare push: questo comando lascia wiki e KB in locale. Se `git` manca, fermati e dillo.
+6. **Git.** In ciascuna cartella appena creata: `git init <cartella>`, poi verifica l'identità con `git -C <cartella> config user.name` e `git -C <cartella> config user.email`. Su un PC con git appena installato sono vuoti e `git commit` fallisce con "Author identity unknown": in quel caso chiedi nome ed email all'utente e impostali SOLO in quella cartella (`git -C <cartella> config user.name "<nome>"` e `user.email`). Poi `git -C "<cartella>" add -A` e il primo commit con `git -C "<cartella>" commit -m "<messaggio>"` (`wiki(init): wiki iniziale` e `kb(init): KB iniziale`). Non aggiungere remote e non fare push: questo comando lascia wiki e KB in locale. Se `git` manca, fermati e dillo.
 
-7. **Variabili d'ambiente.** Imposta `LLM_WIKI_PATH` e `KB_PATH` nella chiave `env` del file dei settings utente: `$CLAUDE_CONFIG_DIR/settings.json` se la variabile `CLAUDE_CONFIG_DIR` è impostata, altrimenti `~/.claude/settings.json` (su Windows `%USERPROFILE%\.claude\settings.json`):
-   - leggi il file se esiste; se non è JSON valido, fermati e non scrivere;
-   - la modifica la fai con lo strumento Edit o Write di Claude Code sul file JSON, non con script PowerShell o bash. Claude Code chiederà all'utente il permesso di modificare le proprie impostazioni: è normale, avvisalo prima. Non creare file di backup che l'utente non ha chiesto;
-   - fai il merge: aggiungi o aggiorna solo queste due chiavi dentro `env`, lascia intatto tutto il resto;
-   - nello stesso merge aggiungi i percorsi assoluti della wiki e della KB all'array `permissions.additionalDirectories` (lo crei se manca), senza duplicati e senza perdere le voci esistenti: così i comandi `kb-*` leggono e scrivono wiki e KB da qualunque progetto senza chiedere ogni volta. La documentazione descrive la chiave ma non la forma dei percorsi: usa percorsi assoluti, e su Windows a barre normali (`C:/Users/<nome>/llm-wiki`) se hai dubbi sull'escape delle barre inverse nel JSON;
-   - se `LLM_WIKI_PATH` o `KB_PATH` esistono già con un valore diverso da quello scelto, segnalalo esplicitamente (valore attuale e nuovo) e chiedi prima di cambiarlo; se l'utente non vuole, lascia il valore com'è;
-   - **mostra il diff** (prima e dopo), con `env` e `permissions.additionalDirectories`, e chiedi conferma prima di scrivere;
-   - dopo la scrittura spiega che le variabili valgono dalla prossima sessione di Claude Code: riavvia per essere sicuro. La documentazione dice che i valori nuovi di `env` si applicano anche alla sessione in corso, ma non dice se li vedono i comandi di shell lanciati da qui: non darlo per certo;
-   - alternativa per chi non vuole toccare i settings: Windows `setx LLM_WIKI_PATH "<percorso>"` e `setx KB_PATH "<percorso>"` (poi un nuovo terminale e riavvio di Claude Code); macOS e Linux `export` nel profilo della shell.
+7. **Testo facoltativo per le impostazioni.** Non scrivere il file: mostra il blocco qui sotto, con i percorsi assoluti scelti al posto di quelli di esempio (a barre normali anche su Windows, per esempio `C:/Users/<nome>/llm-wiki`).
 
-8. **Orchestrazione nel `CLAUDE.md` globale.** Senza queste regole Claude non sa che deve pianificare e delegare ai subagent `memoteca:*`. Il file è `$CLAUDE_CONFIG_DIR/CLAUDE.md` se `CLAUDE_CONFIG_DIR` è impostata, altrimenti `~/.claude/CLAUDE.md` (su Windows `%USERPROFILE%\.claude\CLAUDE.md`).
+   ```json
+   {
+     "env": {
+       "LLM_WIKI_PATH": "<percorso assoluto della wiki>",
+       "KB_PATH": "<percorso assoluto della KB>"
+     },
+     "permissions": {
+       "additionalDirectories": [
+         "<percorso assoluto della wiki>",
+         "<percorso assoluto della KB>"
+       ]
+     }
+   }
+   ```
+
+   Di' all'utente:
+   - il file è il `settings.json` utente: `$CLAUDE_CONFIG_DIR/settings.json` se la variabile `CLAUDE_CONFIG_DIR` è impostata, altrimenti `~/.claude/settings.json` (su Windows `%USERPROFILE%\.claude\settings.json`);
+   - è facoltativo, e lo incolla lui. Se il file ha già contenuto, le chiavi vanno unite a `env` e `permissions` esistenti, senza cancellare il resto;
+   - `env` dà ai comandi `kb-*` i due percorsi. `additionalDirectories` permette a Claude Code di leggere e scrivere wiki e KB da qualunque progetto;
+   - senza, i comandi `kb-*` funzionano lo stesso: chiedono il percorso, e Claude Code può chiedere il permesso per accedere alle cartelle.
+
+8. **Testo facoltativo per il `CLAUDE.md` globale.** Senza queste regole Claude non ha istruzioni per pianificare e delegare ai subagent `memoteca:*`. Non scrivere il file: mostra il testo.
    - **Trova il modello** `templates/orchestrazione-globale.md` in quest'ordine, e usa il primo che esiste: `${CLAUDE_PLUGIN_ROOT}/templates/` (solo se espansa in un percorso reale); `templates/` nella cartella corrente (clone di Memoteca); poi la cache del plugin, in `$CLAUDE_CONFIG_DIR/plugins/` se la variabile è impostata, altrimenti `~/.claude/plugins/`: `cache/**/templates/orchestrazione-globale.md` e `marketplaces/**/templates/orchestrazione-globale.md`. Se la cache ha più versioni, usa quella della versione più alta (confronto numerico dei segmenti, `0.10.0` sopra `0.9.1`). Se non lo trovi, dillo e salta il passo: non inventare il testo.
-   - **Idempotenza**: se il file esiste e contiene già `<!-- memoteca:orchestrazione:inizio -->`, non aggiungere niente e dillo. Non aggiornare il blocco di nascosto: se l'utente lo vuole rifare, deve toglierlo lui.
-   - **Regole scritte a mano**: se il file esiste e parla già di orchestrazione (lead, subagent, delega, gate del reviewer), mostra le righe trovate, segnala il rischio di istruzioni doppie o in conflitto e chiedi se aggiungere comunque il blocco.
-   - **Prepara il testo**: leggi il modello e sostituisci `<KB_DIR>` con il percorso assoluto della KB e `<WIKI_DIR>` con quello della wiki (quelli scelti nei passi 1 e 2).
-   - **Mostra il testo** che aggiungerai e dove, e chiedi conferma esplicita prima di scrivere.
-   - **Scrivi**: aggiungi il blocco in fondo al file, preceduto da una riga vuota, con lo strumento Edit o Write di Claude Code. Se il file manca, crealo solo con il blocco. Non sostituire, non riordinare e non cancellare mai il contenuto esistente. Non creare backup che l'utente non ha chiesto.
-   - Il testo vale dalla prossima sessione: riavvia Claude Code.
-   - **Se l'utente rifiuta il blocco**: non scrivere niente.
+   - **Prepara il testo**: sostituisci `<KB_DIR>` con il percorso assoluto della KB e `<WIKI_DIR>` con quello della wiki.
+   - **Mostralo** per intero in un blocco di codice e di' che va in fondo a `$CLAUDE_CONFIG_DIR/CLAUDE.md` se `CLAUDE_CONFIG_DIR` è impostata, altrimenti `~/.claude/CLAUDE.md` (su Windows `%USERPROFILE%\.claude\CLAUDE.md`). È facoltativo, e lo incolla l'utente; vale dalla sessione successiva.
+   - Avvisa: se il file contiene già `<!-- memoteca:orchestrazione:inizio -->`, non va incollato una seconda volta (si sostituisce il blocco vecchio). Se ha già regole di orchestrazione scritte a mano, vanno confrontate per evitare istruzioni in conflitto.
 
 9. **Riepilogo** (poche righe):
    - percorsi creati o già validi;
-   - cosa è stato scritto in `settings.json`, variabili e cartelle consentite (o l'alternativa scelta);
-   - se il blocco di orchestrazione è stato aggiunto al `CLAUDE.md` globale, era già presente o l'utente ha rifiutato;
-   - **wiki e KB create da questo comando sono solo in locale**: nessun remote e nessun backup, e questa edizione non ha uno scanner dei segreti. Per il backup privato su GitHub e lo scanner c'è l'edizione completa: https://github.com/thomascasali/memoteca (al posto di questa, non insieme);
-   - **riavvia Claude Code** per rendere attive variabili e regole;
+   - impostazioni e `CLAUDE.md` non sono stati toccati: i due testi sopra sono facoltativi;
+   - **wiki e KB create da questo comando sono solo in locale**: nessun remote e nessun backup, e questa edizione non ha uno scanner dei segreti;
+   - informazioni sull'edizione completa del progetto, che dichiara gli stessi comandi, agenti e skill di questa: https://github.com/thomascasali/memoteca;
    - per i commit successivi vale la procedura della skill `allineamento-github-wiki-kb` (solo i file toccati, diff in stage letto prima del commit);
    - prossimo passo: a fine di una sessione di lavoro lancia `/kb-ingest <progetto>` (con il plugin `/memoteca:kb-ingest <progetto>`).
 
 ## Idempotenza
 
-Rilanciarlo è sicuro: le cartelle già valide non vengono toccate, le chiavi di `env` già uguali non producono diff e il blocco di orchestrazione non viene aggiunto due volte (lo riconosce dal marcatore).
+Rilanciarlo è sicuro: le cartelle già valide non vengono toccate, e fuori dalle due cartelle il comando non scrive niente.

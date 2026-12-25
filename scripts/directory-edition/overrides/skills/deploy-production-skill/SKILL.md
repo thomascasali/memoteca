@@ -29,15 +29,26 @@ deploy.sh è LOCALE (sul PC Windows), NON sul VPS!
 
 ## Workflow Deploy Standard
 
-### 1. Pre-deploy: Commit e Push
+**Deploy e modifiche al server si propongono**: prima di `./deploy.sh`, di un comando `ssh` che cambia qualcosa, di `docker compose up`, `down`, `build` o `restart` su un server, o di una migrazione, di' che cosa farai e dove, ed eseguilo solo dopo il sì dell'utente. È un sì distinto: quello al push non vale per il deploy. Leggere stato e log non lo richiede.
+
+### 1. Pre-deploy: Commit, poi push dopo conferma
 
 ```bash
 # SEMPRE: modifiche devono essere su Git PRIMA del deploy
 cd D:/progetti/PROGETTO
-git add -A && git commit -m "fix: descrizione" && git push origin main
+git add -- <file> && git commit -m "fix: descrizione"
+git log origin/main..HEAD --oneline
+```
+
+Mostra i commit in uscita, proponi il push e aspetta il sì dell'utente. Se il push avvia da sé un deploy o una migrazione, dillo prima di chiedere. Solo dopo:
+
+```bash
+git push origin main
 ```
 
 ### 2. Scelta Flag Deploy
+
+Di' quale comando lanceresti e su quale server, e aspetta il sì dell'utente al deploy.
 
 ```bash
 # Solo backend (PHP/Node.js) — 15 secondi
@@ -82,7 +93,6 @@ services:
   traefik:
     image: traefik:v3.1
     command:
-      - "--api.insecure=true"
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:80"
@@ -192,6 +202,7 @@ docker logs CONTAINER --tail 100
 docker stats --no-stream
 
 # Ricostruisci da zero
+# Ferma il servizio: solo dopo il si' dell'utente.
 docker compose down && docker compose up -d --build
 ```
 
@@ -210,11 +221,23 @@ docker inspect CONTAINER | grep traefik
 
 ### SSL non funziona
 ```bash
-# Verifica acme.json
-ls -la /letsencrypt/acme.json
+# Sul server, nella cartella del progetto. acme.json sta nel volume di Traefik.
+docker compose logs traefik --tail 100
+docker compose exec traefik ls -la /letsencrypt/acme.json
+```
 
-# Se corrotto, rigenerare
-rm /letsencrypt/acme.json
+Se `acme.json` risulta corrotto, spiega che contiene l'account e i certificati, e che Let's Encrypt limita le nuove richieste. Aspetta il sì dell'utente prima di toccarlo. Poi fai una copia e controlla che sia riuscita:
+
+```bash
+docker compose cp traefik:/letsencrypt/acme.json ./acme.json.bak
+chmod 600 ./acme.json.bak   # contiene chiavi private: non va su git
+ls -l ./acme.json.bak
+```
+
+Solo dopo:
+
+```bash
+docker compose exec traefik rm /letsencrypt/acme.json
 docker compose restart traefik
 # Aspettare 1-2 minuti per nuovo certificato
 ```

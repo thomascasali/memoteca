@@ -4,6 +4,10 @@
 
 ---
 
+**Deploy e modifiche al server si propongono**: prima di `./deploy.sh`, di un comando `ssh` che cambia qualcosa, di `docker compose up`, `down`, `build` o `restart` su un server, o di una migrazione, di' che cosa farai e dove, ed eseguilo solo dopo il sì dell'utente. È un sì distinto: quello al push non vale per il deploy. Leggere stato e log non lo richiede.
+
+---
+
 ## MATRICE TASK -> AGENTE
 
 | Task | Agente Primario | Agenti Supporto |
@@ -67,7 +71,7 @@ Un dominio con pattern propri (backend, mobile, deploy) va allo specialista anch
 
 6. DEPLOY
    -> Agente: devops
-   -> Task: deploy production, verify
+   -> Task: proponi il deploy; dopo il si' dell'utente, deploy e verifica
 ```
 
 ---
@@ -88,7 +92,7 @@ Un dominio con pattern propri (backend, mobile, deploy) va allo specialista anch
 
 4. DEPLOY BACKEND
    -> Agente: devops
-   -> Task: ./deploy.sh --backend-only
+   -> Task: proponi ./deploy.sh --backend-only; eseguilo dopo il si' dell'utente
 
 5. BUILD APP
    -> flutter build apk --release (o appbundle)
@@ -110,7 +114,8 @@ Un dominio con pattern propri (backend, mobile, deploy) va allo specialista anch
 
 3. DEPLOY RAPIDO
    -> Agente: devops
-   -> Task: deploy con flag appropriato (--backend-only tipicamente)
+   -> Task: proponi il deploy con il flag appropriato (--backend-only tipicamente)
+      ed eseguilo dopo il si' dell'utente
 
 4. VERIFICA
    -> Agente: reviewer
@@ -157,8 +162,8 @@ Un dominio con pattern propri (backend, mobile, deploy) va allo specialista anch
    -> Task: script import con validation, error handling
 
 3. ESECUZIONE
-   -> Push script su Git
-   -> Eseguire nel container Docker su VPS
+   -> Push script su Git (dopo il si' dell'utente)
+   -> Eseguire nel container Docker su VPS (dopo il si' dell'utente)
 
 4. VERIFICA
    -> Agente: database
@@ -187,7 +192,9 @@ Che tipo di modifica?
 |-- Nuove dipendenze
 |   -> ./deploy.sh --no-cache (5min)
 |
-SEMPRE: git add -> commit -> push PRIMA del deploy!
+SEMPRE: git add -> commit -> push (dopo il si' dell'utente) PRIMA del deploy!
+Il deploy si propone e si esegue dopo un si' distinto.
+Se il push avvia da se' un deploy o una migrazione, dillo prima di chiedere.
 ```
 
 ---

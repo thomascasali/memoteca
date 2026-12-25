@@ -1,6 +1,6 @@
 {
   "name": "memoteca",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "description": "A working method for Claude Code, text only: what sessions teach goes into a wiki, then into a knowledge base shared across projects. 14 agents, 11 skills, 6 commands. Content mostly in Italian.",
   "author": {
     "name": "Thomas Casali"

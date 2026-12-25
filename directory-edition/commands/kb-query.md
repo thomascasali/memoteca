@@ -7,7 +7,7 @@ argument-hint: "[domanda]"
 
 Rispondi alla domanda usando la LLM Wiki come fonte primaria: $ARGUMENTS
 
-> **Path della Wiki**: imposta `$LLM_WIKI_PATH` nel tuo workspace (es. `~/llm-wiki/`).
+> **Percorsi**: se `LLM_WIKI_PATH` (la wiki) è impostata, usala. Altrimenti usa il percorso indicato dall'utente o nelle istruzioni già caricate; se non c'è, chiedilo (con `/memoteca:kb-init` la proposta è `~/llm-wiki`). Nei comandi di terminale metti il percorso reale al posto della variabile. Non impostare tu variabili o file di configurazione.
 > **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
 
 ## Steps

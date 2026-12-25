@@ -1,6 +1,6 @@
 ---
 name: claude-in-chrome
-description: "Usa Claude in Chrome quando l'estensione è installata su più browser o profili: scegli il browser giusto per deviceId e non per nome, tieni la tabella dei tuoi browser nel tuo CLAUDE.md, e sai cosa fare se l'estensione non risponde. Da usare prima di ogni lavoro con gli strumenti mcp__claude-in-chrome__*, quando compare più di un browser collegato, o quando un clic o uno screenshot va in timeout. NON da usare per il browser integrato di Claude Code o per l'automazione con Playwright."
+description: "Usa Claude in Chrome quando l'estensione è installata su più browser o profili: scegli il browser giusto per deviceId e non per nome, tieni la tabella dei tuoi browser nella tua KB, e sai cosa fare se l'estensione non risponde. Da usare prima di ogni lavoro con gli strumenti mcp__claude-in-chrome__*, quando compare più di un browser collegato, o quando un clic o uno screenshot va in timeout. NON da usare per il browser integrato di Claude Code o per l'automazione con Playwright."
 ---
 
 # Claude in Chrome con più browser
@@ -15,7 +15,7 @@ L'estensione si installa su ogni Chrome o profilo, e ognuno ha i propri accessi 
 
 1. **Seleziona sempre per `deviceId`**: `list_connected_browsers`, poi `select_browser` con il `deviceId`. Il nome mostrato ("Browser 1", "Browser 2") dipende dall'ordine di connessione. Cambia a ogni riconnessione e non corrisponde ai numeri che usi tu.
 2. **Il `deviceId` è stabile finché l'estensione resta installata nel profilo.** Se reinstalli l'estensione o crei un profilo nuovo, ne compare uno nuovo e va riconosciuto.
-3. **Tieni una tabella dei tuoi browser** nel tuo `CLAUDE.md` globale o nella tua KB, con un numero o un nome tuo per ciascuno (esempio con valori finti):
+3. **Tieni una tabella dei tuoi browser** nella tua KB (per esempio `knowledge-base/browser-chrome.md`), con un numero o un nome tuo per ciascuno (esempio con valori finti):
 
    | N | Profilo | Macchina | deviceId |
    |---|---|---|---|

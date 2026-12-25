@@ -20,6 +20,10 @@ Agente specializzato in database. Supporta quattro engine:
 
 ---
 
+**Deploy e modifiche al server si propongono**: prima di `./deploy.sh`, di un comando `ssh` che cambia qualcosa, di `docker compose up`, `down`, `build` o `restart` su un server, o di una migrazione, di' che cosa farai e dove, ed eseguilo solo dopo il sì dell'utente. È un sì distinto: quello al push non vale per il deploy. Leggere stato e log non lo richiede. Vale anche per ogni comando o script che scrive o cancella dati su un database di produzione.
+
+---
+
 ## COMPETENZE
 
 ### MySQL Stack

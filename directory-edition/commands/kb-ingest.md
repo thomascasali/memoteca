@@ -7,8 +7,8 @@ argument-hint: "[progetto o sessione]"
 
 Esegui un ingest nella LLM Wiki per il progetto o argomento specificato: $ARGUMENTS
 
-> **Path della Wiki**: questa skill assume la variabile `$LLM_WIKI_PATH` puntata alla tua wiki locale (es. `~/llm-wiki/` o `D:/percorso/llm-wiki/`). Imposta la variabile in `.env` o nel `CLAUDE.md` del workspace.
-> **Path della KB**: `$KB_PATH` per la KB stabile (es. clone locale di Memoteca), usata dal caso `handoff`.
+> **Percorsi**: se `LLM_WIKI_PATH` (la wiki) e `KB_PATH` (la KB) sono impostate, usale. Altrimenti usa i percorsi indicati dall'utente o nelle istruzioni già caricate; se non ci sono, chiedili (con `/memoteca:kb-init` la proposta è `~/llm-wiki` e `~/memoteca-kb`). Nei comandi di terminale metti il percorso reale al posto della variabile. Non impostare tu variabili o file di configurazione.
+> La KB serve solo per il caso `handoff`.
 > **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
 
 ## Steps
@@ -78,7 +78,7 @@ Qui la sorgente sono le note, non la conversazione: la sessione che le ha scritt
    git -C "$KB_PATH" commit -m "kb(handoff): [progetto]" -- <file>...
    ```
 5. Aggiorna `$LLM_WIKI_PATH/wiki/log.md` con almeno una riga `| YYYY-MM-DD | INGEST | handoff [progetto] | [cosa è cambiato] |` e, se è nata una pagina nuova, anche `wiki/index.md`. Includi questi file nel commit del punto 4.
-6. Solo dopo il commit, rimuovi le note consolidate, una per una per nome esatto, mai con un glob. Se la nota è tracciata da git usa `git rm -- <file>` e poi `git commit -m "docs(handoff): note consolidate" -- <file>` nel repo del progetto, così il resto che è in stage resta fuori; se non è tracciata (le note di Codex di norma non sono committate) cancella semplicemente il file. Il push del progetto segue le sue regole.
+6. Solo dopo il commit, mostra l'elenco delle note che cancelleresti e, per ciascuna, se git la traccia (`git ls-files --error-unmatch -- <file>`). Avvisa che una nota non tracciata, una volta cancellata, non si recupera. Chiedi conferma e aspetta il sì. Poi rimuovile una per una per nome esatto, mai con un glob: se la nota è tracciata usa `git rm -- <file>` e poi `git commit -m "docs(handoff): note consolidate" -- <file>` nel repo del progetto, così il resto che è in stage resta fuori; se non è tracciata (le note di Codex di norma non sono committate) cancella il file. Questo comando non fa push: se serve, proponilo e aspetta il sì dell'utente.
 
 ## Nota
 

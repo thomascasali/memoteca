@@ -1,6 +1,21 @@
 # Changelog
 
-## [Unreleased]
+## [0.9.5] - 2026-12-25
+
+A release for the plugin directory. If you use the full plugin, the only change is one pattern removed.
+
+### Changed
+- `directory-edition/`: `/kb-init` creates only the wiki and knowledge base folders. It no longer writes `settings.json` or the global `CLAUDE.md` and does not set environment variables: it shows optional text that you paste yourself. The `kb-*` commands ask for the paths when the variables are not set.
+- `directory-edition/`: where the instructions include a `git push` (alignment skill, deployment skill, DevOps and CI agents, workflow and field notes), Claude now proposes it and waits for your confirmation.
+- `directory-edition/`: deployments, database migrations and commands that change a server are proposed too, with a confirmation separate from the one for the push. With the example CI workflows a single push to `main` starts the deployment (in the Laravel example, the migrations too), and Claude says so before asking.
+- `directory-edition/`: `/kb-ingest handoff` lists the notes and asks before deleting them, and warns about the ones git does not track.
+- `directory-edition/`: fixed the Docker Compose example of the DevOps agent (undeclared volume, services outside Traefik's network), the `PROJECT_DIR` description and a claim that the presentations work offline.
+- `directory-edition/`: the Claude in Chrome skill keeps its table of browsers in the knowledge base, not in the global `CLAUDE.md`.
+- `directory-edition/`: the full edition is mentioned with a plain link; removed the suggestion to install an Obsidian plugin.
+- `directory-edition/`: the CI agent no longer uses third party GitHub actions. Deployment uses plain `ssh` with a pinned `known_hosts`, Flutter is cloned from its official repository, and the workflow keeps the Android bundle as an artifact instead of uploading it to Google Play.
+- `directory-edition/`: the presentation skill pins exact versions of the CDN libraries. The unversioned `lucide-react` address no longer resolved.
+- `directory-edition/`: the deployment skill no longer enables the insecure Traefik API, and asks for confirmation and makes a copy before touching `acme.json`.
+- `directory-edition/`: README and privacy policy updated to match.
 
 ### Removed
 - `patterns/patterns.md`: the pattern about routing requests through WARP when Cloudflare blocks a server. The full plugin now has the same 15 patterns as `directory-edition/`, renumbered from 8 on.

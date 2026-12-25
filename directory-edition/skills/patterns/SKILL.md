@@ -19,6 +19,7 @@ Questa skill contiene i percorsi dei file di riferimento. Leggili con lo strumen
 2. Leggi `field-notes-it.md` solo se il progetto segue quelle convenzioni.
 3. Leggi `common-tasks.md` per scegliere l'agente e la sequenza.
 4. Se un file non si apre, dillo: non ricostruire il pattern a memoria.
+5. I comandi nei file sono esempi: push, deploy, migrazioni e comandi che cambiano un server si propongono e si eseguono solo dopo il sì dell'utente, con un sì distinto per il deploy.
 
 ## Nota sui percorsi
 

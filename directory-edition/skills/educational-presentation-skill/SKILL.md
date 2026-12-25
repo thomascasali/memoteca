@@ -35,12 +35,13 @@ presentazione-ARGOMENTO/
 
 ```html
 <!-- React 18 via CDN -->
-<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.21/babel.min.js"></script>
 
-<!-- Icone -->
-<script src="https://unpkg.com/lucide-react@latest/dist/umd/lucide-react.min.js"></script>
+<!-- Icone: il file UMD si aspetta window.react, React espone window.React -->
+<script>window.react = window.React;</script>
+<script src="https://unpkg.com/lucide-react@0.468.0/dist/umd/lucide-react.min.js"></script>
 
 <!-- Font -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -93,7 +94,7 @@ const moduleColors = {
 ```html
 <script type="text/babel">
 const { useState, useEffect } = React;
-const { ChevronLeft, ChevronRight, Home } = lucideReact;
+const { ChevronLeft, ChevronRight, Home } = LucideReact;
 
 const slides = [
     {
@@ -377,7 +378,9 @@ presentazione-ARGOMENTO/
 └── .github/workflows/deploy.yml
 ```
 
-**Vantaggi**: zero setup, ogni file è autonomo, funziona offline, si carica da file://
+**Vantaggi**: zero setup, ogni file è autonomo, si carica da file://. Serve la connessione: librerie e font arrivano da CDN
+
+Il workflow `deploy.yml` pubblica su GitHub Pages a ogni push: prima di aggiungerlo o di fare push, dillo all'utente e aspetta il suo sì.
 
 ### Approccio 2: Build-Based (per dispense complesse)
 **Usare quando**: 40+ slide, TypeScript necessario, componenti riusabili

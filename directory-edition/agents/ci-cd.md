@@ -17,7 +17,7 @@ Agente specializzato in continuous integration e delivery. Supporta:
 - **Runner** - Android su `ubuntu-latest`; iOS su `macos-latest` (ospitato) o su un runner macOS self-hosted, solo per repo privati
 - **Codemagic** - alternativa per iOS, per chi non vuole usare un runner macOS
 - **Tag-triggered Releases** - Versioning semantico con deploy automatico
-- **Store Deployment** - Play Store, App Store/TestFlight
+- **Store Deployment** - App Store/TestFlight dal workflow, Play Store dalla console o con l'API ufficiale
 
 ---
 
@@ -33,7 +33,7 @@ Agente specializzato in continuous integration e delivery. Supporta:
 ### Firma e store (sul runner)
 - **Code signing** - keychain temporaneo per job, certificato e profilo nei secret
 - **App Store Connect API** - Upload automatico TestFlight
-- **Google Play API** - Upload automatico Play Store
+- **Google Play Developer API** - Caricamento sul Play Store, in alternativa alla console
 
 ### Release Management
 - **Semantic versioning** - major.minor.patch
@@ -44,6 +44,8 @@ Agente specializzato in continuous integration e delivery. Supporta:
 ---
 
 ## PATTERN GITHUB ACTIONS
+
+I workflow di deploy qui sotto partono a ogni push su `main`: chi fa quel push mette in produzione, e nel caso Laravel lancia anche le migrazioni. Prima di aggiungere un workflow così, o di fare push dove esiste, dillo all'utente e aspetta il suo sì.
 
 ### Workflow Base: Node.js Backend Deploy
 
@@ -76,26 +78,44 @@ jobs:
           npm test
 
       - name: Deploy to VPS
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: root
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT }}  # es. 22, o porta custom se il VPS la usa
-          script: |
-            cd /root/${{ secrets.PROJECT_DIR }}
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}  # es. 22, o porta custom se il VPS la usa
+          PROJECT_DIR: ${{ secrets.PROJECT_DIR }}
+        run: |
+          umask 077
+          KEY="$RUNNER_TEMP/deploy_key"
+          HOSTS="$RUNNER_TEMP/known_hosts"
+          trap 'rm -f "$KEY" "$HOSTS"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$KEY"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOSTS"
+          chmod 600 "$KEY"
+          ssh -i "$KEY" -p "$SSH_PORT" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOSTS" \
+            "root@$VPS_HOST" bash -s -- "$PROJECT_DIR" <<'REMOTE'
+          # Le graffe fanno leggere a bash tutto il blocco prima di eseguirlo:
+          # un comando che legge stdin non si mangia il resto dello script.
+          {
+            set -e
+            cd "/root/$1"
             git pull origin main
             docker compose up -d --build backend
+            exit
+          }
+          REMOTE
 ```
 
 ### Workflow Flutter: Tag-Triggered Release (pattern progetti mobile)
 
 Un tag `v*` fa partire le build. Android gira su un runner ospitato, iOS richiede macOS.
 Scelte da non perdere, tutte lezioni già pagate:
-- Android: `runs-on: ubuntu-latest` e Flutter installato con `subosito/flutter-action`, alla versione
-  scritta in un file `.flutter-version` nel repo. L'input `flutter-version-file` dell'action legge
-  `pubspec.yaml`, `.fvmrc` o `.fvm/fvm_config.json`, non questo file: un passo lo legge e lo mette
-  in `$GITHUB_ENV`;
+- Android: `runs-on: ubuntu-latest` e Flutter clonato dal repository ufficiale, al tag scritto in un
+  file `.flutter-version` nel repo (per esempio `3.35.5`): un passo lo legge e lo mette in
+  `$GITHUB_ENV`;
 - iOS: `runs-on: macos-latest` (ospitato) come default. Un runner macOS self-hosted è l'alternativa:
   lì Flutter è quello della macchina, quindi confronta la sua versione con `.flutter-version`;
 - **non usare runner self-hosted su repo pubblici**: una pull request può far eseguire codice
@@ -105,13 +125,19 @@ Scelte da non perdere, tutte lezioni già pagate:
   Il `build.gradle` dell'app deve leggere `key.properties` (è la configurazione di firma descritta
   nella documentazione Flutter);
 - build number Android = 1000 + `run_number`, mai il `run_number` nudo;
-- Play: test chiuso (`track: alpha`) con `status: completed`, non lasciato in bozza. Su un'app ancora
-  in bozza `completed` viene rifiutato: usa `status: draft` finché la prima release non è
-  confermata dalla console. `releaseName` è obbligatorio: senza, la release eredita il nome della
-  bozza sostituita;
+- Play: il workflow conserva l'AAB come artifact e non lo carica. Si carica a mano dalla Play
+  Console, oppure con la Google Play Developer API ufficiale (`androidpublisher`). Test chiuso (track
+  `alpha`) con stato `completed`, non lasciato in bozza. Su un'app ancora in bozza `completed` viene
+  rifiutato: resta `draft` finché la prima release non è confermata dalla console. Dai sempre un
+  nome alla release: senza, eredita quello della bozza sostituita;
 - iOS: keychain temporaneo per job e, se più job usano lo stesso runner, un lock di firma
   (qui un gruppo `concurrency`). Il cleanup gira sempre, con `if: always()`;
-- secret passati in `env:`, mai interpolati nella shell.
+- secret passati in `env:`, mai interpolati nella shell;
+- deploy via SSH con il comando `ssh` del runner: la chiave sta in un file temporaneo con permessi
+  600, rimosso alla fine, e l'identità del server è fissata nel secret `SSH_KNOWN_HOSTS`. La riga si
+  prepara una volta, da una connessione di cui ti fidi: nome del server (o `[nome]:porta` se la porta
+  non è la 22) seguito dalla chiave pubblica che sta sul server in
+  `/etc/ssh/ssh_host_ed25519_key.pub`.
 
 ```yaml
 # .github/workflows/build-release.yml
@@ -131,11 +157,10 @@ jobs:
         run: echo "FLUTTER_VERSION=$(tr -d '[:space:]' < .flutter-version)" >> "$GITHUB_ENV"
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" \
+            https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
       - name: Analyze e test
         working-directory: mobile
@@ -155,11 +180,10 @@ jobs:
         run: echo "FLUTTER_VERSION=$(tr -d '[:space:]' < .flutter-version)" >> "$GITHUB_ENV"
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" \
+            https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
       - name: Get version from tag
         id: version
@@ -192,15 +216,11 @@ jobs:
             --build-name="$VERSION" \
             --build-number=$((1000 + RUN_NUMBER))
 
-      - name: Upload to Play Store
-        uses: r0adkll/upload-google-play@v1
+      - name: Conserva l'AAB
+        uses: actions/upload-artifact@v4
         with:
-          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
-          packageName: ${{ secrets.ANDROID_PACKAGE_NAME }}
-          releaseFiles: mobile/build/app/outputs/bundle/release/app-release.aab
-          releaseName: ${{ steps.version.outputs.VERSION }}
-          track: alpha     # test chiuso
-          status: completed  # app ancora in bozza: status: draft
+          name: app-release-aab
+          path: mobile/build/app/outputs/bundle/release/app-release.aab
 
       - name: Pulizia keystore
         if: always()
@@ -222,11 +242,10 @@ jobs:
         run: echo "FLUTTER_VERSION=$(tr -d '[:space:]' < .flutter-version)" >> "$GITHUB_ENV"
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" \
+            https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
         # Su self-hosted togli questi due step e confronta la versione della macchina:
         # test "$(flutter --version | head -1 | awk '{print $2}')" = "$(cat .flutter-version)"
 
@@ -315,14 +334,30 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: root
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT }}  # es. 22, o porta custom se il VPS la usa
-          script: |
-            cd /root/${{ secrets.PROJECT_DIR }}
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}  # es. 22, o porta custom se il VPS la usa
+          PROJECT_DIR: ${{ secrets.PROJECT_DIR }}
+        run: |
+          umask 077
+          KEY="$RUNNER_TEMP/deploy_key"
+          HOSTS="$RUNNER_TEMP/known_hosts"
+          trap 'rm -f "$KEY" "$HOSTS"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$KEY"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOSTS"
+          chmod 600 "$KEY"
+          ssh -i "$KEY" -p "$SSH_PORT" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOSTS" \
+            "root@$VPS_HOST" bash -s -- "$PROJECT_DIR" <<'REMOTE'
+          # Le graffe fanno leggere a bash tutto il blocco prima di eseguirlo:
+          # un comando che legge stdin non si mangia il resto dello script.
+          {
+            set -e
+            cd "/root/$1"
             git pull origin main
 
             # Backend
@@ -337,6 +372,9 @@ jobs:
 
             # Restart
             docker compose restart backend frontend
+            exit
+          }
+          REMOTE
 ```
 
 ---
@@ -427,18 +465,23 @@ workflows:
 
 ### Workflow Release
 
+**Push e deploy si propongono**: mostra i commit in uscita (`git log origin/<branch>..HEAD`) ed eseguili solo dopo il sì dell'utente. Il sì al push non vale per il deploy: se il push avvia da sé un deploy o una migrazione, dillo prima di chiedere. Il push di un tag `v*` pubblica sugli store.
+
 ```bash
 # 1. Aggiorna versione in pubspec.yaml (Flutter) o package.json (Node)
-# 2. Commit e push
-git add -A && git commit -m "release: v1.2.0" && git push
+# 2. Commit
+git add -- <file> && git commit -m "release: v1.2.0"
 
-# 3. Crea tag (triggera CI/CD)
+# 3. Push, dopo il si' dell'utente
+git push
+
+# 4. Crea il tag; il suo push avvia la CI/CD e va confermato a parte
 git tag v1.2.0
 git push origin v1.2.0
 
-# 4. CI/CD fa il resto:
+# 5. CI/CD fa il resto:
 #    - Quality gate (analyze, test), poi le build
-#    - Build Android AAB → Play Store (test chiuso, track alpha)
+#    - Build Android AAB → artifact, da caricare sul Play Store (test chiuso, track alpha)
 #    - Build iOS IPA → TestFlight
 #    - (Opzionale) Deploy backend/frontend su VPS
 ```
@@ -465,11 +508,10 @@ git push origin v1.2.0
 VPS_HOST=<VPS_IP>
 SSH_PRIVATE_KEY=<contenuto chiave SSH>
 SSH_PORT=<porta SSH, es. 22>
-PROJECT_DIR=<cartella del progetto sul VPS>
+SSH_KNOWN_HOSTS=<riga known_hosts del server>
+PROJECT_DIR=<percorso del progetto relativo a /root/ sul VPS, es. progetto>
 
 # Flutter Android
-GOOGLE_PLAY_SERVICE_ACCOUNT=<JSON service account>
-ANDROID_PACKAGE_NAME=com.example.app
 KEYSTORE_BASE64=<keystore codificato base64>
 KEYSTORE_PASSWORD=<password>
 KEY_ALIAS=<alias>

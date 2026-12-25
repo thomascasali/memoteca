@@ -20,6 +20,10 @@ outside this specific setup, see patterns/patterns.md instead.
 
 ---
 
+**Deploy e modifiche al server si propongono**: prima di `./deploy.sh`, di un comando `ssh` che cambia qualcosa, di `docker compose up`, `down`, `build` o `restart` su un server, o di una migrazione, di' che cosa farai e dove, ed eseguilo solo dopo il sì dell'utente. È un sì distinto: quello al push non vale per il deploy. Leggere stato e log non lo richiede.
+
+---
+
 ## 1. deploy.sh e' LOCALE (Tutti i progetti)
 
 ```bash
@@ -36,9 +40,15 @@ ssh root@VPS "./deploy.sh"
 
 ```bash
 # SEMPRE: commit -> push -> deploy
+# Claude propone il push e il deploy, e li esegue solo dopo il si' dell'utente.
 # Le modifiche DEVONO essere su Git prima del deploy!
 
-git add . && git commit -m "fix: description" && git push origin main
+git add -- <file> && git commit -m "fix: description"
+
+# Push solo dopo il si' dell'utente
+git push origin main
+
+# Deploy solo dopo un si' distinto
 ./deploy.sh --backend-only
 
 # SBAGLIATO: Modificare file -> deploy senza commit/push

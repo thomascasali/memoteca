@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..', '..', '..');
+// Un file copiato identico nell'edizione: modificarne la sorgente arriva fino all'output.
+const COPIED = 'skills/verifica-prima-di-completare/SKILL.md';
 
 const cleanupDirs = [];
 after(() => {
@@ -136,7 +138,7 @@ test('file di troppo nell\'output con estensione vietata', () => {
 for (const [name, size, message] of [['file', 260, /file oltre 256 KiB/], ['totale', 200, /peso totale/]]) {
   test(`limite di peso: ${name}`, () => {
     const root = repoCopy();
-    appendFileSync(path.join(root, 'patterns/field-notes-it.md'), 'a'.repeat(size * 1024));
+    appendFileSync(path.join(root, 'patterns/patterns.md'), 'a'.repeat(size * 1024));
     const r = run(root);
     assert.equal(r.code, 1);
     assert.match(r.out, message);
@@ -154,10 +156,10 @@ for (const mention of [
 ]) {
   test(`citazione di qualcosa che non c'è: ${mention}`, () => {
     const root = repoCopy();
-    appendFileSync(path.join(root, 'commands/kb-query.md'), `\n${mention}\n`);
+    appendFileSync(path.join(root, COPIED), `\n${mention}\n`);
     const r = run(root);
     assert.equal(r.code, 1, r.out);
-    assert.match(r.out, /commands\/kb-query\.md:\d+ (cita|CLAUDE_)/);
+    assert.match(r.out, /verifica-prima-di-completare\/SKILL\.md:\d+ (cita|CLAUDE_)/);
   });
 }
 
@@ -181,7 +183,7 @@ for (const [mention, message] of [
 ]) {
   test(`rimando rotto: ${mention}`, () => {
     const root = repoCopy();
-    appendFileSync(path.join(root, 'commands/kb-query.md'), `\n${mention}\n`);
+    appendFileSync(path.join(root, COPIED), `\n${mention}\n`);
     const r = run(root);
     assert.equal(r.code, 1, r.out);
     assert.match(r.out, message);

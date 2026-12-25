@@ -7,7 +7,7 @@ argument-hint: "[pagina] [--slides|--summary|--report]"
 
 Esporta una pagina della LLM Wiki in formato slide deck Marp: $ARGUMENTS
 
-> **Path**: `$LLM_WIKI_PATH` per la wiki sorgente.
+> **Percorsi**: se `LLM_WIKI_PATH` (la wiki) è impostata, usala. Altrimenti usa il percorso indicato dall'utente o nelle istruzioni già caricate; se non c'è, chiedilo (con `/memoteca:kb-init` la proposta è `~/llm-wiki`). Nei comandi di terminale metti il percorso reale al posto della variabile. Non impostare tu variabili o file di configurazione.
 > **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
 
 ## Parsing argomenti
@@ -82,5 +82,4 @@ Output: `$LLM_WIKI_PATH/output/YYYY-MM-DD-report.md`
 ## Note
 
 - La cartella `output/` è in `.gitignore` — i file generati non vengono committati
-- Per usare Marp in Obsidian: installa il plugin "Marp Slides" e usa `Ctrl+Shift+M` per preview
 - Il tema dark (`backgroundColor: #1a1a2e`) è ottimale per presentazioni a schermo

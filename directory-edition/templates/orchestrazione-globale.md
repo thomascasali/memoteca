@@ -1,7 +1,7 @@
 <!-- memoteca:orchestrazione:inizio -->
 ## Memoteca: orchestrazione e conoscenza
 
-Questo blocco lo ha aggiunto `/memoteca:kb-init`. Puoi modificarlo, ma tieni i due marcatori.
+Questo blocco viene da `/memoteca:kb-init`. Puoi modificarlo, ma tieni i due marcatori.
 
 ### Wiki e KB
 - KB stabile (pattern, guide, memorie di progetto): `<KB_DIR>`
@@ -22,7 +22,7 @@ Tu sei il lead: pianifica, mostra il piano, delega ai subagent e sintetizza. Non
 
 ### Gate e disciplina
 - Prima di dichiarare finito un lavoro, passa il risultato a `memoteca:reviewer`.
-- Una sola sessione di controllo: commit, merge, push e deploy li decide la sessione principale, mai i subagent.
+- Una sola sessione di controllo: commit e merge li decide la sessione principale, mai i subagent. Push e deploy si fanno solo dopo il sì dell'utente.
 - Prima di ogni push guarda `git log origin/<branch>..HEAD`: un commit che non riconosci è un allarme.
 - Task banali o conversazionali: rispondi in prima persona, senza cerimonia.
 <!-- memoteca:orchestrazione:fine -->

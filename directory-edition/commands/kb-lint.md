@@ -6,6 +6,7 @@ description: "Health-check della LLM Wiki"
 
 Esegui un controllo qualità completo della LLM Wiki in `$LLM_WIKI_PATH`.
 
+> **Percorsi**: se `LLM_WIKI_PATH` (la wiki) è impostata, usala. Altrimenti usa il percorso indicato dall'utente o nelle istruzioni già caricate; se non c'è, chiedilo (con `/memoteca:kb-init` la proposta è `~/llm-wiki`). Nei comandi di terminale metti il percorso reale al posto della variabile. Non impostare tu variabili o file di configurazione.
 > **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
 
 ## Steps

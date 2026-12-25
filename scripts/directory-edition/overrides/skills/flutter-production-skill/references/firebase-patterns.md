@@ -469,6 +469,8 @@ service cloud.firestore {
 
 ### Deploy Rules
 
+Pubblicano sul progetto Firebase in uso: di' quale progetto e aspetta il sì dell'utente.
+
 ```bash
 # Deploy rules only
 firebase deploy --only firestore:rules

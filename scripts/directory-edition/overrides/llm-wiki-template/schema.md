@@ -131,7 +131,7 @@ Vedi `commands/kb-promote.md`.
 ## Setup iniziale
 
 1. Clona o copia questa cartella `llm-wiki-template` in una posizione locale (es. `~/llm-wiki/`)
-2. Esporta `LLM_WIKI_PATH` nell'ambiente o nel `CLAUDE.md` del tuo workspace
+2. Facoltativo: imposta tu `LLM_WIKI_PATH`. Se non c'è, i comandi `kb-*` chiedono il percorso
 3. Crea i primi file `wiki/index.md`, `wiki/log.md` (vedi template forniti)
 4. Esegui `/kb-ingest [nome-progetto]` per il primo ingest
 5. (Opzionale) Apri la cartella in Obsidian come vault per la visualizzazione Graph

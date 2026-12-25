@@ -436,7 +436,6 @@ logger.error(`Errore: ${error.message}`);
 
 ```
 skill `patterns` (patterns/patterns.md)   # Pattern generali: la skill dà il percorso esatto
-~/.claude/agents/backend-dev.md          # Questo file
 [PROGETTO]/CLAUDE.md                     # Context progetto
 ```
 

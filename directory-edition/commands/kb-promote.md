@@ -7,7 +7,7 @@ argument-hint: "[concetto]"
 
 Promuovi il concetto specificato da `llm-wiki/wiki/concepts/` alla **KB stabile** (questo repo o un fork): $ARGUMENTS
 
-> **Path**: `$LLM_WIKI_PATH` per la wiki, `$KB_PATH` per la KB stabile (es. clone locale di Memoteca).
+> **Percorsi**: se `LLM_WIKI_PATH` (la wiki) e `KB_PATH` (la KB) sono impostate, usale. Altrimenti usa i percorsi indicati dall'utente o nelle istruzioni già caricate; se non ci sono, chiedili (con `/memoteca:kb-init` la proposta è `~/llm-wiki` e `~/memoteca-kb`). Nei comandi di terminale metti il percorso reale al posto della variabile. Non impostare tu variabili o file di configurazione.
 > **PowerShell**: le variabili si scrivono `$env:LLM_WIKI_PATH` e `$env:KB_PATH`. Metti sempre i percorsi tra virgolette, possono contenere spazi.
 
 ## Esame di promozione (verifica prima di procedere)

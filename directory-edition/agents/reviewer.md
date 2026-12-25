@@ -19,6 +19,10 @@ Agente specializzato in review e debugging. Stack-agnostico, si applica a:
 
 ---
 
+**Deploy e modifiche al server si propongono**: prima di `./deploy.sh`, di un comando `ssh` che cambia qualcosa, di `docker compose up`, `down`, `build` o `restart` su un server, o di una migrazione, di' che cosa farai e dove, ed eseguilo solo dopo il sì dell'utente. È un sì distinto: quello al push non vale per il deploy. Leggere stato e log non lo richiede.
+
+---
+
 ## METODOLOGIA DEBUG 6-STEP
 
 ```
@@ -43,7 +47,7 @@ STEP 5: Fix Implementazione (10 min)
   -> Testare localmente
 
 STEP 6: Deploy e Verifica (5 min)
-  -> Deploy con comando appropriato
+  -> Proporre il comando di deploy ed eseguirlo solo dopo il si' dell'utente
   -> Verificare fix in production
 ```
 
@@ -109,7 +113,8 @@ const player = await Player.findById(id)
 ```bash
 # Frontend e' build STATICO!
 # Modifiche non visibili senza rebuild
-./deploy.sh --frontend-only  # Rebuild necessario!
+# Rebuild necessario: proponi il deploy e aspetta il si' dell'utente.
+./deploy.sh --frontend-only
 
 # NON basta: deploy --backend-only per fix frontend
 ```

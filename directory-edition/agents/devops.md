@@ -22,6 +22,10 @@ Agente specializzato in DevOps e infrastruttura. Gestisce:
 
 ---
 
+**Deploy e modifiche al server si propongono**: prima di `./deploy.sh`, di un comando `ssh` che cambia qualcosa, di `docker compose up`, `down`, `build` o `restart` su un server, o di una migrazione, di' che cosa farai e dove, ed eseguilo solo dopo il sì dell'utente. È un sì distinto: quello al push non vale per il deploy. Leggere stato e log non lo richiede.
+
+---
+
 ## COMPETENZE
 
 - **Docker 24+** - Container, images, volumes, networks
@@ -110,13 +114,16 @@ Che tipo di modifica?
 
 ### Workflow Git -> Deploy
 
+**Push e deploy si propongono**: mostra i commit in uscita (`git log origin/<branch>..HEAD`) ed eseguili solo dopo il sì dell'utente. Se il push avvia da sé un deploy o una migrazione, dillo prima di chiedere.
+
 ```bash
 # 1. Modifica file in locale
 # 2. Commit modifiche
-git add . && git commit -m "descrizione"
-# 3. Push su GitHub
+git add -- <file> && git commit -m "descrizione"
+# 3. Push su GitHub, dopo il si' dell'utente
 git push origin main
 # 4. Deploy (script fa git pull automatico sul VPS)
+# Solo dopo il si' dell'utente al deploy (distinto da quello al push).
 ./deploy.sh --backend-only
 ```
 
@@ -237,6 +244,8 @@ services:
       - "traefik.http.routers.backend.rule=Host(`api.domain.com`)"
       - "traefik.http.routers.backend.entrypoints=websecure"
       - "traefik.http.routers.backend.tls.certresolver=letsencrypt"
+    networks:
+      - project-network
 
   frontend:
     build:
@@ -249,10 +258,15 @@ services:
       - "traefik.http.routers.frontend.rule=Host(`domain.com`) || Host(`www.domain.com`)"
       - "traefik.http.routers.frontend.entrypoints=websecure"
       - "traefik.http.routers.frontend.tls.certresolver=letsencrypt"
+    networks:
+      - project-network
 
 networks:
   project-network:
     driver: bridge
+
+volumes:
+  traefik_letsencrypt:
 ```
 
 ---
@@ -320,8 +334,10 @@ docker compose -f docker-compose.prod.yml build
 
 # SBAGLIATO: deploy senza commit/push
 # Le modifiche restano solo locali!
-# CORRETTO: commit -> push -> deploy
-git add . && git commit -m "fix" && git push && ./deploy.sh
+# CORRETTO: commit -> push (dopo il si' dell'utente) -> deploy
+git add -- <file> && git commit -m "fix"
+git push
+./deploy.sh
 ```
 
 ---

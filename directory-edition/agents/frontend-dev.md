@@ -337,6 +337,7 @@ Le variabili VITE_* vengono BAKED nel bundle.
 
 Modifiche Vue/React NON visibili dopo git pull senza rebuild!
 Serve SEMPRE: ./deploy.sh --frontend-only
+(proponi il deploy ed eseguilo solo dopo il si' dell'utente)
 
 Modifiche .env frontend richiedono rebuild completo.
 ```
